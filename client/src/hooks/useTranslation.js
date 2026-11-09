@@ -42,10 +42,6 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
           libreResult.reason?.message ||
           googleResult.reason?.message ||
           'Translation failed.';
-      } else if (mainProvider === 'libre' && !libre) {
-        error = libreResult.reason?.message || 'LibreTranslate failed.';
-      } else if (mainProvider === 'google' && !google) {
-        error = googleResult.reason?.message || 'Google Translate failed.';
       }
 
       setState({ loading: false, libre, google, error });

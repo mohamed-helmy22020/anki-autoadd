@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useAddNote } from '../../hooks/useAddNote.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { languageName } from '../../utils/languageName.js';
 import { safeDecode } from '../../utils/safeDecode.js';
+import { deriveWordTranslations } from '../../utils/deriveTranslations.js';
 import { EditNoteDialog } from './EditNoteDialog.jsx';
 import { LoadingCards } from './LoadingCards.jsx';
 import { ManualTranslation } from './ManualTranslation.jsx';
@@ -33,33 +34,17 @@ export function WordPage({ settings, languages, notify }) {
     setExtras([]);
   }, [word]);
 
-  const libre = state.libre;
-  const google = state.google;
-  const mainIsGoogle = settings.mainTranslationProvider === 'google';
+  const {
+    primaryText,
+    primaryBadge,
+    secondary,
+    alternatives,
+    detectedLanguage,
+    sourceSpeechLang,
+    translations,
+    mainProviderFailed,
+  } = deriveWordTranslations(state, settings, extras);
 
-  const mainText = mainIsGoogle ? google?.translatedText : libre?.translatedText;
-  const mainBadge = mainIsGoogle ? 'Google Translate' : 'Main translation';
-
-  const secondary = mainIsGoogle
-    ? libre
-      ? { text: libre.translatedText, badge: 'LibreTranslate' }
-      : null
-    : google
-      ? { text: google.translatedText, badge: 'Google Translate' }
-      : null;
-
-  const alternatives = libre?.alternatives ?? [];
-
-  const detectedLanguage = libre?.detectedLanguage?.language;
-  const sourceSpeechLang =
-    settings.sourceLang === 'auto' ? detectedLanguage ?? null : settings.sourceLang;
-
-  const translations = [
-    ...(mainText ? [mainText] : []),
-    ...(secondary ? [secondary.text] : []),
-    ...alternatives,
-    ...extras,
-  ];
   const sourceLabel =
     settings.sourceLang === 'auto'
       ? detectedLanguage
@@ -91,11 +76,18 @@ export function WordPage({ settings, languages, notify }) {
         <TranslationError word={word} error={state.error} onRetry={refresh} />
       )}
 
-      {!state.loading && mainText && (
+      {!state.loading && primaryText && (
         <>
+          {mainProviderFailed && (
+            <div className="service-warning" role="status">
+              <strong>Heads up.</strong> The selected main provider is unavailable; showing the other
+              translation.
+            </div>
+          )}
+
           <TranslationGrid
-            mainText={mainText}
-            mainBadge={mainBadge}
+            mainText={primaryText}
+            mainBadge={primaryBadge}
             secondary={secondary}
             alternatives={alternatives}
             extras={extras}
