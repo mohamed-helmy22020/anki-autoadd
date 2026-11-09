@@ -4,6 +4,7 @@ import { useAddNote } from '../../hooks/useAddNote.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { languageName } from '../../utils/languageName.js';
 import { safeDecode } from '../../utils/safeDecode.js';
+import { EditNoteDialog } from './EditNoteDialog.jsx';
 import { LoadingCards } from './LoadingCards.jsx';
 import { ManualTranslation } from './ManualTranslation.jsx';
 import { TranslationError } from './TranslationError.jsx';
@@ -16,6 +17,7 @@ export function WordPage({ settings, languages, notify }) {
   const word = safeDecode(params.word ?? '').trim();
   const [attempt, setAttempt] = useState(0);
   const [extras, setExtras] = useState([]);
+  const [editTarget, setEditTarget] = useState(null);
 
   const state = useTranslation({
     word,
@@ -25,7 +27,7 @@ export function WordPage({ settings, languages, notify }) {
     mainProvider: settings.mainTranslationProvider,
     attempt,
   });
-  const { addStates, addTranslation } = useAddNote({ word, settings, notify });
+  const { addStates, addTranslation, addCustom } = useAddNote({ word, settings, notify });
 
   useEffect(() => {
     setExtras([]);
@@ -104,12 +106,21 @@ export function WordPage({ settings, languages, notify }) {
             pitch={settings.speechPitch}
             volume={settings.speechVolume}
             onAdd={addTranslation}
+            onEdit={(text) => setEditTarget(text)}
           />
 
           <ManualTranslation
             key={word}
             existing={translations}
             onAdd={(text) => setExtras((current) => [...current, text])}
+          />
+
+          <EditNoteDialog
+            open={editTarget !== null}
+            onClose={() => setEditTarget(null)}
+            initialFront={word}
+            initialBack={editTarget ?? ''}
+            onSubmit={(front, back) => addCustom(front, back, editTarget ?? back)}
           />
 
           <WordFooter settings={settings} />

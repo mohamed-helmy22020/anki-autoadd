@@ -39,5 +39,39 @@ export function useAddNote({ word, settings, notify }) {
     }
   };
 
-  return { addStates, addTranslation };
+  const addCustom = async (front, back, key) => {
+    const stateKey = key ?? back;
+
+    setAddStates((current) => ({ ...current, [stateKey]: { status: 'loading' } }));
+
+    try {
+      const created = await api.addNote({
+        word: front,
+        translation: back,
+        deck: settings.deck,
+        noteType: settings.noteType,
+        frontField: settings.frontField,
+        backField: settings.backField,
+        tags: parseTags(settings.tags),
+      });
+
+      setAddStates((current) => ({
+        ...current,
+        [stateKey]: { status: 'added', noteId: created.noteId },
+      }));
+      notify('Added to Anki');
+      return created;
+    } catch (error) {
+      setAddStates((current) => ({
+        ...current,
+        [stateKey]: {
+          status: error.status === 409 ? 'duplicate' : 'error',
+          message: error.message,
+        },
+      }));
+      throw error;
+    }
+  };
+
+  return { addStates, addTranslation, addCustom };
 }

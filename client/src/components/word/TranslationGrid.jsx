@@ -13,6 +13,7 @@ export function TranslationGrid({
   pitch,
   volume,
   onAdd,
+  onEdit,
 }) {
   return (
     <div className="card-grid">
@@ -28,6 +29,7 @@ export function TranslationGrid({
           pitch={pitch}
           volume={volume}
           onAdd={onAdd}
+          onEdit={onEdit}
         />
       )}
 
@@ -42,6 +44,7 @@ export function TranslationGrid({
           pitch={pitch}
           volume={volume}
           onAdd={onAdd}
+          onEdit={onEdit}
         />
       )}
 
@@ -57,6 +60,7 @@ export function TranslationGrid({
           pitch={pitch}
           volume={volume}
           onAdd={onAdd}
+          onEdit={onEdit}
         />
       ))}
 
@@ -72,6 +76,7 @@ export function TranslationGrid({
           pitch={pitch}
           volume={volume}
           onAdd={onAdd}
+          onEdit={onEdit}
         />
       ))}
     </div>

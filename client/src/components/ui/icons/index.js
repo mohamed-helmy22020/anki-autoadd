@@ -1,6 +1,7 @@
 export { ArrowLeftIcon } from './ArrowLeftIcon.jsx';
 export { CheckIcon } from './CheckIcon.jsx';
 export { CloseIcon } from './CloseIcon.jsx';
+export { EditIcon } from './EditIcon.jsx';
 export { GearIcon } from './GearIcon.jsx';
 export { MoonIcon } from './MoonIcon.jsx';
 export { PlusIcon } from './PlusIcon.jsx';

@@ -1,8 +1,21 @@
 import { AddToAnkiButton } from './AddToAnkiButton.jsx';
 import { CardStatus } from './CardStatus.jsx';
+import { EditIcon } from '../ui/icons/index.js';
 import { SpeakButton } from '../ui/SpeakButton.jsx';
 
-export function TranslationCard({ text, badge, primary = false, status, lang, voiceName, rate, pitch, volume, onAdd }) {
+export function TranslationCard({
+  text,
+  badge,
+  primary = false,
+  status,
+  lang,
+  voiceName,
+  rate,
+  pitch,
+  volume,
+  onAdd,
+  onEdit,
+}) {
   const state = status?.status ?? 'idle';
 
   return (
@@ -26,7 +39,18 @@ export function TranslationCard({ text, badge, primary = false, status, lang, vo
       </p>
 
       <div className="card-footer">
-        <AddToAnkiButton state={state} onClick={() => onAdd(text)} />
+        <div className="card-actions">
+          <AddToAnkiButton state={state} onClick={() => onAdd(text)} />
+          <button
+            type="button"
+            className="button button-ghost edit-add-button"
+            onClick={() => onEdit?.(text)}
+            disabled={state === 'loading' || state === 'added'}
+          >
+            <EditIcon className="icon" />
+            <span>Edit &amp; Add</span>
+          </button>
+        </div>
         <CardStatus state={state} message={status?.message} noteId={status?.noteId} />
       </div>
     </article>

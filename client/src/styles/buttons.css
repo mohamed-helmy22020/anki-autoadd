@@ -83,3 +83,25 @@
   opacity: 0.45;
 }
 
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.edit-add-button {
+  padding: 9px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.edit-add-button:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
