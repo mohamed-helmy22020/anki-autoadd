@@ -3,7 +3,7 @@ import { api } from '../api/index.js';
 import { FALLBACK_SETTINGS, loadStoredSettings } from '../settings/index.js';
 
 export function useBootstrap() {
-  const stored = loadStoredSettings();
+  const [stored] = useState(() => loadStoredSettings());
   const [settings, setSettings] = useState(() => stored ?? FALLBACK_SETTINGS);
   const [defaults, setDefaults] = useState(FALLBACK_SETTINGS);
   const [languages, setLanguages] = useState([]);
@@ -33,7 +33,7 @@ export function useBootstrap() {
     return () => {
       cancelled = true;
     };
-  }, [stored]);
+  }, []);
 
   return { settings, setSettings, defaults, languages };
 }
