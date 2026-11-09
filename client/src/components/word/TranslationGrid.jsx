@@ -1,6 +1,6 @@
 import { TranslationCard } from './TranslationCard.jsx';
 
-export function TranslationGrid({ data, extras, addStates, onAdd }) {
+export function TranslationGrid({ data, extras, addStates, lang, voiceName, rate, pitch, volume, onAdd }) {
   return (
     <div className="card-grid">
       <TranslationCard
@@ -8,6 +8,11 @@ export function TranslationGrid({ data, extras, addStates, onAdd }) {
         badge="Main translation"
         primary
         status={addStates[data.translatedText]}
+        lang={lang}
+        voiceName={voiceName}
+        rate={rate}
+        pitch={pitch}
+        volume={volume}
         onAdd={onAdd}
       />
 
@@ -17,6 +22,11 @@ export function TranslationGrid({ data, extras, addStates, onAdd }) {
           text={alternative}
           badge={`Alternative ${index + 1}`}
           status={addStates[alternative]}
+          lang={lang}
+          voiceName={voiceName}
+          rate={rate}
+          pitch={pitch}
+          volume={volume}
           onAdd={onAdd}
         />
       ))}
@@ -27,6 +37,11 @@ export function TranslationGrid({ data, extras, addStates, onAdd }) {
           text={extra}
           badge="Your translation"
           status={addStates[extra]}
+          lang={lang}
+          voiceName={voiceName}
+          rate={rate}
+          pitch={pitch}
+          volume={volume}
           onAdd={onAdd}
         />
       ))}

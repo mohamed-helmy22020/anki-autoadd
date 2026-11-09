@@ -35,6 +35,8 @@ export function WordPage({ settings, languages, notify }) {
   );
 
   const detectedLanguage = state.data?.detectedLanguage?.language;
+  const sourceSpeechLang =
+    settings.sourceLang === 'auto' ? detectedLanguage ?? null : settings.sourceLang;
   const sourceLabel =
     settings.sourceLang === 'auto'
       ? detectedLanguage
@@ -52,6 +54,11 @@ export function WordPage({ settings, languages, notify }) {
         sourceLabel={sourceLabel}
         targetLabel={targetLabel}
         loading={state.loading}
+        speakLang={sourceSpeechLang}
+        voiceName={settings.sourceVoice}
+        rate={settings.speechRate}
+        pitch={settings.speechPitch}
+        volume={settings.speechVolume}
         onRefresh={refresh}
       />
 
@@ -67,6 +74,11 @@ export function WordPage({ settings, languages, notify }) {
             data={state.data}
             extras={extras}
             addStates={addStates}
+            lang={settings.targetLang}
+            voiceName={settings.targetVoice}
+            rate={settings.speechRate}
+            pitch={settings.speechPitch}
+            volume={settings.speechVolume}
             onAdd={addTranslation}
           />
 

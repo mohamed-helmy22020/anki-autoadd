@@ -1,7 +1,8 @@
 import { AddToAnkiButton } from './AddToAnkiButton.jsx';
 import { CardStatus } from './CardStatus.jsx';
+import { SpeakButton } from '../ui/SpeakButton.jsx';
 
-export function TranslationCard({ text, badge, primary = false, status, onAdd }) {
+export function TranslationCard({ text, badge, primary = false, status, lang, voiceName, rate, pitch, volume, onAdd }) {
   const state = status?.status ?? 'idle';
 
   return (
@@ -9,6 +10,15 @@ export function TranslationCard({ text, badge, primary = false, status, onAdd })
       <div className="card-top">
         <span className={`badge${primary ? ' badge-primary' : ''}`}>{badge}</span>
         {primary && <span className="badge badge-muted">LibreTranslate</span>}
+        <SpeakButton
+          text={text}
+          lang={lang}
+          voiceName={voiceName}
+          rate={rate}
+          pitch={pitch}
+          volume={volume}
+          label={`Listen to ${text}`}
+        />
       </div>
 
       <p className="translation-text" dir="auto">

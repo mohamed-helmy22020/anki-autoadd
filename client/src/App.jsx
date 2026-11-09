@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppRoutes } from './components/AppRoutes.jsx';
 import { BootScreen } from './components/BootScreen.jsx';
 import { Header } from './components/layout/Header.jsx';
@@ -15,6 +15,12 @@ export default function App() {
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+  }, []);
 
   const handleSaveSettings = (next) => {
     setSettings(next);

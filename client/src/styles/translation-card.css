@@ -44,6 +44,10 @@
   flex-wrap: wrap;
 }
 
+.card-top .speak-button {
+  margin-left: auto;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

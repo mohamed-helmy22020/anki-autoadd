@@ -5,6 +5,7 @@ export { GearIcon } from './GearIcon.jsx';
 export { MoonIcon } from './MoonIcon.jsx';
 export { PlusIcon } from './PlusIcon.jsx';
 export { SearchIcon } from './SearchIcon.jsx';
+export { SpeakerIcon } from './SpeakerIcon.jsx';
 export { Spinner } from './Spinner.jsx';
 export { SunIcon } from './SunIcon.jsx';
 export { SwapIcon } from './SwapIcon.jsx';

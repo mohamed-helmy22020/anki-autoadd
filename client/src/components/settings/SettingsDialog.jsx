@@ -6,6 +6,7 @@ import { alignFields } from '../../utils/alignFields.js';
 import { CloseIcon } from '../ui/icons/index.js';
 import { AnkiSettings } from './AnkiSettings.jsx';
 import { SettingsFooter } from './SettingsFooter.jsx';
+import { SpeechSettings } from './SpeechSettings.jsx';
 import { TranslationSettings } from './TranslationSettings.jsx';
 
 export function SettingsDialog({
@@ -108,6 +109,7 @@ export function SettingsDialog({
             fieldsState={fieldsState}
             onChange={change}
           />
+          <SpeechSettings draft={draft} onChange={change} />
 
           {error && <p className="form-error">{error}</p>}
 

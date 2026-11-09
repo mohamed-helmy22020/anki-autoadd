@@ -69,8 +69,17 @@
     color 0.16s ease;
 }
 
-.icon-button:hover {
-  background: var(--surface-2);
-  color: var(--ink);
+.speak-button.is-speaking {
+  color: var(--accent-solid);
+  background: var(--accent-soft);
+}
+
+.speak-button.is-failed {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.speak-button.is-muted {
+  opacity: 0.45;
 }
 

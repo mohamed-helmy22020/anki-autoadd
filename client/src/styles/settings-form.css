@@ -125,3 +125,8 @@
   font-size: 0.83rem;
 }
 
+
+.field input[type="range"] {
+  padding: 6px 0;
+  accent-color: var(--accent-solid);
+}

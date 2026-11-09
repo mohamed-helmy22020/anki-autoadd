@@ -1,4 +1,8 @@
 export function normalizeDraft(draft) {
+  const rate = Number(draft.speechRate);
+  const pitch = Number(draft.speechPitch);
+  const volume = Number(draft.speechVolume);
+
   return {
     sourceLang: draft.sourceLang.trim(),
     targetLang: draft.targetLang.trim(),
@@ -7,6 +11,11 @@ export function normalizeDraft(draft) {
     frontField: draft.frontField.trim(),
     backField: draft.backField.trim(),
     tags: draft.tags.trim(),
+    speechRate: Number.isFinite(rate) ? Math.min(Math.max(rate, 0.5), 2) : 1,
+    speechPitch: Number.isFinite(pitch) ? Math.min(Math.max(pitch, 0), 2) : 1,
+    speechVolume: Number.isFinite(volume) ? Math.min(Math.max(volume, 0), 1) : 1,
+    sourceVoice: String(draft.sourceVoice ?? '').trim(),
+    targetVoice: String(draft.targetVoice ?? '').trim(),
   };
 }
 
@@ -28,6 +37,18 @@ export function validateSettings(settings) {
   }
   if (settings.frontField === settings.backField) {
     return 'The front and back fields must be different.';
+  }
+  const rate = Number(settings.speechRate);
+  const pitch = Number(settings.speechPitch);
+  const volume = Number(settings.speechVolume);
+  if (!Number.isFinite(rate) || rate < 0.5 || rate > 2) {
+    return 'Speech rate must be between 0.5 and 2.';
+  }
+  if (!Number.isFinite(pitch) || pitch < 0 || pitch > 2) {
+    return 'Speech pitch must be between 0 and 2.';
+  }
+  if (!Number.isFinite(volume) || volume < 0 || volume > 1) {
+    return 'Speech volume must be between 0 and 1.';
   }
   return null;
 }

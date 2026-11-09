@@ -50,6 +50,8 @@ flowchart LR
   choice after you switch.
 - **Service health** — the header shows whether LibreTranslate and Anki-Connect are reachable.
 - **Responsive UI** — works on desktop and mobile.
+- **Pronunciation** — speaker buttons read the word and each translation aloud using the browser's
+  speech synthesis.
 
 ## Requirements
 
@@ -280,6 +282,7 @@ See [`docs/design/overview.md`](docs/design/overview.md) for the full module map
 | `LibreTranslate is not reachable` | Check `LIBRETRANSLATE_URL` in `.env` and restart the server. |
 | `Anki-Connect: …` error | Check `ANKI_CONNECT_URL`, the Anki-Connect API key, and that the v1 API is available. |
 | `This card already exists in Anki` | Anki found a note with the same field values. Choose another translation or edit the existing note. |
+| No sound from the speaker button | The browser needs a text-to-speech voice for that language. Install a voice in your OS/browser, or try another language. |
 | Note creation fails with a field error | In **Settings**, pick the correct note type and front/back fields; the app loads the available field names from Anki. |
 | Settings did not apply | Settings are saved per browser. Use the same browser/profile, or click **Save settings** again. |
 
