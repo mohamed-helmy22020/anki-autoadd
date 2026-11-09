@@ -10,6 +10,8 @@ const valid = {
   frontField: 'Front',
   backField: 'Back',
   tags: 'anki-autoadd',
+  mainTranslationProvider: 'libre',
+  alternativesCount: 3,
   speechRate: 1,
   speechPitch: 1,
   speechVolume: 1,

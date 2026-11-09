@@ -2,39 +2,59 @@ import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { addRecentWord } from '../storage/recent.js';
 
-const INITIAL_STATE = { loading: true, data: null, error: null };
+const INITIAL_STATE = { loading: true, libre: null, google: null, error: null };
 
-export function useTranslation({ word, sourceLang, targetLang, attempt }) {
+export function useTranslation({ word, sourceLang, targetLang, alternatives, mainProvider, attempt }) {
   const [state, setState] = useState(INITIAL_STATE);
 
   useEffect(() => {
     if (!word) {
-      setState({ loading: false, data: null, error: 'No word was provided.' });
+      setState({ loading: false, libre: null, google: null, error: 'No word was provided.' });
       return undefined;
     }
 
     const controller = new AbortController();
-    setState({ loading: true, data: null, error: null });
+    setState({ loading: true, libre: null, google: null, error: null });
 
-    api
-      .translate({
+    Promise.allSettled([
+      api.translate({
         word,
         source: sourceLang,
         target: targetLang,
-        alternatives: 3,
+        alternatives,
         signal: controller.signal,
-      })
-      .then((data) => {
-        setState({ loading: false, data, error: null });
-        addRecentWord(word);
-      })
-      .catch((error) => {
-        if (error.name === 'AbortError') return;
-        setState({ loading: false, data: null, error: error.message });
-      });
+      }),
+      api.googleTranslate({
+        word,
+        source: sourceLang,
+        target: targetLang,
+        signal: controller.signal,
+      }),
+    ]).then(([libreResult, googleResult]) => {
+      if (controller.signal.aborted) return;
+
+      const libre = libreResult.status === 'fulfilled' ? libreResult.value : null;
+      const google = googleResult.status === 'fulfilled' ? googleResult.value : null;
+
+      let error = null;
+      if (!libre && !google) {
+        error =
+          libreResult.reason?.message ||
+          googleResult.reason?.message ||
+          'Translation failed.';
+      } else if (mainProvider === 'libre' && !libre) {
+        error = libreResult.reason?.message || 'LibreTranslate failed.';
+      } else if (mainProvider === 'google' && !google) {
+        error = googleResult.reason?.message || 'Google Translate failed.';
+      }
+
+      setState({ loading: false, libre, google, error });
+
+      if (libre || google) addRecentWord(word);
+    });
 
     return () => controller.abort();
-  }, [word, sourceLang, targetLang, attempt]);
+  }, [word, sourceLang, targetLang, alternatives, mainProvider, attempt]);
 
   return state;
 }

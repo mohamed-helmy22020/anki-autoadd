@@ -15,4 +15,14 @@ export const translationApi = {
 
     return request(`/api/translate?${params}`, { signal });
   },
+
+  googleTranslate({ word, source, target, signal }) {
+    const params = new URLSearchParams({
+      q: word,
+      source,
+      target,
+    });
+
+    return request(`/api/google-translate?${params}`, { signal });
+  },
 };

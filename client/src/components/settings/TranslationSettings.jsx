@@ -53,6 +53,30 @@ export function TranslationSettings({ draft, languages, onChange }) {
           </select>
         </label>
       </div>
+
+      <div className="field-grid">
+        <label className="field">
+          <span>Main translation provider</span>
+          <select
+            value={draft.mainTranslationProvider}
+            onChange={(event) => onChange('mainTranslationProvider', event.target.value)}
+          >
+            <option value="libre">LibreTranslate</option>
+            <option value="google">Google Translate</option>
+          </select>
+        </label>
+
+        <label className="field">
+          <span>Number of alternatives</span>
+          <input
+            type="number"
+            min="0"
+            max="5"
+            value={draft.alternativesCount}
+            onChange={(event) => onChange('alternativesCount', event.target.value)}
+          />
+        </label>
+      </div>
     </section>
   );
 }

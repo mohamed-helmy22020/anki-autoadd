@@ -2,6 +2,7 @@ export function normalizeDraft(draft) {
   const rate = Number(draft.speechRate);
   const pitch = Number(draft.speechPitch);
   const volume = Number(draft.speechVolume);
+  const alternatives = Number(draft.alternativesCount);
 
   return {
     sourceLang: draft.sourceLang.trim(),
@@ -11,6 +12,11 @@ export function normalizeDraft(draft) {
     frontField: draft.frontField.trim(),
     backField: draft.backField.trim(),
     tags: draft.tags.trim(),
+    mainTranslationProvider:
+      draft.mainTranslationProvider === 'google' ? 'google' : 'libre',
+    alternativesCount: Number.isFinite(alternatives)
+      ? Math.min(Math.max(Math.round(alternatives), 0), 5)
+      : 3,
     speechRate: Number.isFinite(rate) ? Math.min(Math.max(rate, 0.5), 2) : 1,
     speechPitch: Number.isFinite(pitch) ? Math.min(Math.max(pitch, 0), 2) : 1,
     speechVolume: Number.isFinite(volume) ? Math.min(Math.max(volume, 0), 1) : 1,
@@ -37,6 +43,13 @@ export function validateSettings(settings) {
   }
   if (settings.frontField === settings.backField) {
     return 'The front and back fields must be different.';
+  }
+  if (settings.mainTranslationProvider !== 'libre' && settings.mainTranslationProvider !== 'google') {
+    return 'Choose a main translation provider.';
+  }
+  const alternatives = Number(settings.alternativesCount);
+  if (!Number.isInteger(alternatives) || alternatives < 0 || alternatives > 5) {
+    return 'Number of alternatives must be between 0 and 5.';
   }
   const rate = Number(settings.speechRate);
   const pitch = Number(settings.speechPitch);

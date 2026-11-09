@@ -21,6 +21,8 @@ export function WordPage({ settings, languages, notify }) {
     word,
     sourceLang: settings.sourceLang,
     targetLang: settings.targetLang,
+    alternatives: settings.alternativesCount,
+    mainProvider: settings.mainTranslationProvider,
     attempt,
   });
   const { addStates, addTranslation } = useAddNote({ word, settings, notify });
@@ -29,14 +31,33 @@ export function WordPage({ settings, languages, notify }) {
     setExtras([]);
   }, [word]);
 
-  const translations = useMemo(
-    () => (state.data ? [state.data.translatedText, ...state.data.alternatives] : []),
-    [state.data],
-  );
+  const libre = state.libre;
+  const google = state.google;
+  const mainIsGoogle = settings.mainTranslationProvider === 'google';
 
-  const detectedLanguage = state.data?.detectedLanguage?.language;
+  const mainText = mainIsGoogle ? google?.translatedText : libre?.translatedText;
+  const mainBadge = mainIsGoogle ? 'Google Translate' : 'Main translation';
+
+  const secondary = mainIsGoogle
+    ? libre
+      ? { text: libre.translatedText, badge: 'LibreTranslate' }
+      : null
+    : google
+      ? { text: google.translatedText, badge: 'Google Translate' }
+      : null;
+
+  const alternatives = libre?.alternatives ?? [];
+
+  const detectedLanguage = libre?.detectedLanguage?.language;
   const sourceSpeechLang =
     settings.sourceLang === 'auto' ? detectedLanguage ?? null : settings.sourceLang;
+
+  const translations = [
+    ...(mainText ? [mainText] : []),
+    ...(secondary ? [secondary.text] : []),
+    ...alternatives,
+    ...extras,
+  ];
   const sourceLabel =
     settings.sourceLang === 'auto'
       ? detectedLanguage
@@ -68,10 +89,13 @@ export function WordPage({ settings, languages, notify }) {
         <TranslationError word={word} error={state.error} onRetry={refresh} />
       )}
 
-      {!state.loading && state.data && (
+      {!state.loading && mainText && (
         <>
           <TranslationGrid
-            data={state.data}
+            mainText={mainText}
+            mainBadge={mainBadge}
+            secondary={secondary}
+            alternatives={alternatives}
             extras={extras}
             addStates={addStates}
             lang={settings.targetLang}
