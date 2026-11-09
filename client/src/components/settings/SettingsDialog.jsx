@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { api } from '../../api/index.js';
 import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';
 import { useNoteTypeFields } from '../../hooks/useNoteTypeFields.js';
 import { normalizeDraft, validateSettings } from '../../settings/form.js';
@@ -16,11 +17,11 @@ export function SettingsDialog({
   defaults,
   onSave,
   languages,
-  decks,
-  noteTypes,
 }) {
   const [draft, setDraft] = useState(settings);
   const [error, setError] = useState('');
+  const [decks, setDecks] = useState([]);
+  const [noteTypes, setNoteTypes] = useState([]);
   const { fields, state: fieldsState } = useNoteTypeFields(draft.noteType, open);
 
   useDialogLifecycle(open, onClose);
@@ -30,6 +31,29 @@ export function SettingsDialog({
     setDraft(settings);
     setError('');
   }, [open, settings]);
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const [deckResult, noteTypeResult] = await Promise.all([
+          api.getDecks(),
+          api.getNoteTypes(),
+        ]);
+        if (cancelled) return;
+        setDecks(deckResult);
+        setNoteTypes(noteTypeResult);
+      } catch {
+        // Leave the lists empty; the inputs still accept typed names.
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (fields.length === 0) return;

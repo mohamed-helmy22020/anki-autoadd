@@ -10,7 +10,7 @@ import { useToast } from './hooks/useToast.js';
 import { storeSettings } from './settings/index.js';
 
 export default function App() {
-  const { settings, setSettings, defaults, languages, decks, noteTypes } = useBootstrap();
+  const { settings, setSettings, defaults, languages } = useBootstrap();
   const health = useHealth();
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
@@ -56,8 +56,6 @@ export default function App() {
         defaults={defaults}
         onSave={handleSaveSettings}
         languages={languages}
-        decks={decks}
-        noteTypes={noteTypes}
       />
 
       {toast && (

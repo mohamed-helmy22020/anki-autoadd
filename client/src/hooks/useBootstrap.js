@@ -3,41 +3,37 @@ import { api } from '../api/index.js';
 import { FALLBACK_SETTINGS, loadStoredSettings } from '../settings/index.js';
 
 export function useBootstrap() {
-  const [settings, setSettings] = useState(() => loadStoredSettings());
+  const stored = loadStoredSettings();
+  const [settings, setSettings] = useState(() => stored ?? FALLBACK_SETTINGS);
   const [defaults, setDefaults] = useState(FALLBACK_SETTINGS);
   const [languages, setLanguages] = useState([]);
-  const [decks, setDecks] = useState([]);
-  const [noteTypes, setNoteTypes] = useState([]);
 
   useEffect(() => {
     let cancelled = false;
 
     (async () => {
-      const [configResult, languageResult, deckResult, noteTypeResult] = await Promise.allSettled([
-        api.getConfig(),
-        api.getLanguages(),
-        api.getDecks(),
-        api.getNoteTypes(),
-      ]);
+      try {
+        const config = await api.getConfig();
+        if (cancelled) return;
+        const merged = { ...FALLBACK_SETTINGS, ...config.defaults };
+        setDefaults(merged);
+        if (!stored) setSettings(merged);
+      } catch {
+        // Keep the fallback settings so the UI can render immediately.
+      }
 
-      if (cancelled) return;
-
-      const serverDefaults =
-        configResult.status === 'fulfilled' ? configResult.value.defaults : {};
-      const mergedDefaults = { ...FALLBACK_SETTINGS, ...serverDefaults };
-
-      setDefaults(mergedDefaults);
-      setSettings((current) => current ?? mergedDefaults);
-
-      if (languageResult.status === 'fulfilled') setLanguages(languageResult.value);
-      if (deckResult.status === 'fulfilled') setDecks(deckResult.value);
-      if (noteTypeResult.status === 'fulfilled') setNoteTypes(noteTypeResult.value);
+      try {
+        const languagesResult = await api.getLanguages();
+        if (!cancelled) setLanguages(languagesResult);
+      } catch {
+        // Language names fall back to their codes.
+      }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [stored]);
 
-  return { settings, setSettings, defaults, languages, decks, noteTypes };
+  return { settings, setSettings, defaults, languages };
 }
