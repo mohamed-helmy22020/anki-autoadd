@@ -56,6 +56,15 @@ modules and tests rather than a compiler step. Revisit only with a full migratio
 is more files and barrels, which is acceptable at this size. The rule is enforced in `AGENTS.md`
 and `conventions.md`.
 
+## Theme
+
+**Decision:** light and dark themes are CSS-token swaps driven by `data-theme` on `<html>`.
+
+**Why:** every colour already flowed through custom properties, so a dark theme only needs token
+overrides. The header toggle starts from `prefers-color-scheme`, then persists an explicit choice
+under `anki-autoadd.theme.v1`. A tiny inline script in `index.html` applies the theme before React
+loads to avoid a flash.
+
 ## Server serves the production build
 
 **Decision:** in production Express serves `client/dist` and falls back to `index.html`; in

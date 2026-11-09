@@ -24,14 +24,14 @@
 .add-another:hover {
   border-color: var(--accent);
   color: var(--accent-strong);
-  background: rgba(238, 242, 255, 0.45);
+  background: var(--manual-bg);
 }
 
 .manual-card {
   padding: 20px;
   border: 1px solid var(--accent-line);
   border-radius: var(--radius);
-  background: rgba(238, 242, 255, 0.5);
+  background: var(--manual-bg-strong);
 }
 
 .manual-card label {
@@ -55,14 +55,14 @@
   padding: 11px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: #fff;
+  background: var(--input-bg);
   font-size: 0.95rem;
 }
 
 .manual-row input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 .field-error {

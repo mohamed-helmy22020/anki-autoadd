@@ -2,7 +2,7 @@
 
 .error-panel {
   padding: 30px;
-  border: 1px solid #f0caca;
+  border: 1px solid var(--danger-line);
   border-radius: var(--radius);
   background: var(--danger-soft);
 }
@@ -14,7 +14,7 @@
 .error-panel p {
   margin-top: 8px;
   font-size: 0.9rem;
-  color: #7f1d1d;
+  color: var(--danger-ink);
 }
 
 .error-actions {

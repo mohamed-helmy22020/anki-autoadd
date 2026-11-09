@@ -5,12 +5,14 @@ import { Header } from './components/layout/Header.jsx';
 import { SettingsDialog } from './components/settings/SettingsDialog.jsx';
 import { useBootstrap } from './hooks/useBootstrap.js';
 import { useHealth } from './hooks/useHealth.js';
+import { useTheme } from './hooks/useTheme.js';
 import { useToast } from './hooks/useToast.js';
 import { storeSettings } from './settings/index.js';
 
 export default function App() {
   const { settings, setSettings, defaults, languages, decks, noteTypes } = useBootstrap();
   const health = useHealth();
+  const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -25,7 +27,12 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header health={health} onOpenSettings={() => setSettingsOpen(true)} />
+      <Header
+        health={health}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
 
       <main className="shell">
         <AppRoutes

@@ -46,6 +46,8 @@ flowchart LR
 - **Duplicate protection** — notes are validated before creation; an existing card returns a clear
   *Already in Anki* state instead of creating a duplicate.
 - **Persistent preferences** — settings live in `localStorage`; server-side defaults come from `.env`.
+- **Light and dark themes** — the header toggle starts with your system theme and remembers your
+  choice after you switch.
 - **Service health** — the header shows whether LibreTranslate and Anki-Connect are reachable.
 - **Responsive UI** — works on desktop and mobile.
 
@@ -107,6 +109,7 @@ npm start
 3. Click **Add to Anki** on the card you want.
 4. Click **Add another translation** to type your own wording and add that instead.
 5. Open **Settings** to change the languages, deck, note type, fields, or tags.
+6. Use the sun/moon button in the header to switch between light and dark themes.
 
 Each card tracks its own state:
 
@@ -215,6 +218,7 @@ anki-autoadd/
 │   │   ├── settings/             defaults, storage, validation, tags
 │   │   ├── storage/              recent-word history
 │   │   ├── styles/               one stylesheet per concern
+│   │   ├── theme/                light/dark resolution and persistence
 │   │   ├── utils/                small pure helpers
 │   │   ├── App.jsx               composition root
 │   │   └── main.jsx              React root + router

@@ -22,6 +22,7 @@ client/src/
 ├── settings/               defaults, localStorage, validation, tags
 ├── storage/                recent-word history
 ├── styles/                 one CSS concern per file
+├── theme/                  light/dark resolution, storage, DOM application
 └── utils/                  tiny pure helpers
 ```
 
@@ -32,6 +33,8 @@ settings dialog is open. It renders `Header`, `AppRoutes`, `SettingsDialog`, and
 
 - `useBootstrap` loads config, languages, decks, and note types with `Promise.allSettled`, merges
   server defaults with `FALLBACK_SETTINGS`, and exposes the current settings.
+- `useTheme` resolves the stored/system theme, applies `data-theme` to `<html>`, and persists the
+  choice under `anki-autoadd.theme.v1`.
 - `useHealth` polls `/api/health` every 30 seconds.
 - `useToast` owns the transient success message.
 
@@ -66,9 +69,12 @@ Validation lives in `settings/form.js`; storage in `settings/storage.js`; tag pa
 
 ## Styling
 
+`styles/tokens.css` defines every themeable colour, shadow, and surface. `styles/theme-dark.css`
+overrides those tokens under `[data-theme='dark']`; components never hard-code theme colours.
+
 `styles/index.css` imports the stylesheets in cascade order:
 
-`tokens → layout → header → buttons → home-hero → home-preview → home-steps →
+`tokens → theme-dark → base → layout → header → buttons → home-hero → home-preview → home-steps →
 word-page → translation-card → manual-translation → word-footer → loading → errors →
 modal-shell → settings-form → modal-footer → toast → responsive`.
 

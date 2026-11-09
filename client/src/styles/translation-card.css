@@ -32,9 +32,9 @@
   padding: 26px 28px;
   border-color: var(--accent-line);
   background:
-    linear-gradient(150deg, rgba(238, 242, 255, 0.9) 0%, rgba(255, 255, 255, 0.95) 58%),
+    linear-gradient(150deg, var(--card-gradient-a) 0%, var(--card-gradient-b) 58%),
     var(--surface);
-  box-shadow: 0 16px 40px rgba(79, 70, 229, 0.1);
+  box-shadow: var(--card-shadow);
 }
 
 .card-top {
@@ -99,26 +99,26 @@
 }
 
 .add-button:hover:not(:disabled) {
-  background: #e3e8ff;
-  border-color: rgba(79, 70, 229, 0.4);
+  background: var(--accent-badge-bg);
+  border-color: var(--accent-badge-line);
   transform: translateY(-1px);
 }
 
 .add-button.is-added {
   background: var(--teal-soft);
-  border-color: rgba(15, 118, 110, 0.24);
+  border-color: var(--teal-line);
   color: var(--teal);
 }
 
 .add-button.is-duplicate {
   background: var(--amber-soft);
-  border-color: #f0d9ae;
+  border-color: var(--amber-line);
   color: var(--amber);
 }
 
 .add-button.is-error {
   background: var(--danger-soft);
-  border-color: #f3c9c9;
+  border-color: var(--danger-line-soft);
   color: var(--danger);
 }
 

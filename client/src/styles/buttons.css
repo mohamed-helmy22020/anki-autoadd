@@ -27,15 +27,15 @@
 }
 
 .button-primary {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.26);
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  box-shadow: var(--button-shadow);
 }
 
 .button-primary:hover:not(:disabled) {
-  background: var(--accent-strong);
+  background: var(--accent-solid-strong);
   transform: translateY(-1px);
-  box-shadow: 0 12px 22px rgba(79, 70, 229, 0.3);
+  box-shadow: var(--button-shadow-hover);
 }
 
 .button-ghost {
@@ -45,14 +45,14 @@
 }
 
 .button-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--glass);
   border-color: var(--muted);
   color: var(--ink);
 }
 
 .settings-button {
   padding: 9px 15px;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--glass-soft);
 }
 
 .icon-button {
