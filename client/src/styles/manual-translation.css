@@ -1,0 +1,73 @@
+.manual-area {
+  margin-top: 22px;
+}
+
+.add-another {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.add-another:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: rgba(238, 242, 255, 0.45);
+}
+
+.manual-card {
+  padding: 20px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: rgba(238, 242, 255, 0.5);
+}
+
+.manual-card label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.manual-row {
+  display: flex;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.manual-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+.manual-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.field-error {
+  margin-top: 9px;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+

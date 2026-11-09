@@ -1,0 +1,47 @@
+/* ---------- Skeleton / loading ---------- */
+
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--surface-2) 25%, #f8f6f2 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-badge {
+  width: 92px;
+  height: 20px;
+  border-radius: 999px;
+}
+
+.skeleton-line {
+  width: 80%;
+  height: 30px;
+  margin-top: 14px;
+}
+
+.skeleton-line.short {
+  width: 58%;
+}
+
+.skeleton-line.shorter {
+  width: 40%;
+}
+
+.skeleton-button {
+  width: 118px;
+  height: 34px;
+  margin-top: auto;
+  border-radius: 999px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+

@@ -1,0 +1,132 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 56px;
+  align-items: center;
+  padding: 52px 0 40px;
+}
+
+.hero-copy h1 {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.4vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.hero-lead {
+  margin-top: 20px;
+  max-width: 34rem;
+  font-size: 1.04rem;
+  color: var(--muted);
+}
+
+.lookup-form {
+  margin-top: 30px;
+  display: flex;
+  gap: 10px;
+  max-width: 34rem;
+}
+
+.lookup-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.lookup-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.lookup-field input {
+  width: 100%;
+  padding: 14px 16px 14px 43px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.lookup-field input::placeholder {
+  color: var(--faint);
+}
+
+.lookup-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.lookup-form .button {
+  padding-inline: 24px;
+}
+
+.recent {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.recent-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.recent-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.chip:hover {
+  background: #fff;
+  border-color: var(--accent-line);
+  transform: translateY(-1px);
+}
+
+.service-warning {
+  margin-top: 26px;
+  max-width: 34rem;
+  padding: 12px 15px;
+  border: 1px solid #f0d9ae;
+  border-radius: 13px;
+  background: var(--amber-soft);
+  color: #7c4a03;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+

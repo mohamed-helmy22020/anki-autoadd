@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { normalizeDraft, validateSettings } from '../src/settings/form.js';
+
+const valid = {
+  sourceLang: 'en',
+  targetLang: 'ar',
+  deck: 'Default',
+  noteType: 'Basic',
+  frontField: 'Front',
+  backField: 'Back',
+  tags: 'anki-autoadd',
+};
+
+test('trims every text field', () => {
+  assert.deepEqual(
+    normalizeDraft({
+      ...valid,
+      sourceLang: ' en ',
+      targetLang: ' ar ',
+      deck: ' Default ',
+      noteType: ' Basic ',
+      frontField: ' Front ',
+      backField: ' Back ',
+      tags: ' a, b ',
+    }),
+    { ...valid, tags: 'a, b' },
+  );
+});
+
+test('accepts valid settings', () => {
+  assert.equal(validateSettings(valid), null);
+});
+
+test('rejects equal languages and fields', () => {
+  assert.match(validateSettings({ ...valid, targetLang: 'en' }), /different/);
+  assert.match(validateSettings({ ...valid, backField: 'Front' }), /different/);
+});
+
+test('rejects empty required values', () => {
+  assert.match(validateSettings({ ...valid, deck: '' }), /Deck/);
+  assert.match(validateSettings({ ...valid, noteType: '' }), /Note type/);
+  assert.match(validateSettings({ ...valid, frontField: '' }), /fields/);
+});

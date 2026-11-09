@@ -207,28 +207,51 @@ Other Anki validation errors return `400` with a readable message.
 
 ```text
 anki-autoadd/
-├── client/                     React + Vite front end
+├── client/                       React + Vite front end
 │   ├── src/
-│   │   ├── components/         Header, word page, cards, settings dialog
-│   │   ├── api.js              Typed-ish fetch wrapper for /api
-│   │   ├── settings.js         localStorage settings + defaults
-│   │   ├── recent.js           Recent-word history
-│   │   ├── App.jsx             Bootstrap, routing, health polling
-│   │   └── styles.css          Design system and layout
+│   │   ├── api/                  fetch wrapper, split per concern
+│   │   ├── components/           app shell, home, word, settings, icons
+│   │   ├── hooks/                one stateful concern per hook
+│   │   ├── settings/             defaults, storage, validation, tags
+│   │   ├── storage/              recent-word history
+│   │   ├── styles/               one stylesheet per concern
+│   │   ├── utils/                small pure helpers
+│   │   ├── App.jsx               composition root
+│   │   └── main.jsx              React root + router
+│   ├── test/                     node:test files
 │   ├── index.html
-│   └── vite.config.js          Dev server on 3000, /api proxy to 3001
-├── server/                     Express API
-│   ├── routes/api.js           HTTP routes and validation
+│   └── vite.config.js            Dev server on 3000, /api proxy to 3001
+├── server/                       Express API
+│   ├── config/                   dotenv, defaults, assembled config
+│   ├── lib/                      errors, fetch, validation, escaping
+│   ├── routes/                   one router per feature
 │   ├── services/
-│   │   ├── libretranslate.js   Language list + translation client
-│   │   └── anki.js             Anki-Connect v1 JSON-RPC client
-│   ├── lib/http.js             Fetch/JSON error handling
-│   ├── config.js               Environment configuration
-│   └── index.js                App setup, static build, error handler
-├── docs/logo.svg
+│   │   ├── libretranslate/       language list + translation client
+│   │   └── anki/                 Anki-Connect v1 JSON-RPC client
+│   ├── test/                     node:test files
+│   ├── app.js                    Express app factory
+│   ├── errors.js                 central error handler
+│   ├── static.js                 serve client/dist or a dev hint
+│   └── index.js                  listen + startup log
+├── docs/
+│   ├── design/                   architecture and conventions
+│   └── logo.svg
+├── AGENTS.md                     instructions for contributors and agents
 ├── .env.example
-└── package.json                npm workspaces + dev/build/start scripts
+└── package.json                  npm workspaces + dev/build/start/test scripts
 ```
+
+See [`docs/design/overview.md`](docs/design/overview.md) for the full module map.
+
+## Documentation
+
+- [`AGENTS.md`](AGENTS.md) — contributor and agent instructions, including the mandatory
+  small-files rule.
+- [`docs/design/overview.md`](docs/design/overview.md) — architecture, request flows, API surface.
+- [`docs/design/client.md`](docs/design/client.md) — React structure, hooks, settings, styles.
+- [`docs/design/server.md`](docs/design/server.md) — Express routes, services, validation.
+- [`docs/design/conventions.md`](docs/design/conventions.md) — file layout, naming, tests.
+- [`docs/design/decisions.md`](docs/design/decisions.md) — recorded design decisions.
 
 ## How it works
 
@@ -268,7 +291,19 @@ npm run dev:server # API only
 npm run dev:client # Vite only
 npm run build      # Build the React client into client/dist
 npm start          # Serve client/dist + API on PORT (default 3000)
+npm test           # Run server and client node:test suites
 ```
 
 The project uses npm workspaces (`client` and `server`). Install dependencies once from the
 repository root.
+
+## Tests
+
+```bash
+npm test
+```
+
+Tests use Node's built-in `node:test` and cover the pure modules: HTML escaping, alternative
+deduplication, required-string validation, environment defaults, settings validation, tag
+parsing, URL decoding, field alignment, and option handling. Upstream integrations are verified
+against live LibreTranslate and Anki-Connect instances.

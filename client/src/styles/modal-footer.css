@@ -1,0 +1,26 @@
+.modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 16px 0 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.modal-footer-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.reset-button {
+  padding-inline: 12px;
+  border-color: transparent;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+

@@ -1,0 +1,64 @@
+/* ---------- Error / empty ---------- */
+
+.error-panel {
+  padding: 30px;
+  border: 1px solid #f0caca;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+}
+
+.error-panel h2 {
+  font-size: 1.1rem;
+}
+
+.error-panel p {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #7f1d1d;
+}
+
+.error-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  padding: 70px 0;
+  text-align: center;
+}
+
+.empty-state h1 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+
+.empty-state p:not(.eyebrow) {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.empty-state .button {
+  margin-top: 22px;
+}
+
+.boot-screen {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.boot-screen .spinner {
+  width: 24px;
+  height: 24px;
+  border-width: 3px;
+  color: var(--accent);
+}
+

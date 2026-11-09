@@ -13,7 +13,8 @@
     "dev:client": "npm run dev -w client",
     "build": "npm run build -w client",
     "start": "node server/index.js",
-    "preview": "npm run build && npm start"
+    "preview": "npm run build && npm start",
+    "test": "npm run test -w server && npm run test -w client"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

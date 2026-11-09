@@ -1,0 +1,11 @@
+.word-footer {
+  margin-top: 28px;
+  font-size: 0.78rem;
+  color: var(--faint);
+  text-align: center;
+}
+
+.word-footer strong {
+  color: var(--ink-soft);
+}
+
