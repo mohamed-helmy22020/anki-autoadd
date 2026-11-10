@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { AppShell } from '../components/AppShell.jsx';
 import { getCachedLanguages } from '../lib/cachedLanguages.js';
 import '../styles/index.css';
@@ -16,9 +15,7 @@ export default async function RootLayout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#f6f4ef" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
+        <script
           dangerouslySetInnerHTML={{
             __html: `(() => { try { const stored = localStorage.getItem('anki-autoadd.theme.v1'); const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = stored === 'light' || stored === 'dark' ? stored : system; } catch { document.documentElement.dataset.theme = 'light'; } })();`,
           }}
