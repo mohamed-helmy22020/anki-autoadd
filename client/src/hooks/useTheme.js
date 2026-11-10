@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
   applyTheme,
   getInitialTheme,
@@ -10,15 +10,17 @@ import {
 
 export function useTheme() {
   const [theme, setTheme] = useState('light');
+  const initialized = useRef(false);
 
   useLayoutEffect(() => {
-    const initial = getInitialTheme();
-    setTheme(initial);
-    applyTheme(initial);
-  }, []);
-
-  useLayoutEffect(() => {
-    applyTheme(theme);
+    if (!initialized.current) {
+      initialized.current = true;
+      const initial = getInitialTheme();
+      setTheme(initial);
+      applyTheme(initial);
+    } else {
+      applyTheme(theme);
+    }
   }, [theme]);
 
   const toggle = () => {
