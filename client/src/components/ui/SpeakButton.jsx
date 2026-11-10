@@ -8,8 +8,13 @@ export function SpeakButton({ text, lang, voiceName = '', rate = 1, pitch = 1, v
   const [speaking, setSpeaking] = useState(false);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [supported, setSupported] = useState(false);
 
-  if (!isSpeechSupported() || !lang || !text) return null;
+  useEffect(() => {
+    setSupported(Boolean(isSpeechSupported() && lang && text));
+  }, [lang, text]);
+
+  if (!supported) return null;
 
   const onClick = () => {
     if (speaking) {
