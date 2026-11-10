@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import {
   applyTheme,
   getInitialTheme,
@@ -9,9 +9,15 @@ import {
 } from '../theme/index.js';
 
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState('light');
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const initial = getInitialTheme();
+    setTheme(initial);
+    applyTheme(initial);
+  }, []);
+
+  useLayoutEffect(() => {
     applyTheme(theme);
   }, [theme]);
 
