@@ -2,19 +2,27 @@
 
 import { useEffect, useState } from 'react';
 import { SpeakerIcon } from './icons/index.js';
-import { isSpeechSupported, speak } from '../../utils/speak.js';
+import { isSpeechSupported, speak, voiceAvailable } from '../../utils/speak.js';
 
 export function SpeakButton({ text, lang, voiceName = '', rate = 1, pitch = 1, volume = 1, label = 'Listen' }) {
   const [speaking, setSpeaking] = useState(false);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(false);
   const [supported, setSupported] = useState(false);
+  const [available, setAvailable] = useState(true);
 
   useEffect(() => {
-    setSupported(Boolean(isSpeechSupported() && lang && text));
+    const ok = Boolean(isSpeechSupported() && lang && text);
+    setSupported(ok);
+    if (!ok) return undefined;
+
+    const update = () => setAvailable(voiceAvailable(lang));
+    update();
+    window.speechSynthesis.addEventListener('voiceschanged', update);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', update);
   }, [lang, text]);
 
-  if (!supported) return <span className="icon-button speak-button speak-button-placeholder" aria-hidden="true" />;
+  if (!supported || !available) return <span className="icon-button speak-button speak-button-placeholder" aria-hidden="true" style={{ visibility: 'hidden' }} />;
 
   const onClick = () => {
     if (speaking) {
