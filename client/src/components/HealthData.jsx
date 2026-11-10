@@ -5,7 +5,7 @@ export default async function HealthData() {
   return (
     <script
       dangerouslySetInnerHTML={{
-        __html: `window.__INITIAL_HEALTH__ = ${JSON.stringify(health ?? null)};`,
+        __html: `window.__INITIAL_HEALTH__ = ${JSON.stringify(health ?? null)}; window.dispatchEvent(new Event('initial-health'));`,
       }}
     />
   );

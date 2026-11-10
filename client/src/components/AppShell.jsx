@@ -15,12 +15,19 @@ const INITIAL_HEALTH = { libretranslate: null, anki: null };
 
 export function AppShell({ children, initialLanguages = [], initialConfig = null }) {
   const { settings, setSettings, defaults, languages } = useBootstrap(initialLanguages, initialConfig);
-  const [health, setHealth] = useState(() =>
-    (typeof window !== 'undefined' && window.__INITIAL_HEALTH__) || INITIAL_HEALTH,
-  );
+  const [health, setHealth] = useState(INITIAL_HEALTH);
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  useEffect(() => {
+    const applyInitial = () => {
+      if (window.__INITIAL_HEALTH__) setHealth(window.__INITIAL_HEALTH__);
+    };
+    applyInitial();
+    window.addEventListener('initial-health', applyInitial);
+    return () => window.removeEventListener('initial-health', applyInitial);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;

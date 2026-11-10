@@ -26,6 +26,7 @@ export function HealthIndicator({ health }) {
         return (
           <span
             key={key}
+            suppressHydrationWarning
             className={`health-item health-${serviceState(service)}`}
             title={title}
             aria-label={title}
