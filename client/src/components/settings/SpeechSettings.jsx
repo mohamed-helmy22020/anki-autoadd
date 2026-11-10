@@ -1,3 +1,5 @@
+'use client';
+
 import { useVoices } from '../../hooks/useVoices.js';
 
 function voiceMatches(voice, code) {

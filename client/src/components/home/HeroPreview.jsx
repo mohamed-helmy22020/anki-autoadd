@@ -1,3 +1,5 @@
+'use client';
+
 export function HeroPreview() {
   return (
     <div className="hero-preview" aria-hidden="true">

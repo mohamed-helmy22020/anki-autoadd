@@ -1,3 +1,5 @@
+'use client';
+
 import { ensureOption } from '../../utils/ensureOption.js';
 import { SwapIcon } from '../ui/icons/index.js';
 

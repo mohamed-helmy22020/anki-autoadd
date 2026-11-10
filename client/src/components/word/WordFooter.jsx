@@ -1,3 +1,5 @@
+'use client';
+
 export function WordFooter({ settings }) {
   return (
     <p className="word-footer">

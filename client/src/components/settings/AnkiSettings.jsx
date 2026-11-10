@@ -1,3 +1,5 @@
+'use client';
+
 import { Spinner } from '../ui/icons/index.js';
 import { FieldSelect } from './FieldSelect.jsx';
 

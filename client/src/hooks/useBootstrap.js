@@ -1,12 +1,14 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { FALLBACK_SETTINGS, loadStoredSettings } from '../settings/index.js';
 
-export function useBootstrap() {
+export function useBootstrap(initialLanguages = []) {
   const [stored] = useState(() => loadStoredSettings());
   const [settings, setSettings] = useState(() => stored ?? FALLBACK_SETTINGS);
   const [defaults, setDefaults] = useState(FALLBACK_SETTINGS);
-  const [languages, setLanguages] = useState([]);
+  const [languages, setLanguages] = useState(initialLanguages);
 
   useEffect(() => {
     let cancelled = false;

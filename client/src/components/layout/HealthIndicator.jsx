@@ -1,3 +1,5 @@
+'use client';
+
 const SERVICES = [
   { key: 'libretranslate', label: 'LibreTranslate' },
   { key: 'anki', label: 'Anki' },

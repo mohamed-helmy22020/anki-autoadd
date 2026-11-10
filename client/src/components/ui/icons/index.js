@@ -1,3 +1,5 @@
+'use client';
+
 export { ArrowLeftIcon } from './ArrowLeftIcon.jsx';
 export { CheckIcon } from './CheckIcon.jsx';
 export { CloseIcon } from './CloseIcon.jsx';

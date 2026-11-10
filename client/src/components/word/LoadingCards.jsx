@@ -1,3 +1,5 @@
+'use client';
+
 function SkeletonCard({ lineClass = '' }) {
   return (
     <div className="translation-card skeleton-card">

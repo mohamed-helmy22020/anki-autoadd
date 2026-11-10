@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'next/navigation';
 import { useAddNote } from '../../hooks/useAddNote.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { languageName } from '../../utils/languageName.js';

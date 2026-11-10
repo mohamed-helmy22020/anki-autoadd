@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 
 export function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="Anki Autoadd home">
+    <Link href="/" className="brand" aria-label="Anki Autoadd home">
       <span className="brand-mark" aria-hidden="true">
         A
       </span>

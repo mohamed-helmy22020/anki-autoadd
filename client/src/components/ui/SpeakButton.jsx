@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { SpeakerIcon } from './icons/index.js';
 import { isSpeechSupported, speak } from '../../utils/speak.js';

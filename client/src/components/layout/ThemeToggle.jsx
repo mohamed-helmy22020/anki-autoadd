@@ -1,3 +1,5 @@
+'use client';
+
 import { MoonIcon, SunIcon } from '../ui/icons/index.js';
 
 export function ThemeToggle({ theme, onToggle }) {

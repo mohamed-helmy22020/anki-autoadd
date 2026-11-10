@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { loadRecentWords } from '../../storage/recent.js';
 import { Hero } from './Hero.jsx';

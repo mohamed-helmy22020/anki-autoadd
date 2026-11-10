@@ -1,11 +1,13 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 import { ArrowLeftIcon, Spinner } from '../ui/icons/index.js';
 import { SpeakButton } from '../ui/SpeakButton.jsx';
 
 export function WordHeader({ word, sourceLabel, targetLabel, loading, speakLang, voiceName, rate, pitch, volume, onRefresh }) {
   return (
     <>
-      <Link to="/" className="back-link">
+      <Link href="/" className="back-link">
         <ArrowLeftIcon className="icon" />
         New lookup
       </Link>

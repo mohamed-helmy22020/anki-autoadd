@@ -1,24 +1,17 @@
 # Client design
 
-React 18 + Vite. Plain JavaScript with `.jsx` only where JSX appears. No component library.
+Next.js 16 (App Router). Plain JavaScript with `.jsx` only where JSX appears. No component library.
 
 ## Directory map
 
 ```text
 client/src/
-├── App.jsx                 composition root
-├── main.jsx                React root + router
-├── api/                    fetch wrapper, split per upstream concern
-├── components/
-│   ├── AppRoutes.jsx       route table
-│   ├── BootScreen.jsx      pre-settings loading screen
-│   ├── NotFound.jsx        404
-│   ├── home/               landing page pieces
-│   ├── layout/             brand, header, health indicator
-│   ├── settings/           settings dialog pieces
-│   ├── ui/icons/           one SVG component per file
-│   └── word/               translation page pieces
+├── app/                    Next.js App Router routes and layouts
+├── components/             React components (mostly client components)
+├── context/                cross-page client context
 ├── hooks/                  one hook per file
+├── lib/                    server-only helpers (cached data)
+├── api/                    fetch wrapper, split per upstream concern
 ├── settings/               defaults, localStorage, validation, tags
 ├── storage/                recent-word history
 ├── styles/                 one CSS concern per file
@@ -28,8 +21,9 @@ client/src/
 
 ## Composition
 
-`App.jsx` owns only cross-page state: bootstrap data, health polling, the toast, and whether the
-settings dialog is open. It renders `Header`, `AppRoutes`, `SettingsDialog`, and the toast.
+`app/layout.jsx` is the server root; `components/AppShell.jsx` owns cross-page state: bootstrap
+data, health polling, the toast, and whether the settings dialog is open. It renders `Header`,
+the route children, `SettingsDialog`, and the toast.
 
 - `useBootstrap` loads config, languages, decks, and note types with `Promise.allSettled`, merges
   server defaults with `FALLBACK_SETTINGS`, and exposes the current settings.

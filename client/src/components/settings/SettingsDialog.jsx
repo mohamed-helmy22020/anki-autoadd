@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { api } from '../../api/index.js';
 import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import { Route, Routes } from 'react-router-dom';
 import { HomePage } from './home/HomePage.jsx';
 import { NotFound } from './NotFound.jsx';

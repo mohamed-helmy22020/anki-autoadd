@@ -1,7 +1,9 @@
-import { useNavigate } from 'react-router-dom';
+'use client';
+
+import { useRouter } from 'next/navigation';
 
 export function RecentWords({ words }) {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   if (words.length === 0) return null;
 
@@ -14,7 +16,7 @@ export function RecentWords({ words }) {
             key={word}
             type="button"
             className="chip"
-            onClick={() => navigate(`/word/${encodeURIComponent(word)}`)}
+            onClick={() => router.push(`/word/${encodeURIComponent(word)}`)}
           >
             {word}
           </button>

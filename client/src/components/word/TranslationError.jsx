@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 
 export function TranslationError({ word, error, onRetry }) {
   return (
@@ -9,7 +11,7 @@ export function TranslationError({ word, error, onRetry }) {
         <button type="button" className="button button-primary" onClick={onRetry}>
           Try again
         </button>
-        <Link to="/" className="button button-ghost">
+        <Link href="/" className="button button-ghost">
           Change the word
         </Link>
       </div>

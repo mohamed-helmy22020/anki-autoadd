@@ -1,3 +1,5 @@
+'use client';
+
 import { AddToAnkiButton } from './AddToAnkiButton.jsx';
 import { CardStatus } from './CardStatus.jsx';
 import { EditIcon } from '../ui/icons/index.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import { GearIcon } from '../ui/icons/index.js';
 import { Brand } from './Brand.jsx';
 import { HealthIndicator } from './HealthIndicator.jsx';

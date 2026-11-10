@@ -1,3 +1,5 @@
+'use client';
+
 export function CardStatus({ state, message, noteId }) {
   return (
     <div className="card-status" aria-live="polite">

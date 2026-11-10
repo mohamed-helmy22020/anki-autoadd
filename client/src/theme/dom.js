@@ -2,10 +2,12 @@ import { loadTheme } from './storage.js';
 import { THEME_COLORS, resolveTheme } from './theme.js';
 
 export function systemTheme() {
+  if (typeof window === 'undefined') return 'light';
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function getInitialTheme() {
+  if (typeof window === 'undefined') return 'light';
   return resolveTheme(loadTheme(), systemTheme());
 }
 

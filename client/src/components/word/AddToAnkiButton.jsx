@@ -1,3 +1,5 @@
+'use client';
+
 import { CheckIcon, PlusIcon, Spinner } from '../ui/icons/index.js';
 
 const LABELS = {

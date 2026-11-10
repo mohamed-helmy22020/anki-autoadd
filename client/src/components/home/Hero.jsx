@@ -1,3 +1,5 @@
+'use client';
+
 import { HeroPreview } from './HeroPreview.jsx';
 import { LookupForm } from './LookupForm.jsx';
 import { RecentWords } from './RecentWords.jsx';
