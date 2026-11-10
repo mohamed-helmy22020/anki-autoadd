@@ -14,16 +14,3 @@ export async function getCachedConfig() {
 }
 
 
-
-export async function getCachedHealth() {
-  'use cache';
-  cacheLife({ revalidate: 300, expire: 300 });
-
-  try {
-    const response = await fetch('http://localhost:3001/api/health');
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  }
-}
