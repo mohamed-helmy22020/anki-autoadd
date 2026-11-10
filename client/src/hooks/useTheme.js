@@ -9,7 +9,7 @@ import {
 } from '../theme/index.js';
 
 export function useTheme() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => (typeof window === 'undefined' ? 'light' : getInitialTheme()));
   const initialized = useRef(false);
 
   useLayoutEffect(() => {
