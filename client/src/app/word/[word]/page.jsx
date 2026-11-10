@@ -1,9 +1,12 @@
-export const instant = false;
+'use client';
 
-import { connection } from 'next/server';
+import { Suspense } from 'react';
 import WordClient from './WordClient.jsx';
 
-export default async function WordRoute() {
-  await connection();
-  return <WordClient />;
+export default function WordRoute() {
+  return (
+    <Suspense fallback={<p className="word-page">Loading…</p>}>
+      <WordClient />
+    </Suspense>
+  );
 }
