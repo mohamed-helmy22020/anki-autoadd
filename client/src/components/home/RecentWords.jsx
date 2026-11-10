@@ -1,7 +1,11 @@
-import { useNavigate } from 'react-router-dom';
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useApp } from '../../context/AppContext.jsx';
 
 export function RecentWords({ words }) {
-  const navigate = useNavigate();
+  const router = useRouter();
+  const { settings } = useApp();
 
   if (words.length === 0) return null;
 
@@ -14,7 +18,14 @@ export function RecentWords({ words }) {
             key={word}
             type="button"
             className="chip"
-            onClick={() => navigate(`/word/${encodeURIComponent(word)}`)}
+            onClick={() => {
+              const params = new URLSearchParams({
+                source: settings.sourceLang,
+                target: settings.targetLang,
+                alternatives: String(settings.alternativesCount),
+              });
+              router.push(`/word/${encodeURIComponent(word)}?${params}`);
+            }}
           >
             {word}
           </button>

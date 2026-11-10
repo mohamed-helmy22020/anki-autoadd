@@ -1,3 +1,5 @@
+'use client';
+
 import { TranslationCard } from './TranslationCard.jsx';
 
 export function TranslationGrid({

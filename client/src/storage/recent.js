@@ -2,6 +2,7 @@ const RECENT_KEY = 'anki-autoadd.recent.v1';
 const MAX_RECENT = 8;
 
 export function loadRecentWords() {
+  if (typeof window === 'undefined') return [];
   try {
     const parsed = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
     return Array.isArray(parsed) ? parsed.filter((word) => typeof word === 'string') : [];

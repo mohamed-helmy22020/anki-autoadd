@@ -1,3 +1,5 @@
+'use client';
+
 export function SettingsFooter({ onReset, onCancel }) {
   return (
     <footer className="modal-footer">

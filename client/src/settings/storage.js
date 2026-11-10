@@ -3,6 +3,7 @@ import { FALLBACK_SETTINGS } from './defaults.js';
 const SETTINGS_KEY = 'anki-autoadd.settings.v1';
 
 export function loadStoredSettings() {
+  if (typeof window === 'undefined') return null;
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return null;

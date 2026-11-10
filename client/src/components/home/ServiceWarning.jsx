@@ -1,3 +1,5 @@
+'use client';
+
 export function ServiceWarning({ health }) {
   if (health.libretranslate == null && health.anki == null) return null;
 

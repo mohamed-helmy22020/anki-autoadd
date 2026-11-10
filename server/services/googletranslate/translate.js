@@ -1,25 +1,32 @@
 import { fetchJson, HttpError } from '../../lib/http.js';
+import { createCache } from '../../lib/cache.js';
 import { parseGoogleTranslation } from './parse.js';
 
+const cache = createCache();
+
 export async function translate({ q, source, target }) {
-  const url =
-    'https://translate.googleapis.com/translate_a/single' +
-    `?client=gtx&sl=${encodeURIComponent(source)}` +
-    `&tl=${encodeURIComponent(target)}&dt=t&q=${encodeURIComponent(q)}`;
+  const key = JSON.stringify({ q, source, target });
 
-  const { response, data } = await fetchJson(url, { service: 'Google Translate' });
+  return cache.get(key, async () => {
+    const url =
+      'https://translate.googleapis.com/translate_a/single' +
+      `?client=gtx&sl=${encodeURIComponent(source)}` +
+      `&tl=${encodeURIComponent(target)}&dt=t&q=${encodeURIComponent(q)}`;
 
-  if (!response.ok) {
-    throw new HttpError(
-      response.status >= 500 ? 502 : 400,
-      `Google Translate returned HTTP ${response.status}.`,
-    );
-  }
+    const { response, data } = await fetchJson(url, { service: 'Google Translate' });
 
-  const translatedText = parseGoogleTranslation(data);
-  if (!translatedText) {
-    throw new HttpError(502, 'Google Translate did not return a translation.');
-  }
+    if (!response.ok) {
+      throw new HttpError(
+        response.status >= 500 ? 502 : 400,
+        `Google Translate returned HTTP ${response.status}.`,
+      );
+    }
 
-  return { translatedText };
+    const translatedText = parseGoogleTranslation(data);
+    if (!translatedText) {
+      throw new HttpError(502, 'Google Translate did not return a translation.');
+    }
+
+    return { translatedText };
+  });
 }

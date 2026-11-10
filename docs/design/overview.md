@@ -21,7 +21,7 @@ keys private and avoids browser CORS/origin problems with Anki-Connect.
 
 | Mode | Command | Client | API |
 | --- | --- | --- | --- |
-| Development | `npm run dev` | Vite on `:3000`, proxies `/api` to `:3001` | Express on `:3001` |
+| Development | `npm run dev` | Next.js on `:3000`, rewrites `/api` to `:3001` | Express on `:3001` |
 | Production | `npm run build && npm start` | `client/dist`, served by Express | Express on `PORT` (default `3000`) |
 
 ## Request flows

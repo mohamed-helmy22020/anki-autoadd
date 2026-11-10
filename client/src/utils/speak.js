@@ -67,3 +67,11 @@ export function speak(text, lang, { voiceName, rate = 1, pitch = 1, volume = 1, 
     return null;
   }
 }
+
+
+export function voiceAvailable(lang) {
+  if (!isSpeechSupported() || !lang) return false;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return false;
+  return pickVoice(voices, lang) !== null;
+}

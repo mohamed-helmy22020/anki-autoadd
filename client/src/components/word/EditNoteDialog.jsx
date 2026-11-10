@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';
 import { CloseIcon } from '../ui/icons/index.js';

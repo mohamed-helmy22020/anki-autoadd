@@ -8,8 +8,7 @@ app; everything else is a small module.
 ```text
 server/
 ├── index.js              listen + startup log
-├── app.js                app factory: JSON, /api, static, error handler
-├── static.js             serve client/dist or a dev hint
+├── app.js                app factory: JSON, /api, error handler
 ├── errors.js             central Express error handler
 ├── config/
 │   ├── env.js            dotenv paths

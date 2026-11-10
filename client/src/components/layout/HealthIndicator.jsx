@@ -1,3 +1,5 @@
+'use client';
+
 const SERVICES = [
   { key: 'libretranslate', label: 'LibreTranslate' },
   { key: 'anki', label: 'Anki' },
@@ -24,6 +26,7 @@ export function HealthIndicator({ health }) {
         return (
           <span
             key={key}
+            suppressHydrationWarning
             className={`health-item health-${serviceState(service)}`}
             title={title}
             aria-label={title}

@@ -1,6 +1,7 @@
 import { THEME_KEY } from './theme.js';
 
 export function loadTheme() {
+  if (typeof window === 'undefined') return null;
   try {
     return localStorage.getItem(THEME_KEY);
   } catch {

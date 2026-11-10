@@ -1,16 +1,25 @@
+'use client';
+
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
+import { useApp } from '../../context/AppContext.jsx';
 import { SearchIcon } from '../ui/icons/index.js';
 
 export function LookupForm() {
   const [value, setValue] = useState('');
-  const navigate = useNavigate();
+  const router = useRouter();
+  const { settings } = useApp();
 
   const submit = (event) => {
     event.preventDefault();
     const word = value.trim();
     if (!word) return;
-    navigate(`/word/${encodeURIComponent(word)}`);
+    const params = new URLSearchParams({
+      source: settings.sourceLang,
+      target: settings.targetLang,
+      alternatives: String(settings.alternativesCount),
+    });
+    router.push(`/word/${encodeURIComponent(word)}?${params}`);
   };
 
   return (

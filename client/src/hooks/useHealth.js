@@ -1,10 +1,16 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 
 const INITIAL_HEALTH = { libretranslate: null, anki: null };
 
-export function useHealth(intervalMs = 30000) {
-  const [health, setHealth] = useState(INITIAL_HEALTH);
+export function useHealth(initialHealth = null, intervalMs = 30000) {
+  const [health, setHealth] = useState(initialHealth ?? INITIAL_HEALTH);
+
+  useEffect(() => {
+    if (initialHealth) setHealth(initialHealth);
+  }, [initialHealth]);
 
   useEffect(() => {
     let cancelled = false;

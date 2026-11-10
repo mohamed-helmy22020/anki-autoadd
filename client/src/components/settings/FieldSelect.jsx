@@ -1,3 +1,5 @@
+'use client';
+
 export function FieldSelect({ label, value, fields, onChange, placeholder }) {
   return (
     <label className="field">
