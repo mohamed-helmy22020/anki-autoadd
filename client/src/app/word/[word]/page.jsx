@@ -27,19 +27,21 @@ async function Resolved({ params, searchParams }) {
   const alternatives = Number(resolvedSearch?.alternatives) || 3;
 
   return (
-    <>
-      <WordHeaderClient word={word} sourceLang={source} targetLang={target} />
-      <Suspense fallback={<LoadingCards />}>
-        <WordBodyData word={word} source={source} target={target} alternatives={alternatives} />
-      </Suspense>
-    </>
+    <Suspense fallback={<LoadingCards />}>
+      <WordBodyData word={word} source={source} target={target} alternatives={alternatives} />
+    </Suspense>
   );
 }
 
 export default function WordRoute(props) {
   return (
-    <Suspense fallback={<LoadingCards />}>
-      <Resolved params={props.params} searchParams={props.searchParams} />
-    </Suspense>
+    <>
+      <Suspense fallback={<div className="word-page" />}>
+        <WordHeaderClient />
+      </Suspense>
+      <Suspense fallback={<LoadingCards />}>
+        <Resolved params={props.params} searchParams={props.searchParams} />
+      </Suspense>
+    </>
   );
 }

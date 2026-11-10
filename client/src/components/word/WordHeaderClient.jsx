@@ -1,13 +1,20 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 import { languageName } from '../../utils/languageName.js';
+import { safeDecode } from '../../utils/safeDecode.js';
 import { WordHeader } from './WordHeader.jsx';
 
-export function WordHeaderClient({ word, sourceLang, targetLang, loading = false }) {
+export function WordHeaderClient() {
   const router = useRouter();
+  const params = useParams();
+  const searchParams = useSearchParams();
   const { settings, languages } = useApp();
+
+  const word = safeDecode(params.word ?? '').trim();
+  const sourceLang = searchParams.get('source') || settings.sourceLang || 'en';
+  const targetLang = searchParams.get('target') || settings.targetLang || 'ar';
 
   const sourceLabel =
     sourceLang === 'auto'
@@ -20,7 +27,7 @@ export function WordHeaderClient({ word, sourceLang, targetLang, loading = false
       word={word}
       sourceLabel={sourceLabel}
       targetLabel={targetLabel}
-      loading={loading}
+      loading={false}
       speakLang={sourceLang}
       voiceName={settings.sourceVoice}
       rate={settings.speechRate}
