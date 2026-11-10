@@ -14,7 +14,7 @@ export function SpeakButton({ text, lang, voiceName = '', rate = 1, pitch = 1, v
     setSupported(Boolean(isSpeechSupported() && lang && text));
   }, [lang, text]);
 
-  if (!supported) return <span className="icon-button speak-button-placeholder" aria-hidden="true" />;
+  if (!supported) return <span className="icon-button speak-button speak-button-placeholder" aria-hidden="true" />;
 
   const onClick = () => {
     if (speaking) {
