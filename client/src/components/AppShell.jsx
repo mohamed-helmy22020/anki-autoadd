@@ -11,9 +11,9 @@ import { storeSettings } from '../settings/index.js';
 import { BootScreen } from './BootScreen.jsx';
 import { AppContext } from '../context/AppContext.jsx';
 
-export function AppShell({ children, initialLanguages = [] }) {
-  const { settings, setSettings, defaults, languages } = useBootstrap(initialLanguages);
-  const health = useHealth();
+export function AppShell({ children, initialLanguages = [], initialConfig = null, initialHealth = null }) {
+  const { settings, setSettings, defaults, languages } = useBootstrap(initialLanguages, initialConfig);
+  const health = useHealth(initialHealth);
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
