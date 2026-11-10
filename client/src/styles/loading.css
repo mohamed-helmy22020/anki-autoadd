@@ -32,6 +32,11 @@
   width: 40%;
 }
 
+.skeleton-line.primary {
+  width: 70%;
+  height: 40px;
+}
+
 .skeleton-button {
   width: 118px;
   height: 34px;
