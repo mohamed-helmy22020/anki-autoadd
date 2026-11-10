@@ -1,9 +1,24 @@
 import { Suspense } from 'react';
-import WordClient from './WordClient.jsx';
+import { WordHeaderClient } from '../../../components/word/WordHeaderClient.jsx';
+import { WordBody } from '../../../components/word/WordBody.jsx';
 import { fetchTranslations } from '../../../lib/fetchTranslations.js';
 import { safeDecode } from '../../../utils/safeDecode.js';
+import { LoadingCards } from '../../../components/word/LoadingCards.jsx';
 
-async function WordData({ params, searchParams }) {
+async function WordBodyData({ word, source, target, alternatives }) {
+  const initial = await fetchTranslations({ word, source, target, alternatives });
+  return (
+    <WordBody
+      word={word}
+      sourceLang={source}
+      targetLang={target}
+      alternatives={alternatives}
+      initial={initial}
+    />
+  );
+}
+
+async function Resolved({ params, searchParams }) {
   const resolvedParams = await params;
   const resolvedSearch = await searchParams;
   const word = safeDecode(resolvedParams.word ?? '').trim();
@@ -11,23 +26,20 @@ async function WordData({ params, searchParams }) {
   const target = resolvedSearch?.target || 'ar';
   const alternatives = Number(resolvedSearch?.alternatives) || 3;
 
-  const initial = await fetchTranslations({ word, source, target, alternatives });
-
   return (
-    <WordClient
-      word={word}
-      source={source}
-      target={target}
-      alternatives={alternatives}
-      initial={initial}
-    />
+    <>
+      <WordHeaderClient word={word} sourceLang={source} targetLang={target} />
+      <Suspense fallback={<LoadingCards />}>
+        <WordBodyData word={word} source={source} target={target} alternatives={alternatives} />
+      </Suspense>
+    </>
   );
 }
 
 export default function WordRoute(props) {
   return (
-    <Suspense fallback={<p className="word-page">Loading…</p>}>
-      <WordData params={props.params} searchParams={props.searchParams} />
+    <Suspense fallback={<LoadingCards />}>
+      <Resolved params={props.params} searchParams={props.searchParams} />
     </Suspense>
   );
 }
