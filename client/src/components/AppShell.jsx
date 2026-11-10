@@ -10,13 +10,10 @@ import { useToast } from '../hooks/useToast.js';
 import { storeSettings } from '../settings/index.js';
 import { BootScreen } from './BootScreen.jsx';
 import { AppContext } from '../context/AppContext.jsx';
-import { Suspense } from 'react';
-import { HealthResolver } from './HealthResolver.jsx';
 
-export function AppShell({ children, initialLanguages = [], initialConfig = null, healthPromise = null }) {
+export function AppShell({ children, initialLanguages = [], initialConfig = null }) {
   const { settings, setSettings, defaults, languages } = useBootstrap(initialLanguages, initialConfig);
-  const [resolvedHealth, setResolvedHealth] = useState(null);
-  const health = useHealth(resolvedHealth);
+  const health = useHealth();
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -48,13 +45,7 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
           onOpenSettings={() => setSettingsOpen(true)}
         />
 
-        {healthPromise && (
-        <Suspense fallback={null}>
-          <HealthResolver promise={healthPromise} onResolve={setResolvedHealth} />
-        </Suspense>
-      )}
-
-      <main className="shell">{children}</main>
+        <main className="shell">{children}</main>
 
         <SettingsDialog
           open={settingsOpen}
