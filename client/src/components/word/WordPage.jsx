@@ -7,6 +7,7 @@ import { useTranslation } from '../../hooks/useTranslation.js';
 import { languageName } from '../../utils/languageName.js';
 import { safeDecode } from '../../utils/safeDecode.js';
 import { deriveWordTranslations } from '../../utils/deriveTranslations.js';
+import { addRecentWord } from '../../storage/recent.js';
 import { EditNoteDialog } from './EditNoteDialog.jsx';
 import { LoadingCards } from './LoadingCards.jsx';
 import { ManualTranslation } from './ManualTranslation.jsx';
@@ -15,26 +16,48 @@ import { TranslationGrid } from './TranslationGrid.jsx';
 import { WordFooter } from './WordFooter.jsx';
 import { WordHeader } from './WordHeader.jsx';
 
-export function WordPage({ settings, languages, notify }) {
+export function WordPage({
+  settings,
+  languages,
+  notify,
+  word: wordProp,
+  sourceLang: sourceProp,
+  targetLang: targetProp,
+  alternatives: alternativesProp,
+  initial,
+}) {
   const params = useParams();
-  const word = safeDecode(params.word ?? '').trim();
+  const word = (wordProp ?? safeDecode(params.word ?? '')).trim();
   const [attempt, setAttempt] = useState(0);
   const [extras, setExtras] = useState([]);
   const [editTarget, setEditTarget] = useState(null);
 
+  const effectiveSettings = {
+    ...settings,
+    sourceLang: sourceProp ?? settings.sourceLang,
+    targetLang: targetProp ?? settings.targetLang,
+    alternativesCount: alternativesProp ?? settings.alternativesCount,
+  };
+
   const state = useTranslation({
     word,
-    sourceLang: settings.sourceLang,
-    targetLang: settings.targetLang,
-    alternatives: settings.alternativesCount,
-    mainProvider: settings.mainTranslationProvider,
+    sourceLang: effectiveSettings.sourceLang,
+    targetLang: effectiveSettings.targetLang,
+    alternatives: effectiveSettings.alternativesCount,
+    mainProvider: effectiveSettings.mainTranslationProvider,
     attempt,
+    initial: attempt === 0 ? initial : undefined,
   });
-  const { addStates, addTranslation, addCustom } = useAddNote({ word, settings, notify });
 
   useEffect(() => {
     setExtras([]);
   }, [word]);
+
+  useEffect(() => {
+    if (word && (initial?.libre || initial?.google)) {
+      addRecentWord(word);
+    }
+  }, [word, initial]);
 
   const {
     primaryText,
@@ -45,17 +68,19 @@ export function WordPage({ settings, languages, notify }) {
     sourceSpeechLang,
     translations,
     mainProviderFailed,
-  } = deriveWordTranslations(state, settings, extras);
+  } = deriveWordTranslations(state, effectiveSettings, extras);
 
   const sourceLabel =
-    settings.sourceLang === 'auto'
+    effectiveSettings.sourceLang === 'auto'
       ? detectedLanguage
         ? `Detected ${languageName(languages, detectedLanguage)}`
         : 'Auto-detect'
-      : languageName(languages, settings.sourceLang);
-  const targetLabel = languageName(languages, settings.targetLang);
+      : languageName(languages, effectiveSettings.sourceLang);
+  const targetLabel = languageName(languages, effectiveSettings.targetLang);
 
   const refresh = () => setAttempt((value) => value + 1);
+
+  const { addStates, addTranslation, addCustom } = useAddNote({ word, settings: effectiveSettings, notify });
 
   return (
     <section className="word-page">
@@ -65,10 +90,10 @@ export function WordPage({ settings, languages, notify }) {
         targetLabel={targetLabel}
         loading={state.loading}
         speakLang={sourceSpeechLang}
-        voiceName={settings.sourceVoice}
-        rate={settings.speechRate}
-        pitch={settings.speechPitch}
-        volume={settings.speechVolume}
+        voiceName={effectiveSettings.sourceVoice}
+        rate={effectiveSettings.speechRate}
+        pitch={effectiveSettings.speechPitch}
+        volume={effectiveSettings.speechVolume}
         onRefresh={refresh}
       />
 
@@ -94,11 +119,11 @@ export function WordPage({ settings, languages, notify }) {
             alternatives={alternatives}
             extras={extras}
             addStates={addStates}
-            lang={settings.targetLang}
-            voiceName={settings.targetVoice}
-            rate={settings.speechRate}
-            pitch={settings.speechPitch}
-            volume={settings.speechVolume}
+            lang={effectiveSettings.targetLang}
+            voiceName={effectiveSettings.targetVoice}
+            rate={effectiveSettings.speechRate}
+            pitch={effectiveSettings.speechPitch}
+            volume={effectiveSettings.speechVolume}
             onAdd={addTranslation}
             onEdit={(text) => setEditTarget(text)}
           />
@@ -117,7 +142,7 @@ export function WordPage({ settings, languages, notify }) {
             onSubmit={(front, back) => addCustom(front, back, editTarget ?? back)}
           />
 
-          <WordFooter settings={settings} />
+          <WordFooter settings={effectiveSettings} />
         </>
       )}
     </section>

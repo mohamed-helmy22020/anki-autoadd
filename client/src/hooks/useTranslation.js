@@ -6,10 +6,25 @@ import { addRecentWord } from '../storage/recent.js';
 
 const INITIAL_STATE = { loading: true, libre: null, google: null, error: null };
 
-export function useTranslation({ word, sourceLang, targetLang, alternatives, mainProvider, attempt }) {
-  const [state, setState] = useState(INITIAL_STATE);
+function stateFromInitial(initial) {
+  if (!initial) return INITIAL_STATE;
+  return {
+    loading: false,
+    libre: initial.libre ?? null,
+    google: initial.google ?? null,
+    error: initial.error ?? null,
+  };
+}
+
+export function useTranslation({ word, sourceLang, targetLang, alternatives, mainProvider, attempt, initial }) {
+  const [state, setState] = useState(() => stateFromInitial(initial));
 
   useEffect(() => {
+    if (initial && attempt === 0) {
+      setState(stateFromInitial(initial));
+      return undefined;
+    }
+
     if (!word) {
       setState({ loading: false, libre: null, google: null, error: 'No word was provided.' });
       return undefined;
@@ -52,7 +67,13 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
     });
 
     return () => controller.abort();
-  }, [word, sourceLang, targetLang, alternatives, mainProvider, attempt]);
+  }, [word, sourceLang, targetLang, alternatives, mainProvider, attempt, initial]);
+
+  useEffect(() => {
+    if (initial) {
+      setState(stateFromInitial(initial));
+    }
+  }, [initial]);
 
   return state;
 }
