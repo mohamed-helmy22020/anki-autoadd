@@ -1,6 +1,7 @@
 import { AppShell } from '../components/AppShell.jsx';
 import { getCachedLanguages } from '../lib/cachedLanguages.js';
 import { getCachedConfig } from '../lib/cachedConfig.js';
+import { fetchHealth } from '../lib/fetchHealthUncached.js';
 import '../styles/index.css';
 
 export const metadata = {
@@ -11,6 +12,7 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const languages = await getCachedLanguages();
   const config = await getCachedConfig();
+  const healthPromise = fetchHealth();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -24,7 +26,7 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body>
-        <AppShell initialLanguages={languages} initialConfig={config}>{children}</AppShell>
+        <AppShell initialLanguages={languages} initialConfig={config} healthPromise={healthPromise}>{children}</AppShell>
       </body>
     </html>
   );
