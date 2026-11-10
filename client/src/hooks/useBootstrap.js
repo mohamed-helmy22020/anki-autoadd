@@ -6,9 +6,13 @@ import { FALLBACK_SETTINGS, loadStoredSettings } from '../settings/index.js';
 
 export function useBootstrap(initialLanguages = []) {
   const [stored] = useState(() => loadStoredSettings());
-  const [settings, setSettings] = useState(() => stored ?? FALLBACK_SETTINGS);
+  const [settings, setSettings] = useState(FALLBACK_SETTINGS);
   const [defaults, setDefaults] = useState(FALLBACK_SETTINGS);
   const [languages, setLanguages] = useState(initialLanguages);
+
+  useEffect(() => {
+    if (stored) setSettings({ ...FALLBACK_SETTINGS, ...stored });
+  }, [stored]);
 
   useEffect(() => {
     let cancelled = false;
@@ -19,7 +23,8 @@ export function useBootstrap(initialLanguages = []) {
         if (cancelled) return;
         const merged = { ...FALLBACK_SETTINGS, ...config.defaults };
         setDefaults(merged);
-        if (!stored) setSettings(merged);
+        if (stored) setSettings({ ...FALLBACK_SETTINGS, ...stored });
+        else setSettings(merged);
       } catch {
         // Keep the fallback settings so the UI can render immediately.
       }
