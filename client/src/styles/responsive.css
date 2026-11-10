@@ -16,16 +16,16 @@
     grid-template-columns: 1fr;
   }
 
-  .health-label {
-    display: none;
-  }
-
   .header-right {
     gap: 12px;
   }
 }
 
 @media (max-width: 620px) {
+  .health-label {
+    display: none;
+  }
+
   .shell {
     padding: 26px 18px 72px;
   }
