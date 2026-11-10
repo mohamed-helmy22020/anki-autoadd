@@ -13,20 +13,14 @@ import { api } from '../api/index.js';
 
 const INITIAL_HEALTH = { libretranslate: null, anki: null };
 
-export function AppShell({ children, initialLanguages = [], initialConfig = null, healthPromise = null }) {
+export function AppShell({ children, initialLanguages = [], initialConfig = null }) {
   const { settings, setSettings, defaults, languages } = useBootstrap(initialLanguages, initialConfig);
-  const [health, setHealth] = useState(INITIAL_HEALTH);
+  const [health, setHealth] = useState(() =>
+    (typeof window !== 'undefined' && window.__INITIAL_HEALTH__) || INITIAL_HEALTH,
+  );
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
-
-  useEffect(() => {
-    if (healthPromise) {
-      healthPromise.then((result) => {
-        if (result) setHealth(result);
-      }).catch(() => {});
-    }
-  }, [healthPromise]);
 
   useEffect(() => {
     let cancelled = false;
@@ -45,31 +39,14 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
       }
     };
 
-    let timer = null;
-    const startPolling = () => {
-      timer = setInterval(check, 30000);
-    };
-
-    if (healthPromise) {
-      healthPromise
-        .then((result) => {
-          if (!cancelled && result) setHealth(result);
-          startPolling();
-        })
-        .catch(() => {
-          if (!cancelled) check();
-          startPolling();
-        });
-    } else {
-      check();
-      startPolling();
-    }
+    check();
+    const timer = setInterval(check, 30000);
 
     return () => {
       cancelled = true;
-      if (timer) clearInterval(timer);
+      clearInterval(timer);
     };
-  }, [healthPromise]);
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
