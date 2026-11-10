@@ -1,5 +1,8 @@
+import { cacheLife } from 'next/cache';
+
 export async function fetchTranslations({ word, source, target, alternatives = 3 }) {
   'use cache';
+  cacheLife({ revalidate: 7 * 24 * 60 * 60, expire: 7 * 24 * 60 * 60 });
 
   const base = 'http://localhost:3001';
   const params = new URLSearchParams({

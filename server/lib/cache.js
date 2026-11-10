@@ -1,4 +1,4 @@
-const DEFAULT_TTL_MS = 10 * 60 * 1000;
+const DEFAULT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function createCache(ttlMs = DEFAULT_TTL_MS) {
   const entries = new Map();

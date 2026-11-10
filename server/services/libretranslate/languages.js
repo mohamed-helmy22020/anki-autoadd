@@ -1,7 +1,7 @@
 import { config } from '../../config/index.js';
 import { fetchJson, HttpError } from '../../lib/http.js';
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 let languageCache = { data: null, fetchedAt: 0 };
 
 export async function listLanguages({ force = false, timeout = 15000 } = {}) {
