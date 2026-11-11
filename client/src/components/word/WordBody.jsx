@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAddNote } from '../../hooks/useAddNote.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { useApp } from '../../context/AppContext.jsx';
@@ -16,6 +17,7 @@ import { WordFooter } from './WordFooter.jsx';
 
 export function WordBody({ word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, initial }) {
   const { settings, languages, notify } = useApp();
+  const router = useRouter();
   const [attempt, setAttempt] = useState(0);
   const [extras, setExtras] = useState([]);
   const [editTarget, setEditTarget] = useState(null);
@@ -40,6 +42,17 @@ export function WordBody({ word, sourceLang: sourceProp, targetLang: targetProp,
   useEffect(() => {
     setExtras([]);
   }, [word]);
+
+  useEffect(() => {
+    if (alternativesProp !== undefined && settings.alternativesCount !== alternativesProp) {
+      const params = new URLSearchParams({
+        source: sourceProp ?? settings.sourceLang,
+        target: targetProp ?? settings.targetLang,
+        alternatives: String(settings.alternativesCount),
+      });
+      router.replace(`/word/${encodeURIComponent(word)}?${params}`);
+    }
+  }, [settings.alternativesCount, alternativesProp, word, sourceProp, targetProp, router, settings.sourceLang, settings.targetLang]);
 
   useEffect(() => {
     if (word && (initial?.libre || initial?.google)) {
