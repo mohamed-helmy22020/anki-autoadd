@@ -8,10 +8,11 @@ const LABELS = {
   added: 'Added to Anki',
   duplicate: 'Already in Anki',
   error: 'Try again',
+  queued: 'Queued',
 };
 
 export function AddToAnkiButton({ state, onClick }) {
-  const disabled = state === 'loading' || state === 'added' || state === 'duplicate';
+  const disabled = state === 'loading' || state === 'added' || state === 'duplicate' || state === 'queued';
 
   return (
     <button

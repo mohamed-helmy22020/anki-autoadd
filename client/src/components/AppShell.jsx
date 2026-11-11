@@ -6,6 +6,8 @@ import { SettingsDialog } from './settings/SettingsDialog.jsx';
 import { useBootstrap } from '../hooks/useBootstrap.js';
 import { useTheme } from '../hooks/useTheme.js';
 import { useToast } from '../hooks/useToast.js';
+import { usePendingQueue } from '../hooks/usePendingQueue.js';
+import { PendingContext } from '../context/PendingContext.jsx';
 import { storeSettings } from '../settings/index.js';
 import { BootScreen } from './BootScreen.jsx';
 import { AppContext } from '../context/AppContext.jsx';
@@ -19,6 +21,7 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const { pending, enqueue } = usePendingQueue(health, notify);
 
   useEffect(() => {
     const applyInitial = () => {
@@ -74,12 +77,14 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
 
   return (
     <AppContext.Provider value={value}>
-      <div className="app">
+      <PendingContext.Provider value={{ pending, enqueue }}>
+        <div className="app">
         <Header
           health={health}
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenSettings={() => setSettingsOpen(true)}
+          pendingCount={pending.length}
         />
 
         <main className="shell">{children}</main>
@@ -98,7 +103,8 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
             {toast.message}
           </div>
         )}
-      </div>
+        </div>
+      </PendingContext.Provider>
     </AppContext.Provider>
   );
 }

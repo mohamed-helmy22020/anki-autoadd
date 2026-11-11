@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { parseTags } from '../settings/index.js';
+import { usePending } from '../context/PendingContext.jsx';
 
 export function useAddNote({ word, settings, notify }) {
+  const { enqueue } = usePending();
   const [addStates, setAddStates] = useState({});
 
   useEffect(() => {
@@ -31,6 +33,24 @@ export function useAddNote({ word, settings, notify }) {
       }));
       notify('Added to Anki');
     } catch (error) {
+      if (error.status === 0 || error.status === 502) {
+        enqueue({
+          word,
+          translation: text,
+          deck: settings.deck,
+          noteType: settings.noteType,
+          frontField: settings.frontField,
+          backField: settings.backField,
+          tags: parseTags(settings.tags),
+        });
+        setAddStates((current) => ({
+          ...current,
+          [text]: { status: 'queued', message: 'Queued for retry when Anki is available.' },
+        }));
+        notify?.('Queued for retry');
+        return;
+      }
+
       setAddStates((current) => ({
         ...current,
         [text]: {
@@ -64,6 +84,24 @@ export function useAddNote({ word, settings, notify }) {
       notify('Added to Anki');
       return created;
     } catch (error) {
+      if (error.status === 0 || error.status === 502) {
+        enqueue({
+          word: front,
+          translation: back,
+          deck: settings.deck,
+          noteType: settings.noteType,
+          frontField: settings.frontField,
+          backField: settings.backField,
+          tags: parseTags(settings.tags),
+        });
+        setAddStates((current) => ({
+          ...current,
+          [stateKey]: { status: 'queued', message: 'Queued for retry when Anki is available.' },
+        }));
+        notify?.('Queued for retry');
+        throw error;
+      }
+
       setAddStates((current) => ({
         ...current,
         [stateKey]: {
