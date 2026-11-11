@@ -10,8 +10,7 @@
 
 <p align="center">
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node.js 20+" /></a>
-  <a href="https://react.dev"><img src="https://img.shields.io/badge/react-18-61dafb?logo=react&logoColor=black" alt="React 18" /></a>
-  <a href="https://vitejs.dev"><img src="https://img.shields.io/badge/vite-6-646cff?logo=vite&logoColor=white" alt="Vite 6" /></a>
+  <a href="https://nextjs.org"><img src="https://img.shields.io/badge/next.js-16-000000?logo=next.js&logoColor=white" alt="Next.js 16" /></a>
   <a href="https://libretranslate.com"><img src="https://img.shields.io/badge/LibreTranslate-self--hosted-1565c0" alt="LibreTranslate" /></a>
   <a href="https://git.sr.ht/~foosoft/anki-connect"><img src="https://img.shields.io/badge/Anki--Connect-v1-2e6da4" alt="Anki-Connect v1" /></a>
 </p>
@@ -21,13 +20,13 @@ Anki Autoadd is a small self-hosted web app for language learners. Open a URL su
 LibreTranslate, then add any of them to an Anki deck with one click. It also lets you write your
 own translation when none of the suggestions fit.
 
-The React client talks only to a small Express server. The server proxies LibreTranslate and
+The Next.js client talks only to a small Express server. The server proxies LibreTranslate and
 Anki-Connect, which keeps API keys on the server and avoids browser CORS/origin restrictions with
 Anki-Connect.
 
 ```mermaid
 flowchart LR
-  Browser["React client<br/>localhost:3000"] -->|"/api/*"| Server["Express server<br/>localhost:3000"]
+  Browser["Next.js client<br/>localhost:3000"] -->|"/api/*"| Server["Express server<br/>localhost:3001"]
   Server -->|"POST /translate"| LT["LibreTranslate<br/>localhost:5000"]
   Server -->|"JSON-RPC /api/v1"| AC["Anki-Connect<br/>localhost:8765"]
   AC --> Anki[("Anki")]
@@ -75,7 +74,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open <http://localhost:3000> and type a word. In development, Vite serves the React app on port
+Open <http://localhost:3000> and type a word. In development, Next.js serves the client on port
 `3000` and proxies `/api` to the Express server on port `3001`.
 
 Make sure the services are running before you start:
@@ -96,12 +95,8 @@ npm run build
 npm start
 ```
 
-`npm start` serves the built client and the API from a single Express server on `PORT` (default
-`3000`). Open <http://localhost:3000/word/hello>.
-
-> [!NOTE]
-> `npm run dev` uses two ports (Vite `3000`, API `3001`). `npm start` uses one port (`3000` by
-> default) because Express serves `client/dist` itself.
+`npm start` runs the Next.js client on port `3000` and the Express API on port `3001`. Open
+<http://localhost:3000/word/hello>.
 
 ## Usage
 
@@ -212,32 +207,33 @@ Other Anki validation errors return `400` with a readable message.
 
 ```text
 anki-autoadd/
-├── client/                       React + Vite front end
+├── client/                       Next.js 16 (App Router) front end
 │   ├── src/
-│   │   ├── api/                  fetch wrapper, split per concern
+│   │   ├── app/                  routes and layouts
 │   │   ├── components/           app shell, home, word, settings, icons
+│   │   ├── context/              cross-page client context
 │   │   ├── hooks/                one stateful concern per hook
+│   │   ├── lib/                  server-only cached data helpers
+│   │   ├── api/                  fetch wrapper, split per concern
 │   │   ├── settings/             defaults, storage, validation, tags
 │   │   ├── storage/              recent-word history
 │   │   ├── styles/               one stylesheet per concern
 │   │   ├── theme/                light/dark resolution and persistence
-│   │   ├── utils/                small pure helpers
-│   │   ├── App.jsx               composition root
-│   │   └── main.jsx              React root + router
-│   ├── test/                     node:test files
-│   ├── index.html
-│   └── vite.config.js            Dev server on 3000, /api proxy to 3001
+│   │   └── utils/                small pure helpers
+│   ├── public/                   static assets
+│   ├── next.config.js            rewrites, cache components
+│   └── package.json
 ├── server/                       Express API
 │   ├── config/                   dotenv, defaults, assembled config
-│   ├── lib/                      errors, fetch, validation, escaping
+│   ├── lib/                      errors, fetch, validation, escaping, cache
 │   ├── routes/                   one router per feature
 │   ├── services/
 │   │   ├── libretranslate/       language list + translation client
+│   │   ├── googletranslate/      Google Translate client
 │   │   └── anki/                 Anki-Connect v1 JSON-RPC client
 │   ├── test/                     node:test files
 │   ├── app.js                    Express app factory
 │   ├── errors.js                 central error handler
-│   ├── static.js                 serve client/dist or a dev hint
 │   └── index.js                  listen + startup log
 ├── docs/
 │   ├── design/                   architecture and conventions
@@ -254,63 +250,7 @@ See [`docs/design/overview.md`](docs/design/overview.md) for the full module map
 - [`AGENTS.md`](AGENTS.md) — contributor and agent instructions, including the mandatory
   small-files rule.
 - [`docs/design/overview.md`](docs/design/overview.md) — architecture, request flows, API surface.
-- [`docs/design/client.md`](docs/design/client.md) — React structure, hooks, settings, styles.
+- [`docs/design/client.md`](docs/design/client.md) — Next.js structure, hooks, settings, styles.
 - [`docs/design/server.md`](docs/design/server.md) — Express routes, services, validation.
 - [`docs/design/conventions.md`](docs/design/conventions.md) — file layout, naming, tests.
 - [`docs/design/decisions.md`](docs/design/decisions.md) — recorded design decisions.
-
-## How it works
-
-- **Translation** — the server calls `POST /translate` on LibreTranslate with `format: "text"` and
-  `alternatives`. Duplicate alternatives and the main translation are removed before returning up
-  to three alternatives.
-- **Anki notes** — the server calls `notes.validate` first, which gives friendly duplicate and
-  field errors, then `notes.create` with `duplicates.allow: false`.
-- **Field safety** — the word and translation are HTML-escaped before being written to Anki fields.
-- **No CORS surprises** — all upstream calls happen server-side. Anki-Connect can keep its origin
-  restrictions in place.
-- **Settings** — source/target language, deck, note type, fields, and tags are stored under
-  `anki-autoadd.settings.v1` in `localStorage`.
-
-## Troubleshooting
-
-| Symptom | Check |
-| --- | --- |
-| Red dot next to LibreTranslate | Is the instance running? Try `curl http://localhost:5000/languages`. |
-| Red dot next to Anki | Is Anki open with Anki-Connect enabled? Try `curl -X POST http://localhost:8765 -d '{"action":"version","version":6}'`. |
-| Decks or note types are empty | Anki must be running when the page loads. Click **Refresh** on the word page or reopen the app. |
-| `LibreTranslate is not reachable` | Check `LIBRETRANSLATE_URL` in `.env` and restart the server. |
-| `Anki-Connect: …` error | Check `ANKI_CONNECT_URL`, the Anki-Connect API key, and that the v1 API is available. |
-| `This card already exists in Anki` | Anki found a note with the same field values. Choose another translation or edit the existing note. |
-| No sound from the speaker button | The browser needs a text-to-speech voice for that language. Install a voice in your OS/browser, or try another language. |
-| Note creation fails with a field error | In **Settings**, pick the correct note type and front/back fields; the app loads the available field names from Anki. |
-| Settings did not apply | Settings are saved per browser. Use the same browser/profile, or click **Save settings** again. |
-
-> [!TIP]
-> If a deck name is not in the datalist, type it manually. The deck must already exist in Anki;
-> the app does not create decks automatically.
-
-## Development
-
-```bash
-npm run dev        # API on :3001 + Vite on :3000 with /api proxy
-npm run dev:server # API only
-npm run dev:client # Vite only
-npm run build      # Build the React client into client/dist
-npm start          # Serve client/dist + API on PORT (default 3000)
-npm test           # Run server and client node:test suites
-```
-
-The project uses npm workspaces (`client` and `server`). Install dependencies once from the
-repository root.
-
-## Tests
-
-```bash
-npm test
-```
-
-Tests use Node's built-in `node:test` and cover the pure modules: HTML escaping, alternative
-deduplication, required-string validation, environment defaults, settings validation, tag
-parsing, URL decoding, field alignment, and option handling. Upstream integrations are verified
-against live LibreTranslate and Anki-Connect instances.
