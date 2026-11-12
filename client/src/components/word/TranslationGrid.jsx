@@ -16,6 +16,7 @@ export function TranslationGrid({
   volume,
   onAdd,
   onEdit,
+  onSave,
 }) {
   return (
     <div className="card-grid">
@@ -32,6 +33,7 @@ export function TranslationGrid({
           volume={volume}
           onAdd={onAdd}
           onEdit={onEdit}
+        onSave={onSave}
         />
       )}
 
@@ -47,6 +49,7 @@ export function TranslationGrid({
           volume={volume}
           onAdd={onAdd}
           onEdit={onEdit}
+        onSave={onSave}
         />
       )}
 
@@ -63,6 +66,7 @@ export function TranslationGrid({
           volume={volume}
           onAdd={onAdd}
           onEdit={onEdit}
+        onSave={onSave}
         />
       ))}
 
@@ -79,6 +83,7 @@ export function TranslationGrid({
           volume={volume}
           onAdd={onAdd}
           onEdit={onEdit}
+        onSave={onSave}
         />
       ))}
     </div>

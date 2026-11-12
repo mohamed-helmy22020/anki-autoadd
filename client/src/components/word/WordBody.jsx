@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation';
 import { useAddNote } from '../../hooks/useAddNote.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { useApp } from '../../context/AppContext.jsx';
+import { useSaved } from '../../context/SavedContext.jsx';
 import { languageName } from '../../utils/languageName.js';
 import { deriveWordTranslations } from '../../utils/deriveTranslations.js';
+import { parseTags } from '../../settings/index.js';
 import { addRecentWord } from '../../storage/recent.js';
 import { EditNoteDialog } from './EditNoteDialog.jsx';
 import { LoadingCards } from './LoadingCards.jsx';
@@ -17,6 +19,7 @@ import { WordFooter } from './WordFooter.jsx';
 
 export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, initial, routeBase = 'word' }) {
   const { settings, languages, notify } = useApp();
+  const { save: saveEntry } = useSaved();
   const router = useRouter();
   const [attempt, setAttempt] = useState(0);
   const [extras, setExtras] = useState([]);
@@ -72,6 +75,18 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
 
   const refresh = () => setAttempt((value) => value + 1);
 
+  const saveTranslation = (text) => {
+    saveEntry({
+      word,
+      translation: text,
+      deck: effectiveSettings.deck,
+      noteType: effectiveSettings.noteType,
+      frontField: effectiveSettings.frontField,
+      backField: effectiveSettings.backField,
+      tags: parseTags(effectiveSettings.tags),
+    });
+  };
+
   const { addStates, addTranslation, addCustom } = useAddNote({ word, settings: effectiveSettings, notify });
 
   if (state.loading) return <LoadingCards />;
@@ -105,6 +120,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
         volume={effectiveSettings.speechVolume}
         onAdd={addTranslation}
         onEdit={(text) => setEditTarget(text)}
+        onSave={saveTranslation}
       />
 
       <ManualTranslation

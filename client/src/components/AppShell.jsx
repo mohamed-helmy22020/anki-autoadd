@@ -7,8 +7,11 @@ import { useBootstrap } from '../hooks/useBootstrap.js';
 import { useTheme } from '../hooks/useTheme.js';
 import { useToast } from '../hooks/useToast.js';
 import { usePendingQueue } from '../hooks/usePendingQueue.js';
+import { useSavedQueue } from '../hooks/useSavedQueue.js';
 import { PendingDialog } from './pending/PendingDialog.jsx';
+import { SavedDialog } from './saved/SavedDialog.jsx';
 import { PendingContext } from '../context/PendingContext.jsx';
+import { SavedContext } from '../context/SavedContext.jsx';
 import { storeSettings } from '../settings/index.js';
 import { BootScreen } from './BootScreen.jsx';
 import { AppContext } from '../context/AppContext.jsx';
@@ -23,7 +26,9 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { pending, enqueue, remove, update, process, refresh } = usePendingQueue(health, notify);
+  const { saved, save, remove: removeSaved, update: updateSaved, clearAll: clearSaved, addOne: addSavedOne, addAll: addAllSaved, refresh: refreshSaved } = useSavedQueue(notify);
   const [pendingOpen, setPendingOpen] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
 
   useEffect(() => {
     const applyInitial = () => {
@@ -80,14 +85,17 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
   return (
     <AppContext.Provider value={value}>
       <PendingContext.Provider value={{ pending, enqueue, remove, update, process, refresh }}>
-        <div className="app">
+        <SavedContext.Provider value={{ saved, save, remove: removeSaved, update: updateSaved, clearAll: clearSaved, addOne: addSavedOne, addAll: addAllSaved, refresh: refreshSaved }}>
+          <div className="app">
         <Header
           health={health}
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenSettings={() => setSettingsOpen(true)}
           onOpenPending={() => setPendingOpen(true)}
+          onOpenSaved={() => setSavedOpen(true)}
           pendingCount={pending.length}
+          savedCount={saved.length}
         />
 
         <main className="shell">{children}</main>
@@ -110,12 +118,24 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
           onRetry={process}
         />
 
+        <SavedDialog
+          open={savedOpen}
+          onClose={() => setSavedOpen(false)}
+          saved={saved}
+          onRemove={removeSaved}
+          onUpdate={updateSaved}
+          onAddOne={addSavedOne}
+          onAddAll={addAllSaved}
+          onClearAll={clearSaved}
+        />
+
         {toast && (
           <div className={`toast toast-${toast.tone}`} role="status">
             {toast.message}
           </div>
         )}
         </div>
+        </SavedContext.Provider>
       </PendingContext.Provider>
     </AppContext.Provider>
   );

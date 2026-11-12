@@ -79,7 +79,15 @@ export function PendingItem({ item, onSave, onDelete, onRetry }) {
         <button type="button" className="button button-ghost" onClick={retry} disabled={busy}>
           Retry
         </button>
-        <button type="button" className="icon-button" onClick={() => onDelete(item.id)} aria-label="Delete" disabled={busy}>
+        <button
+          type="button"
+          className="icon-button"
+          onClick={() => {
+            if (window.confirm('Delete this pending note?')) onDelete(item.id);
+          }}
+          aria-label="Delete"
+          disabled={busy}
+        >
           <CloseIcon className="icon" />
         </button>
       </div>
