@@ -7,6 +7,7 @@ import { useBootstrap } from '../hooks/useBootstrap.js';
 import { useTheme } from '../hooks/useTheme.js';
 import { useToast } from '../hooks/useToast.js';
 import { usePendingQueue } from '../hooks/usePendingQueue.js';
+import { PendingDialog } from './pending/PendingDialog.jsx';
 import { PendingContext } from '../context/PendingContext.jsx';
 import { storeSettings } from '../settings/index.js';
 import { BootScreen } from './BootScreen.jsx';
@@ -21,7 +22,8 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const { pending, enqueue } = usePendingQueue(health, notify);
+  const { pending, enqueue, remove, update, process, refresh } = usePendingQueue(health, notify);
+  const [pendingOpen, setPendingOpen] = useState(false);
 
   useEffect(() => {
     const applyInitial = () => {
@@ -77,13 +79,14 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
 
   return (
     <AppContext.Provider value={value}>
-      <PendingContext.Provider value={{ pending, enqueue }}>
+      <PendingContext.Provider value={{ pending, enqueue, remove, update, process, refresh }}>
         <div className="app">
         <Header
           health={health}
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenSettings={() => setSettingsOpen(true)}
+          onOpenPending={() => setPendingOpen(true)}
           pendingCount={pending.length}
         />
 
@@ -96,6 +99,15 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
           defaults={defaults}
           onSave={handleSaveSettings}
           languages={languages}
+        />
+
+        <PendingDialog
+          open={pendingOpen}
+          onClose={() => setPendingOpen(false)}
+          pending={pending}
+          onRemove={remove}
+          onUpdate={update}
+          onRetry={process}
         />
 
         {toast && (

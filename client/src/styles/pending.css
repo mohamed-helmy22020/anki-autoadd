@@ -1,0 +1,63 @@
+/* ---------- Pending dialog ---------- */
+
+.pending-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.pending-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.pending-text {
+  margin: 0;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.pending-arrow {
+  color: var(--muted);
+  margin: 0 6px;
+}
+
+.pending-meta {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.pending-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pending-edit {
+  display: grid;
+  gap: 8px;
+}
+
+.pending-edit input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.pending-empty {
+  color: var(--muted);
+  margin: 12px 0;
+}

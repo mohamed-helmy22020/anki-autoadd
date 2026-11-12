@@ -5,7 +5,7 @@ import { Brand } from './Brand.jsx';
 import { HealthIndicator } from './HealthIndicator.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 
-export function Header({ health, theme, onToggleTheme, onOpenSettings, pendingCount = 0 }) {
+export function Header({ health, theme, onToggleTheme, onOpenSettings, onOpenPending, pendingCount = 0 }) {
   return (
     <header className="app-header">
       <div className="app-header-inner">
@@ -15,9 +15,14 @@ export function Header({ health, theme, onToggleTheme, onOpenSettings, pendingCo
           <HealthIndicator health={health} />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           {pendingCount > 0 && (
-            <span className="pending-badge" title="Pending Anki notes">
+            <button
+              type="button"
+              className="pending-badge"
+              title="Pending Anki notes"
+              onClick={onOpenPending}
+            >
               {pendingCount} pending
-            </span>
+            </button>
           )}
           <button type="button" className="button button-ghost settings-button" onClick={onOpenSettings}>
             <GearIcon className="icon" />
