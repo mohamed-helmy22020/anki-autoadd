@@ -74,34 +74,27 @@
 .provider-toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 2px 0;
+  gap: 8px 16px;
 }
 
 .provider-toggle {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 10px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--ink-soft);
   cursor: pointer;
-  transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    color 0.16s ease;
 }
 
 .provider-toggle input {
-  accent-color: var(--accent-solid);
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .provider-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--faint);
 }
@@ -118,14 +111,14 @@
   background: var(--teal);
 }
 
-.provider-toggle:has(input:checked) {
-  border-color: var(--border-strong);
-  background: var(--surface-2);
+.provider-toggle:has(input:checked) .provider-name {
   color: var(--ink);
+  font-weight: 650;
 }
 
-.provider-toggle:has(input:checked) .provider-name {
-  font-weight: 650;
+.provider-toggle:focus-within {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
 }
 
 .swap-button {
