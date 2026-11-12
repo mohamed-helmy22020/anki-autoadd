@@ -99,7 +99,7 @@ export function useAddNote({ word, settings, notify }) {
           [stateKey]: { status: 'queued', message: 'Queued for retry when Anki is available.' },
         }));
         notify?.('Queued for retry');
-        throw error;
+        return;
       }
 
       setAddStates((current) => ({
