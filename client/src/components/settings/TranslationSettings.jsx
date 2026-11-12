@@ -57,7 +57,7 @@ export function TranslationSettings({ draft, languages, onChange }) {
       </div>
 
       <div className="field-grid">
-        <label className="field">
+        <div className="field">
           <span>Providers</span>
           <div className="provider-toggles">
             {['libre', 'google', 'bing'].map((key) => (
@@ -81,7 +81,7 @@ export function TranslationSettings({ draft, languages, onChange }) {
               </label>
             ))}
           </div>
-        </label>
+        </div>
 
         <label className="field">
           <span>Main translation provider</span>

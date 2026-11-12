@@ -96,19 +96,23 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--faint);
+  background: transparent;
+  border: 2px solid var(--border-strong);
 }
 
-.provider-toggle[data-provider='libre'] .provider-dot {
+.provider-toggle[data-provider='libre']:has(input:checked) .provider-dot {
   background: var(--accent-solid);
+  border-color: var(--accent-solid);
 }
 
-.provider-toggle[data-provider='google'] .provider-dot {
+.provider-toggle[data-provider='google']:has(input:checked) .provider-dot {
   background: var(--google);
+  border-color: var(--google);
 }
 
-.provider-toggle[data-provider='bing'] .provider-dot {
+.provider-toggle[data-provider='bing']:has(input:checked) .provider-dot {
   background: var(--teal);
+  border-color: var(--teal);
 }
 
 .provider-toggle:has(input:checked) .provider-name {
