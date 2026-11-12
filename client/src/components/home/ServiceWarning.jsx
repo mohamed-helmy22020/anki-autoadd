@@ -18,9 +18,8 @@ export function ServiceWarning({ health }) {
       <strong>Heads up.</strong>{' '}
       {problems.map((problem, index) => (
         <span key={problem.name}>
-          {index > 0 && ' '}
-          {problem.name} is not responding
-          {problem.error ? ` — ${problem.error}` : '.'}
+          {index > 0 && ' · '}
+          {problem.error || `${problem.name} is offline`}
         </span>
       ))}
     </div>

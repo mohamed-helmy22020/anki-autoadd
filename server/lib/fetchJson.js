@@ -14,12 +14,8 @@ export async function fetchJson(url, { method = 'GET', headers, body, timeout = 
       body,
       signal: AbortSignal.timeout(timeout),
     });
-  } catch (error) {
-    const reason =
-      error.name === 'TimeoutError'
-        ? `timed out after ${Math.round(timeout / 1000)}s`
-        : error.cause?.code || error.message;
-    throw new HttpError(502, `${service} is not reachable at ${url} (${reason}).`);
+  } catch {
+    throw new HttpError(502, `${service} is offline.`);
   }
 
   const text = await response.text();
