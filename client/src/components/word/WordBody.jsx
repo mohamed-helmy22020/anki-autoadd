@@ -17,7 +17,7 @@ import { TranslationError } from './TranslationError.jsx';
 import { TranslationGrid } from './TranslationGrid.jsx';
 import { WordFooter } from './WordFooter.jsx';
 
-export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, initial, routeBase = 'word' }) {
+export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, initial, routeBase = 'sentence' }) {
   const { settings, languages, notify } = useApp();
   const { save: saveEntry } = useSaved();
   const router = useRouter();

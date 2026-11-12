@@ -14,8 +14,7 @@ export function LookupForm() {
     event.preventDefault();
     const word = value.trim();
     if (!word) return;
-    const isSentence = word.split(/\s+/).length > 1;
-    const base = isSentence ? '/sentence' : '/word';
+    const base = '/sentence';
     const params = new URLSearchParams({
       source: settings.sourceLang,
       target: settings.targetLang,
