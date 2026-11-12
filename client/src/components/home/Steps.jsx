@@ -4,17 +4,17 @@ const STEPS = [
   {
     number: 1,
     title: 'Look it up',
-    text: 'LibreTranslate returns a main translation plus three alternatives.',
+    text: 'Type a word or a full sentence. On a sentence, click any word to see just that word.',
   },
   {
     number: 2,
     title: 'Pick your favourite',
-    text: 'Add your own wording too if none of the suggestions fit.',
+    text: 'LibreTranslate and Google Translate side by side, plus alternatives you can edit.',
   },
   {
     number: 3,
     title: 'Send it to Anki',
-    text: 'One click adds a note to the deck and note type you configured.',
+    text: 'Add straight to Anki, save for later, or keep the offline queue until services return.',
   },
 ];
 

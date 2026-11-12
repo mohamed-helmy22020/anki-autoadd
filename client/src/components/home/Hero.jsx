@@ -9,15 +9,15 @@ export function Hero({ health, recent }) {
   return (
     <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow">LibreTranslate → Anki</p>
+        <p className="eyebrow">Words &amp; sentences → Anki</p>
         <h1>
-          Turn a word into
+          Turn any word or sentence
           <br />
-          a flashcard.
+          into a flashcard.
         </h1>
         <p className="hero-lead">
-          Look up a word, compare a few translations, and send the one you like straight to your
-          Anki deck.
+          Look up a word or a full sentence, compare translations side by side, and send the one
+          you like straight to your Anki deck.
         </p>
 
         <LookupForm />
