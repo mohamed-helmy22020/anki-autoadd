@@ -3,10 +3,7 @@
 import { TranslationCard } from './TranslationCard.jsx';
 
 export function TranslationGrid({
-  mainText,
-  mainBadge,
-  secondary,
-  bing,
+  providers,
   alternatives,
   extras,
   addStates,
@@ -21,12 +18,13 @@ export function TranslationGrid({
 }) {
   return (
     <div className="card-grid">
-      {mainText && (
+      {providers.map((provider, index) => (
         <TranslationCard
-          text={mainText}
-          badge={mainBadge}
-          primary
-          status={addStates[mainText]}
+          key={`${provider.text}-${index}`}
+          text={provider.text}
+          badge={provider.badge}
+          primary={index === 0}
+          status={addStates[provider.text]}
           lang={lang}
           voiceName={voiceName}
           rate={rate}
@@ -34,41 +32,9 @@ export function TranslationGrid({
           volume={volume}
           onAdd={onAdd}
           onEdit={onEdit}
-        onSave={onSave}
+          onSave={onSave}
         />
-      )}
-
-      {secondary && (
-        <TranslationCard
-          text={secondary.text}
-          badge={secondary.badge}
-          status={addStates[secondary.text]}
-          lang={lang}
-          voiceName={voiceName}
-          rate={rate}
-          pitch={pitch}
-          volume={volume}
-          onAdd={onAdd}
-          onEdit={onEdit}
-        onSave={onSave}
-        />
-      )}
-
-      {bing && (
-        <TranslationCard
-          text={bing.text}
-          badge={bing.badge}
-          status={addStates[bing.text]}
-          lang={lang}
-          voiceName={voiceName}
-          rate={rate}
-          pitch={pitch}
-          volume={volume}
-          onAdd={onAdd}
-          onEdit={onEdit}
-        onSave={onSave}
-        />
-      )}
+      ))}
 
       {alternatives.map((alternative, index) => (
         <TranslationCard
@@ -83,7 +49,7 @@ export function TranslationGrid({
           volume={volume}
           onAdd={onAdd}
           onEdit={onEdit}
-        onSave={onSave}
+          onSave={onSave}
         />
       ))}
 
@@ -100,7 +66,7 @@ export function TranslationGrid({
           volume={volume}
           onAdd={onAdd}
           onEdit={onEdit}
-        onSave={onSave}
+          onSave={onSave}
         />
       ))}
     </div>

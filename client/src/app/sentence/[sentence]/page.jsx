@@ -1,22 +1,8 @@
 import { Suspense } from 'react';
 import { SentenceHeaderClient } from '../../../components/sentence/SentenceHeaderClient.jsx';
 import { SentenceBody } from '../../../components/sentence/SentenceBody.jsx';
-import { fetchTranslations } from '../../../lib/fetchTranslations.js';
 import { safeDecode } from '../../../utils/safeDecode.js';
 import { LoadingCards } from '../../../components/word/LoadingCards.jsx';
-
-async function SentenceBodyData({ sentence, source, target, alternatives }) {
-  const initial = await fetchTranslations({ word: sentence, source, target, alternatives });
-  return (
-    <SentenceBody
-      sentence={sentence}
-      source={source}
-      target={target}
-      alternatives={alternatives}
-      initial={initial}
-    />
-  );
-}
 
 async function Resolved({ params, searchParams }) {
   const resolvedParams = await params;
@@ -27,9 +13,12 @@ async function Resolved({ params, searchParams }) {
   const alternatives = Number(resolvedSearch?.alternatives) || 3;
 
   return (
-    <Suspense fallback={<LoadingCards />}>
-      <SentenceBodyData sentence={sentence} source={source} target={target} alternatives={alternatives} />
-    </Suspense>
+    <SentenceBody
+      sentence={sentence}
+      source={source}
+      target={target}
+      alternatives={alternatives}
+    />
   );
 }
 

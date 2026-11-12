@@ -64,10 +64,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
   }, [word, initial]);
 
   const {
-    primaryText,
-    primaryBadge,
-    secondary,
-    bing,
+    providers,
     alternatives,
     detectedLanguage,
     translations,
@@ -96,7 +93,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
     return <TranslationError word={word} error={state.error} onRetry={refresh} />;
   }
 
-  if (!primaryText) return null;
+  if (!providers.length) return null;
 
   return (
     <>
@@ -108,10 +105,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
       )}
 
       <TranslationGrid
-        mainText={primaryText}
-        mainBadge={primaryBadge}
-        secondary={secondary}
-        bing={bing}
+        providers={providers}
         alternatives={alternatives}
         extras={extras}
         addStates={addStates}
