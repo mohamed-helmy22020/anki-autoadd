@@ -15,7 +15,7 @@ import { TranslationError } from './TranslationError.jsx';
 import { TranslationGrid } from './TranslationGrid.jsx';
 import { WordFooter } from './WordFooter.jsx';
 
-export function WordBody({ word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, initial }) {
+export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, initial, routeBase = 'word' }) {
   const { settings, languages, notify } = useApp();
   const router = useRouter();
   const [attempt, setAttempt] = useState(0);
@@ -50,9 +50,9 @@ export function WordBody({ word, sourceLang: sourceProp, targetLang: targetProp,
         target: targetProp ?? settings.targetLang,
         alternatives: String(settings.alternativesCount),
       });
-      router.replace(`/word/${encodeURIComponent(word)}?${params}`);
+      router.replace(`/${routeBase}/${encodeURIComponent(routeWord)}?${params}`);
     }
-  }, [settings.alternativesCount, alternativesProp, word, sourceProp, targetProp, router, settings.sourceLang, settings.targetLang]);
+  }, [settings.alternativesCount, alternativesProp, routeWord, sourceProp, targetProp, router, settings.sourceLang, settings.targetLang]);
 
   useEffect(() => {
     if (word && (initial?.libre || initial?.google)) {

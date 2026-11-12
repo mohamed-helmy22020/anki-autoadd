@@ -1,0 +1,36 @@
+/* ---------- Sentence page ---------- */
+
+.sentence-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.15em;
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.sentence-word {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 4px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.sentence-word:hover {
+  background: var(--surface-2);
+  color: var(--accent-strong);
+}
+
+.sentence-word:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
+}
+
+.sentence-word.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}

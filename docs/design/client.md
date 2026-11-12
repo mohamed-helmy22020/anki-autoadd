@@ -38,6 +38,12 @@ Pages receive what they need as props; there is no global store.
 
 `components/word/WordPage.jsx` is the only page with data dependencies:
 
+## Sentence page
+
+`app/sentence/[sentence]/page.jsx` mirrors the word page. `SentenceBody` renders the sentence as
+clickable words; selecting a word shows that word's translation, and selecting it again (or
+another word) returns to the whole sentence. It reuses `WordBody` with `routeBase="sentence"`.
+
 - `useTranslation` fetches the translation and records the word in recent history.
 - `useAddNote` owns per-translation add state (`idle`, `loading`, `added`, `duplicate`, `error`).
 - `TranslationGrid` renders the main card, alternatives, and manually added translations.
