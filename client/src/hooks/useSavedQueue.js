@@ -14,6 +14,13 @@ export function useSavedQueue(notify) {
   const refresh = () => setSaved(loadSaved());
 
   const save = (item) => {
+    const exists = loadSaved().some(
+      (entry) => entry.word === item.word && entry.translation === item.translation,
+    );
+    if (exists) {
+      notify?.('Already saved');
+      return;
+    }
     const entry = { id: crypto.randomUUID(), createdAt: Date.now(), ...item };
     const next = addSaved(entry);
     setSaved(next);
