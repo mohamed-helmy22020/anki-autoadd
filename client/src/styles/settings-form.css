@@ -74,21 +74,58 @@
 .provider-toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 16px;
-  padding: 8px 0 2px;
+  gap: 8px;
+  padding: 2px 0;
 }
 
 .provider-toggle {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.85rem;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.82rem;
   color: var(--ink-soft);
   cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .provider-toggle input {
   accent-color: var(--accent-solid);
+}
+
+.provider-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.provider-toggle[data-provider='libre'] .provider-dot {
+  background: var(--accent-solid);
+}
+
+.provider-toggle[data-provider='google'] .provider-dot {
+  background: var(--google);
+}
+
+.provider-toggle[data-provider='bing'] .provider-dot {
+  background: var(--teal);
+}
+
+.provider-toggle:has(input:checked) {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.provider-toggle:has(input:checked) .provider-name {
+  font-weight: 650;
 }
 
 .swap-button {
