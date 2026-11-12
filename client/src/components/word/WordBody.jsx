@@ -90,7 +90,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
 
   const { addStates, addTranslation, addCustom } = useAddNote({ word, settings: effectiveSettings, notify });
 
-  if (state.loading) return <LoadingCards />;
+  if (state.loading && !state.libre && !state.google && !state.bing) return <LoadingCards />;
 
   if (state.error) {
     return <TranslationError word={word} error={state.error} onRetry={refresh} />;
@@ -100,7 +100,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
 
   return (
     <>
-      {mainProviderFailed && (
+      {mainProviderFailed && !state.loading && (
         <div className="service-warning" role="status">
           <strong>Heads up.</strong> The selected main provider is unavailable; showing the other
           translation.

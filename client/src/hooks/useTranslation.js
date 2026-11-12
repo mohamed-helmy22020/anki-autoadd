@@ -34,26 +34,50 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
     const controller = new AbortController();
     setState({ loading: true, libre: null, google: null, bing: null, error: null });
 
+    const onProvider = (name, promise) => {
+      return promise.then(
+        (value) => {
+          if (controller.signal.aborted) return value;
+          setState((current) => ({ ...current, [name]: value }));
+          return value;
+        },
+        (reason) => {
+          if (controller.signal.aborted) throw reason;
+          setState((current) => ({ ...current, [name]: null }));
+          throw reason;
+        },
+      );
+    };
+
     Promise.allSettled([
-      api.translate({
-        word,
-        source: sourceLang,
-        target: targetLang,
-        alternatives,
-        signal: controller.signal,
-      }),
-      api.googleTranslate({
-        word,
-        source: sourceLang,
-        target: targetLang,
-        signal: controller.signal,
-      }),
-      api.bingTranslate({
-        word,
-        source: sourceLang,
-        target: targetLang,
-        signal: controller.signal,
-      }),
+      onProvider(
+        'libre',
+        api.translate({
+          word,
+          source: sourceLang,
+          target: targetLang,
+          alternatives,
+          signal: controller.signal,
+        }),
+      ),
+      onProvider(
+        'google',
+        api.googleTranslate({
+          word,
+          source: sourceLang,
+          target: targetLang,
+          signal: controller.signal,
+        }),
+      ),
+      onProvider(
+        'bing',
+        api.bingTranslate({
+          word,
+          source: sourceLang,
+          target: targetLang,
+          signal: controller.signal,
+        }),
+      ),
     ]).then(([libreResult, googleResult, bingResult]) => {
       if (controller.signal.aborted) return;
 
@@ -70,7 +94,14 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
           'Translation failed.';
       }
 
-      setState({ loading: false, libre, google, bing, error });
+      setState((current) => ({
+        ...current,
+        loading: false,
+        libre,
+        google,
+        bing,
+        error,
+      }));
 
       if (libre || google || bing) addRecentWord(word);
     });
