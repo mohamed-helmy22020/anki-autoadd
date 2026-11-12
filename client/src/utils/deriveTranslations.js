@@ -65,10 +65,16 @@ export function deriveWordTranslations(state, settings, extras) {
   const sourceSpeechLang =
     settings.sourceLang === 'auto' ? detectedLanguage ?? null : settings.sourceLang;
 
+  const isBingPrimary = primaryText === bingText;
+  const isBingSecondary = secondary?.text === bingText;
+  const bingCard = bingText && !isBingPrimary && !isBingSecondary
+    ? { text: bingText, badge: 'Bing Translate' }
+    : null;
+
   const translations = [
     ...(primaryText ? [primaryText] : []),
     ...(secondary ? [secondary.text] : []),
-    ...(bingText ? [bingText] : []),
+    ...(bingCard ? [bingCard.text] : []),
     ...alternatives,
     ...extras,
   ];
@@ -78,7 +84,7 @@ export function deriveWordTranslations(state, settings, extras) {
   return {
     libre,
     google,
-    bing: bingText ? { text: bingText, badge: 'Bing Translate' } : null,
+    bing: bingCard,
     primaryText,
     primaryBadge,
     secondary,
