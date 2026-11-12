@@ -5,7 +5,11 @@ import { WordBody } from '../word/WordBody.jsx';
 
 export function SentenceBody({ sentence, source, target, alternatives }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
-  const words = sentence.split(/\s+/).filter(Boolean);
+  const words = sentence
+    .replace(/[^\p{L}\p{N}'\s]/gu, ' ')
+    .split(/\s+/)
+    .map((word) => word.replace(/^'+|'+$/g, ''))
+    .filter(Boolean);
   const selected = selectedIndex === null ? null : words[selectedIndex];
 
   const toggle = (index) => {
