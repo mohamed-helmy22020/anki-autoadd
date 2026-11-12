@@ -6,6 +6,7 @@ export function TranslationGrid({
   mainText,
   mainBadge,
   secondary,
+  bing,
   alternatives,
   extras,
   addStates,
@@ -42,6 +43,22 @@ export function TranslationGrid({
           text={secondary.text}
           badge={secondary.badge}
           status={addStates[secondary.text]}
+          lang={lang}
+          voiceName={voiceName}
+          rate={rate}
+          pitch={pitch}
+          volume={volume}
+          onAdd={onAdd}
+          onEdit={onEdit}
+        onSave={onSave}
+        />
+      )}
+
+      {bing && (
+        <TranslationCard
+          text={bing.text}
+          badge={bing.badge}
+          status={addStates[bing.text]}
           lang={lang}
           voiceName={voiceName}
           rate={rate}

@@ -13,9 +13,10 @@ async function fetchTranslationsCached({ word, source, target, alternatives = 3 
   });
   const googleParams = new URLSearchParams({ q: word, source, target });
 
-  const [libreResult, googleResult] = await Promise.allSettled([
+  const [libreResult, googleResult, bingResult] = await Promise.allSettled([
     fetch(`${base}/api/translate?${params}`),
     fetch(`${base}/api/google-translate?${googleParams}`),
+    fetch(`${base}/api/bing-translate?${googleParams}`),
   ]);
 
   let libre = null;
@@ -28,12 +29,17 @@ async function fetchTranslationsCached({ word, source, target, alternatives = 3 
     google = await googleResult.value.json();
   }
 
+  let bing = null;
+  if (bingResult.status === 'fulfilled' && bingResult.value.ok) {
+    bing = await bingResult.value.json();
+  }
+
   let error = null;
-  if (!libre && !google) {
+  if (!libre && !google && !bing) {
     error = 'Translation failed.';
   }
 
-  return { libre, google, error };
+  return { libre, google, bing, error };
 }
 
 async function fetchTranslationsUncached({ word, source, target, alternatives = 3 }) {
@@ -46,9 +52,10 @@ async function fetchTranslationsUncached({ word, source, target, alternatives = 
   });
   const googleParams = new URLSearchParams({ q: word, source, target });
 
-  const [libreResult, googleResult] = await Promise.allSettled([
+  const [libreResult, googleResult, bingResult] = await Promise.allSettled([
     fetch(`${base}/api/translate?${params}`),
     fetch(`${base}/api/google-translate?${googleParams}`),
+    fetch(`${base}/api/bing-translate?${googleParams}`),
   ]);
 
   let libre = null;
@@ -61,12 +68,17 @@ async function fetchTranslationsUncached({ word, source, target, alternatives = 
     google = await googleResult.value.json();
   }
 
+  let bing = null;
+  if (bingResult.status === 'fulfilled' && bingResult.value.ok) {
+    bing = await bingResult.value.json();
+  }
+
   let error = null;
-  if (!libre && !google) {
+  if (!libre && !google && !bing) {
     error = 'Translation failed.';
   }
 
-  return { libre, google, error };
+  return { libre, google, bing, error };
 }
 
 export async function fetchTranslations(args) {

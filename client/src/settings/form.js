@@ -13,7 +13,7 @@ export function normalizeDraft(draft) {
     backField: draft.backField.trim(),
     tags: draft.tags.trim(),
     mainTranslationProvider:
-      draft.mainTranslationProvider === 'google' ? 'google' : 'libre',
+      draft.mainTranslationProvider === 'google' ? 'google' : draft.mainTranslationProvider === 'bing' ? 'bing' : 'libre',
     alternativesCount: Number.isFinite(alternatives)
       ? Math.min(Math.max(Math.round(alternatives), 0), 5)
       : 3,
@@ -44,7 +44,7 @@ export function validateSettings(settings) {
   if (settings.frontField === settings.backField) {
     return 'The front and back fields must be different.';
   }
-  if (settings.mainTranslationProvider !== 'libre' && settings.mainTranslationProvider !== 'google') {
+  if (!['libre', 'google', 'bing'].includes(settings.mainTranslationProvider)) {
     return 'Choose a main translation provider.';
   }
   const alternatives = Number(settings.alternativesCount);

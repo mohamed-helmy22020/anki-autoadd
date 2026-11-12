@@ -65,6 +65,7 @@ export function TranslationSettings({ draft, languages, onChange }) {
           >
             <option value="libre">LibreTranslate</option>
             <option value="google">Google Translate</option>
+            <option value="bing">Bing Translate</option>
           </select>
         </label>
 

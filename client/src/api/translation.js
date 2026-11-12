@@ -25,4 +25,14 @@ export const translationApi = {
 
     return request(`/api/google-translate?${params}`, { signal });
   },
+
+  bingTranslate({ word, source, target, signal }) {
+    const params = new URLSearchParams({
+      q: word,
+      source,
+      target,
+    });
+
+    return request(`/api/bing-translate?${params}`, { signal });
+  },
 };

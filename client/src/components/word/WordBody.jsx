@@ -67,6 +67,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
     primaryText,
     primaryBadge,
     secondary,
+    bing,
     alternatives,
     detectedLanguage,
     translations,
@@ -110,6 +111,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
         mainText={primaryText}
         mainBadge={primaryBadge}
         secondary={secondary}
+        bing={bing}
         alternatives={alternatives}
         extras={extras}
         addStates={addStates}

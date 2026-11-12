@@ -9,6 +9,7 @@
     "test": "node --test test"
   },
   "dependencies": {
+    "bing-translate-api": "^4.3.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2"
   }

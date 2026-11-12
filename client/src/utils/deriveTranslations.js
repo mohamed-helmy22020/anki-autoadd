@@ -1,14 +1,30 @@
 export function deriveWordTranslations(state, settings, extras) {
   const libre = state.libre;
   const google = state.google;
+  const bing = state.bing;
+  const mainIsBing = settings.mainTranslationProvider === 'bing';
   const mainIsGoogle = settings.mainTranslationProvider === 'google';
 
   const libreText = libre?.translatedText;
   const googleText = google?.translatedText;
+  const bingText = bing?.translatedText;
+
+  const mainText = mainIsBing
+    ? bingText
+    : mainIsGoogle
+      ? googleText
+      : libreText;
+  const mainBadge = mainIsBing
+    ? 'Bing Translate'
+    : mainIsGoogle
+      ? 'Google Translate'
+      : 'Main translation';
 
   let primaryText = null;
-  let primaryBadge = 'Main translation';
-  if (mainIsGoogle) {
+  let primaryBadge = mainBadge;
+  if (mainText) {
+    primaryText = mainText;
+  } else if (mainIsBing) {
     if (googleText) {
       primaryText = googleText;
       primaryBadge = 'Google Translate';
@@ -16,18 +32,29 @@ export function deriveWordTranslations(state, settings, extras) {
       primaryText = libreText;
       primaryBadge = 'LibreTranslate';
     }
-  } else {
+  } else if (mainIsGoogle) {
     if (libreText) {
       primaryText = libreText;
-      primaryBadge = 'Main translation';
-    } else if (googleText) {
-      primaryText = googleText;
-      primaryBadge = 'Google Translate';
+      primaryBadge = 'LibreTranslate';
+    } else if (bingText) {
+      primaryText = bingText;
+      primaryBadge = 'Bing Translate';
     }
+  } else if (googleText) {
+    primaryText = googleText;
+    primaryBadge = 'Google Translate';
+  } else if (bingText) {
+    primaryText = bingText;
+    primaryBadge = 'Bing Translate';
   }
 
-  const secondary =
-    libreText && googleText
+  const secondary = mainIsBing
+    ? libreText
+      ? { text: libreText, badge: 'LibreTranslate' }
+      : googleText
+        ? { text: googleText, badge: 'Google Translate' }
+        : null
+    : libreText && googleText
       ? mainIsGoogle
         ? { text: libreText, badge: 'LibreTranslate' }
         : { text: googleText, badge: 'Google Translate' }
@@ -41,15 +68,17 @@ export function deriveWordTranslations(state, settings, extras) {
   const translations = [
     ...(primaryText ? [primaryText] : []),
     ...(secondary ? [secondary.text] : []),
+    ...(bingText ? [bingText] : []),
     ...alternatives,
     ...extras,
   ];
 
-  const mainProviderFailed = mainIsGoogle ? !googleText : !libreText;
+  const mainProviderFailed = !mainText;
 
   return {
     libre,
     google,
+    bing: bingText ? { text: bingText, badge: 'Bing Translate' } : null,
     primaryText,
     primaryBadge,
     secondary,

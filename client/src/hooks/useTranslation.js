@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { addRecentWord } from '../storage/recent.js';
 
-const INITIAL_STATE = { loading: true, libre: null, google: null, error: null };
+const INITIAL_STATE = { loading: true, libre: null, google: null, bing: null, error: null };
 
 function stateFromInitial(initial) {
   if (!initial) return INITIAL_STATE;
@@ -12,6 +12,7 @@ function stateFromInitial(initial) {
     loading: false,
     libre: initial.libre ?? null,
     google: initial.google ?? null,
+    bing: initial.bing ?? null,
     error: initial.error ?? null,
   };
 }
@@ -26,12 +27,12 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
     }
 
     if (!word) {
-      setState({ loading: false, libre: null, google: null, error: 'No word was provided.' });
+      setState({ loading: false, libre: null, google: null, bing: null, error: 'No word was provided.' });
       return undefined;
     }
 
     const controller = new AbortController();
-    setState({ loading: true, libre: null, google: null, error: null });
+    setState({ loading: true, libre: null, google: null, bing: null, error: null });
 
     Promise.allSettled([
       api.translate({
@@ -47,23 +48,31 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
         target: targetLang,
         signal: controller.signal,
       }),
-    ]).then(([libreResult, googleResult]) => {
+      api.bingTranslate({
+        word,
+        source: sourceLang,
+        target: targetLang,
+        signal: controller.signal,
+      }),
+    ]).then(([libreResult, googleResult, bingResult]) => {
       if (controller.signal.aborted) return;
 
       const libre = libreResult.status === 'fulfilled' ? libreResult.value : null;
       const google = googleResult.status === 'fulfilled' ? googleResult.value : null;
+      const bing = bingResult.status === 'fulfilled' ? bingResult.value : null;
 
       let error = null;
-      if (!libre && !google) {
+      if (!libre && !google && !bing) {
         error =
           libreResult.reason?.message ||
           googleResult.reason?.message ||
+          bingResult.reason?.message ||
           'Translation failed.';
       }
 
-      setState({ loading: false, libre, google, error });
+      setState({ loading: false, libre, google, bing, error });
 
-      if (libre || google) addRecentWord(word);
+      if (libre || google || bing) addRecentWord(word);
     });
 
     return () => controller.abort();
