@@ -18,19 +18,21 @@ export function SentenceBody({ sentence, source, target, alternatives }) {
 
   return (
     <>
-      <div className="sentence-words" role="group" aria-label="Sentence words">
-        {words.map((word, index) => (
-          <button
-            key={`${word}-${index}`}
-            type="button"
-            className={`sentence-word${selectedIndex === index ? ' is-selected' : ''}`}
-            onClick={() => toggle(index)}
-            dir="auto"
-          >
-            {word}
-          </button>
-        ))}
-      </div>
+      {words.length > 1 && (
+        <div className="sentence-words" role="group" aria-label="Sentence words">
+          {words.map((word, index) => (
+            <button
+              key={`${word}-${index}`}
+              type="button"
+              className={`sentence-word${selectedIndex === index ? ' is-selected' : ''}`}
+              onClick={() => toggle(index)}
+              dir="auto"
+            >
+              {word}
+            </button>
+          ))}
+        </div>
+      )}
 
       <WordBody
         word={selected ?? sentence}
