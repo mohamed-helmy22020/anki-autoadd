@@ -17,7 +17,16 @@ function stateFromInitial(initial) {
   };
 }
 
-export function useTranslation({ word, sourceLang, targetLang, alternatives, mainProvider, attempt, initial }) {
+export function useTranslation({
+  word,
+  sourceLang,
+  targetLang,
+  alternatives,
+  mainProvider,
+  providers,
+  attempt,
+  initial,
+}) {
   const [state, setState] = useState(() => stateFromInitial(initial));
 
   useEffect(() => {
@@ -31,6 +40,7 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
       return undefined;
     }
 
+    const enabled = (name) => providers?.[name] ?? true;
     const controller = new AbortController();
     setState({ loading: true, libre: null, google: null, bing: null, error: null });
 
@@ -49,41 +59,49 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
       );
     };
 
-    Promise.allSettled([
-      onProvider(
-        'libre',
-        api.translate({
-          word,
-          source: sourceLang,
-          target: targetLang,
-          alternatives,
-          signal: controller.signal,
-        }),
-      ),
-      onProvider(
-        'google',
-        api.googleTranslate({
-          word,
-          source: sourceLang,
-          target: targetLang,
-          signal: controller.signal,
-        }),
-      ),
-      onProvider(
-        'bing',
-        api.bingTranslate({
-          word,
-          source: sourceLang,
-          target: targetLang,
-          signal: controller.signal,
-        }),
-      ),
-    ]).then(([libreResult, googleResult, bingResult]) => {
+    const requests = [
+      enabled('libre')
+        ? onProvider(
+            'libre',
+            api.translate({
+              word,
+              source: sourceLang,
+              target: targetLang,
+              alternatives,
+              signal: controller.signal,
+            }),
+          )
+        : Promise.resolve(null),
+      enabled('google')
+        ? onProvider(
+            'google',
+            api.googleTranslate({
+              word,
+              source: sourceLang,
+              target: targetLang,
+              signal: controller.signal,
+            }),
+          )
+        : Promise.resolve(null),
+      enabled('bing')
+        ? onProvider(
+            'bing',
+            api.bingTranslate({
+              word,
+              source: sourceLang,
+              target: targetLang,
+              signal: controller.signal,
+            }),
+          )
+        : Promise.resolve(null),
+    ];
+
+    Promise.allSettled(requests).then(([libreResult, googleResult, bingResult]) => {
       if (controller.signal.aborted) return;
 
-      const libre = libreResult.status === 'fulfilled' ? libreResult.value : null;
-      const google = googleResult.status === 'fulfilled' ? googleResult.value : null;
-      const bing = bingResult.status === 'fulfilled' ? bingResult.value : null;
+      const libre = enabled('libre') && libreResult.status === 'fulfilled' ? libreResult.value : null;
+      const google = enabled('google') && googleResult.status === 'fulfilled' ? googleResult.value : null;
+      const bing = enabled('bing') && bingResult.status === 'fulfilled' ? bingResult.value : null;
 
       let error = null;
       if (!libre && !google && !bing) {
@@ -107,7 +125,7 @@ export function useTranslation({ word, sourceLang, targetLang, alternatives, mai
     });
 
     return () => controller.abort();
-  }, [word, sourceLang, targetLang, alternatives, mainProvider, attempt, initial]);
+  }, [word, sourceLang, targetLang, alternatives, mainProvider, providers, attempt, initial]);
 
   useEffect(() => {
     if (initial) {

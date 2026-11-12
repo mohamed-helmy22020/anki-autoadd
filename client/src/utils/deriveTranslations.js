@@ -19,12 +19,13 @@ export function deriveWordTranslations(state, settings, extras) {
   };
 
   const available = Object.keys(BADGES).filter((key) => texts[key]);
+  const enabled = (key) => settings.providers?.[key] ?? true;
   const order = [mainProvider, ...ORDER_AFTER_MAIN[mainProvider]];
   const providers = order
-    .filter((key) => texts[key])
+    .filter((key) => enabled(key) && texts[key])
     .map((key) => ({ key, text: texts[key], badge: BADGES[key] }));
 
-  const alternatives = state.libre?.alternatives ?? [];
+  const alternatives = enabled('libre') ? state.libre?.alternatives ?? [] : [];
   const detectedLanguage = state.libre?.detectedLanguage?.language;
   const sourceSpeechLang =
     settings.sourceLang === 'auto' ? detectedLanguage ?? null : settings.sourceLang;

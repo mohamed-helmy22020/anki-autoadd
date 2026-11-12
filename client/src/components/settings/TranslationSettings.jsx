@@ -58,6 +58,31 @@ export function TranslationSettings({ draft, languages, onChange }) {
 
       <div className="field-grid">
         <label className="field">
+          <span>Providers</span>
+          <div className="provider-toggles">
+            {['libre', 'google', 'bing'].map((key) => (
+              <label key={key} className="provider-toggle">
+                <input
+                  type="checkbox"
+                  checked={draft.providers?.[key] ?? true}
+                  onChange={(event) =>
+                    onChange('providers', {
+                      ...(draft.providers ?? {}),
+                      [key]: event.target.checked,
+                    })
+                  }
+                />
+                <span>
+                  {key === 'libre' && 'LibreTranslate'}
+                  {key === 'google' && 'Google Translate'}
+                  {key === 'bing' && 'Bing Translate'}
+                </span>
+              </label>
+            ))}
+          </div>
+        </label>
+
+        <label className="field">
           <span>Main translation provider</span>
           <select
             value={draft.mainTranslationProvider}

@@ -38,6 +38,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
     targetLang: effectiveSettings.targetLang,
     alternatives: effectiveSettings.alternativesCount,
     mainProvider: effectiveSettings.mainTranslationProvider,
+    providers: effectiveSettings.providers,
     attempt,
     initial: attempt === 0 ? initial : undefined,
   });

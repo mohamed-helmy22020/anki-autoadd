@@ -14,6 +14,11 @@ export function normalizeDraft(draft) {
     tags: draft.tags.trim(),
     mainTranslationProvider:
       draft.mainTranslationProvider === 'google' ? 'google' : draft.mainTranslationProvider === 'bing' ? 'bing' : 'libre',
+    providers: {
+      libre: Boolean(draft.providers?.libre ?? true),
+      google: Boolean(draft.providers?.google ?? true),
+      bing: Boolean(draft.providers?.bing ?? true),
+    },
     alternativesCount: Number.isFinite(alternatives)
       ? Math.min(Math.max(Math.round(alternatives), 0), 5)
       : 3,
@@ -46,6 +51,12 @@ export function validateSettings(settings) {
   }
   if (!['libre', 'google', 'bing'].includes(settings.mainTranslationProvider)) {
     return 'Choose a main translation provider.';
+  }
+  const enabledProviders = ['libre', 'google', 'bing'].filter(
+    (key) => settings.providers?.[key] ?? true,
+  );
+  if (enabledProviders.length === 0) {
+    return 'Enable at least one translation provider.';
   }
   const alternatives = Number(settings.alternativesCount);
   if (!Number.isInteger(alternatives) || alternatives < 0 || alternatives > 5) {

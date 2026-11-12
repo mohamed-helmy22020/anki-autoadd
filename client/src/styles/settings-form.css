@@ -71,6 +71,26 @@
   margin-top: 16px;
 }
 
+.provider-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 8px 0 2px;
+}
+
+.provider-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.provider-toggle input {
+  accent-color: var(--accent-solid);
+}
+
 .swap-button {
   display: grid;
   place-items: center;
