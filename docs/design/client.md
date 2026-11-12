@@ -44,6 +44,11 @@ Pages receive what they need as props; there is no global store.
 clickable words; selecting a word shows that word's translation, and selecting it again (or
 another word) returns to the whole sentence. It reuses `WordBody` with `routeBase="sentence"`.
 
+## Pending and saved notes
+
+Pending notes (queued Anki additions) and saved notes are managed by `usePendingQueue` and
+`useSavedQueue`, with explorers in `components/pending` and `components/saved`.
+
 - `useTranslation` fetches the translation and records the word in recent history.
 - `useAddNote` owns per-translation add state (`idle`, `loading`, `added`, `duplicate`, `error`).
 - `TranslationGrid` renders the main card, alternatives, and manually added translations.
