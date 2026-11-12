@@ -14,12 +14,14 @@ export function LookupForm() {
     event.preventDefault();
     const word = value.trim();
     if (!word) return;
+    const isSentence = word.split(/\s+/).length > 1;
+    const base = isSentence ? '/sentence' : '/word';
     const params = new URLSearchParams({
       source: settings.sourceLang,
       target: settings.targetLang,
       alternatives: String(settings.alternativesCount),
     });
-    router.push(`/word/${encodeURIComponent(word)}?${params}`);
+    router.push(`${base}/${encodeURIComponent(word)}?${params}`);
   };
 
   return (

@@ -19,12 +19,14 @@ export function RecentWords({ words }) {
             type="button"
             className="chip"
             onClick={() => {
+              const isSentence = word.trim().split(/\s+/).length > 1;
+              const base = isSentence ? '/sentence' : '/word';
               const params = new URLSearchParams({
                 source: settings.sourceLang,
                 target: settings.targetLang,
                 alternatives: String(settings.alternativesCount),
               });
-              router.push(`/word/${encodeURIComponent(word)}?${params}`);
+              router.push(`${base}/${encodeURIComponent(word)}?${params}`);
             }}
           >
             {word}
