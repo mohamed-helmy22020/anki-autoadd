@@ -11,7 +11,8 @@
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--glass-faint);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .step-number {

@@ -14,6 +14,8 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background:
     radial-gradient(1100px 560px at 88% -12%, var(--bg-glow-accent), transparent 62%),
     radial-gradient(820px 480px at -12% 8%, var(--bg-glow-teal), transparent 58%),
