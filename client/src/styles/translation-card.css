@@ -66,6 +66,21 @@
   color: var(--accent-strong);
 }
 
+.badge-libre {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.badge-google {
+  background: var(--google-soft);
+  color: var(--google);
+}
+
+.badge-bing {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
 .badge-muted {
   background: transparent;
   border: 1px solid var(--accent-line);

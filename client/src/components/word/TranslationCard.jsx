@@ -20,12 +20,18 @@ export function TranslationCard({
   onSave,
 }) {
   const state = status?.status ?? 'idle';
+  const badgeClass = badge?.includes('Google')
+    ? 'badge badge-google'
+    : badge?.includes('Bing')
+      ? 'badge badge-bing'
+      : badge?.includes('Libre')
+        ? 'badge badge-libre'
+        : 'badge';
 
   return (
     <article className={`translation-card${primary ? ' is-primary' : ''}`}>
       <div className="card-top">
-        <span className={`badge${primary ? ' badge-primary' : ''}`}>{badge}</span>
-        {primary && <span className="badge badge-muted">LibreTranslate</span>}
+        <span className={`${badgeClass}${primary ? ' badge-primary' : ''}`}>{badge}</span>
         <SpeakButton
           text={text}
           lang={lang}
