@@ -9,15 +9,13 @@ import { useSaved } from '../../context/SavedContext.jsx';
 import { languageName } from '../../utils/languageName.js';
 import { deriveWordTranslations } from '../../utils/deriveTranslations.js';
 import { parseTags } from '../../settings/index.js';
-import { addRecentWord } from '../../storage/recent.js';
 import { EditNoteDialog } from './EditNoteDialog.jsx';
-import { LoadingCards } from './LoadingCards.jsx';
 import { ManualTranslation } from './ManualTranslation.jsx';
 import { TranslationError } from './TranslationError.jsx';
 import { TranslationGrid } from './TranslationGrid.jsx';
 import { WordFooter } from './WordFooter.jsx';
 
-export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, initial, routeBase = 'sentence' }) {
+export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, routeBase = 'sentence' }) {
   const { settings, languages, notify } = useApp();
   const { save: saveEntry } = useSaved();
   const router = useRouter();
@@ -40,7 +38,6 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
     mainProvider: effectiveSettings.mainTranslationProvider,
     providers: effectiveSettings.providers,
     attempt,
-    initial: attempt === 0 ? initial : undefined,
   });
 
   useEffect(() => {
@@ -58,18 +55,10 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
     }
   }, [settings.alternativesCount, alternativesProp, routeWord, sourceProp, targetProp, router, settings.sourceLang, settings.targetLang]);
 
-  useEffect(() => {
-    if (word && (initial?.libre || initial?.google)) {
-      addRecentWord(word);
-    }
-  }, [word, initial]);
-
   const {
     providers,
     alternatives,
-    detectedLanguage,
     translations,
-    mainProviderFailed,
   } = deriveWordTranslations(state, effectiveSettings, extras);
 
   const refresh = () => setAttempt((value) => value + 1);
@@ -88,8 +77,6 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
 
   const { addStates, addTranslation, addCustom } = useAddNote({ word, settings: effectiveSettings, notify });
 
-  if (state.loading && !state.libre && !state.google && !state.bing) return <LoadingCards />;
-
   if (state.error) {
     return <TranslationError word={word} error={state.error} onRetry={refresh} />;
   }
@@ -98,13 +85,6 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
 
   return (
     <>
-      {mainProviderFailed && !state.loading && (
-        <div className="service-warning" role="status">
-          <strong>Heads up.</strong> The selected main provider is unavailable; showing the other
-          translation.
-        </div>
-      )}
-
       <TranslationGrid
         providers={providers}
         alternatives={alternatives}

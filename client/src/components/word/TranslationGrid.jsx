@@ -1,5 +1,6 @@
 'use client';
 
+import { ProviderCard } from './ProviderCard.jsx';
 import { TranslationCard } from './TranslationCard.jsx';
 
 export function TranslationGrid({
@@ -16,23 +17,20 @@ export function TranslationGrid({
   onEdit,
   onSave,
 }) {
+  const cardProps = { addStates, lang, voiceName, rate, pitch, volume, onAdd, onEdit, onSave };
+
   return (
     <div className="card-grid">
       {providers.map((provider, index) => (
-        <TranslationCard
-          key={`${provider.text}-${index}`}
-          text={provider.text}
-          badge={provider.badge}
+        <ProviderCard
+          key={
+            provider.status === 'done'
+              ? `${provider.text}-${index}`
+              : `${provider.key}-${provider.status}`
+          }
+          provider={provider}
           primary={index === 0}
-          status={addStates[provider.text]}
-          lang={lang}
-          voiceName={voiceName}
-          rate={rate}
-          pitch={pitch}
-          volume={volume}
-          onAdd={onAdd}
-          onEdit={onEdit}
-          onSave={onSave}
+          {...cardProps}
         />
       ))}
 

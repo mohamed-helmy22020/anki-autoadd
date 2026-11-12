@@ -8,7 +8,9 @@ import { SpeakButton } from '../ui/SpeakButton.jsx';
 export function TranslationCard({
   text,
   badge,
+  badgeClass = 'badge',
   primary = false,
+  error = null,
   status,
   lang,
   voiceName,
@@ -20,56 +22,59 @@ export function TranslationCard({
   onSave,
 }) {
   const state = status?.status ?? 'idle';
-  const badgeClass = badge?.includes('Google')
-    ? 'badge badge-google'
-    : badge?.includes('Bing')
-      ? 'badge badge-bing'
-      : badge?.includes('Libre')
-        ? 'badge badge-libre'
-        : 'badge';
 
   return (
-    <article className={`translation-card${primary ? ' is-primary' : ''}`}>
+    <article className={`translation-card${primary ? ' is-primary' : ''}${error ? ' has-error' : ''}`}>
       <div className="card-top">
         <span className={`${badgeClass}${primary ? ' badge-primary' : ''}`}>{badge}</span>
-        <SpeakButton
-          text={text}
-          lang={lang}
-          voiceName={voiceName}
-          rate={rate}
-          pitch={pitch}
-          volume={volume}
-          label={`Listen to ${text}`}
-        />
+        {!error && (
+          <SpeakButton
+            text={text}
+            lang={lang}
+            voiceName={voiceName}
+            rate={rate}
+            pitch={pitch}
+            volume={volume}
+            label={`Listen to ${text}`}
+          />
+        )}
       </div>
 
-      <p className="translation-text" dir="auto">
-        {text}
-      </p>
+      {error ? (
+        <p className="translation-error" role="status">
+          {error}
+        </p>
+      ) : (
+        <p className="translation-text" dir="auto">
+          {text}
+        </p>
+      )}
 
-      <div className="card-footer">
-        <div className="card-actions">
-          <AddToAnkiButton state={state} onClick={() => onAdd(text)} />
-          <button
-            type="button"
-            className="button button-ghost edit-add-button"
-            onClick={() => onEdit?.(text)}
-            disabled={state === 'loading' || state === 'added'}
-          >
-            <EditIcon className="icon" />
-            <span>Edit &amp; Add</span>
-          </button>
-          <button
-            type="button"
-            className="button button-ghost edit-add-button"
-            onClick={() => onSave?.(text)}
-          >
-            <PlusIcon className="icon" />
-            <span>Save</span>
-          </button>
+      {!error && (
+        <div className="card-footer">
+          <div className="card-actions">
+            <AddToAnkiButton state={state} onClick={() => onAdd(text)} />
+            <button
+              type="button"
+              className="button button-ghost edit-add-button"
+              onClick={() => onEdit?.(text)}
+              disabled={state === 'loading' || state === 'added'}
+            >
+              <EditIcon className="icon" />
+              <span>Edit &amp; Add</span>
+            </button>
+            <button
+              type="button"
+              className="button button-ghost edit-add-button"
+              onClick={() => onSave?.(text)}
+            >
+              <PlusIcon className="icon" />
+              <span>Save</span>
+            </button>
+          </div>
+          <CardStatus state={state} message={status?.message} noteId={status?.noteId} />
         </div>
-        <CardStatus state={state} message={status?.message} noteId={status?.noteId} />
-      </div>
+      )}
     </article>
   );
 }

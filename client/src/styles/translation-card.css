@@ -37,6 +37,10 @@
   box-shadow: var(--card-shadow);
 }
 
+.translation-card.has-error {
+  border-color: var(--danger-line);
+}
+
 .card-top {
   display: flex;
   align-items: center;
@@ -99,6 +103,15 @@
   font-size: clamp(1.8rem, 3.2vw, 2.5rem);
   line-height: 1.4;
   letter-spacing: -0.01em;
+}
+
+.translation-error {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.5;
+  color: var(--danger);
+  overflow-wrap: anywhere;
 }
 
 .card-footer {

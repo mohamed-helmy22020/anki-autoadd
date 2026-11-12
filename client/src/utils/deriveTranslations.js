@@ -1,3 +1,5 @@
+import { badgeClassName } from './badgeClassName.js';
+
 const BADGES = {
   libre: 'LibreTranslate',
   google: 'Google Translate',
@@ -12,39 +14,33 @@ const ORDER_AFTER_MAIN = {
 
 export function deriveWordTranslations(state, settings, extras) {
   const mainProvider = settings.mainTranslationProvider;
-  const texts = {
-    libre: state.libre?.translatedText ?? null,
-    google: state.google?.translatedText ?? null,
-    bing: state.bing?.translatedText ?? null,
-  };
-
-  const available = Object.keys(BADGES).filter((key) => texts[key]);
   const enabled = (key) => settings.providers?.[key] ?? true;
   const order = [mainProvider, ...ORDER_AFTER_MAIN[mainProvider]];
+
   const providers = order
-    .filter((key) => enabled(key) && texts[key])
-    .map((key) => ({ key, text: texts[key], badge: BADGES[key] }));
+    .filter((key) => enabled(key))
+    .map((key) => describeProvider(state.providers?.[key], key));
 
-  const alternatives = enabled('libre') ? state.libre?.alternatives ?? [] : [];
-  const detectedLanguage = state.libre?.detectedLanguage?.language;
-  const sourceSpeechLang =
-    settings.sourceLang === 'auto' ? detectedLanguage ?? null : settings.sourceLang;
-
-  const primaryText = providers[0]?.text ?? null;
-  const mainProviderFailed = !texts[mainProvider];
+  const libre = state.providers?.libre;
+  const libreResult = enabled('libre') && libre?.status === 'done' ? libre.result : null;
+  const alternatives = libreResult?.alternatives ?? [];
 
   const translations = [
-    ...providers.map((provider) => provider.text),
+    ...providers.filter((provider) => provider.status === 'done').map((provider) => provider.text),
     ...alternatives,
     ...extras,
   ];
 
-  return {
-    providers,
-    alternatives,
-    detectedLanguage,
-    sourceSpeechLang,
-    translations,
-    mainProviderFailed,
-  };
+  return { providers, alternatives, translations };
+}
+
+function describeProvider(entry, key) {
+  const base = { key, badge: BADGES[key], badgeClass: badgeClassName(key) };
+  if (entry?.status === 'done') {
+    return { ...base, status: 'done', text: entry.result?.translatedText ?? null };
+  }
+  if (entry?.status === 'error') {
+    return { ...base, status: 'error', error: entry.error ?? 'Translation failed.' };
+  }
+  return { ...base, status: 'loading' };
 }

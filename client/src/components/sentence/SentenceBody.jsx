@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { WordBody } from '../word/WordBody.jsx';
 
-export function SentenceBody({ sentence, source, target, alternatives, initial }) {
+export function SentenceBody({ sentence, source, target, alternatives }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const words = sentence.split(/\s+/).filter(Boolean);
   const selected = selectedIndex === null ? null : words[selectedIndex];
@@ -34,7 +34,6 @@ export function SentenceBody({ sentence, source, target, alternatives, initial }
         sourceLang={source}
         targetLang={target}
         alternatives={alternatives}
-        initial={selected ? undefined : initial}
         routeBase="sentence"
       />
     </>

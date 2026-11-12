@@ -4,17 +4,14 @@ import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { addRecentWord } from '../storage/recent.js';
 
-const INITIAL_STATE = { loading: true, libre: null, google: null, bing: null, error: null };
+const KEYS = ['libre', 'google', 'bing'];
 
-function stateFromInitial(initial) {
-  if (!initial) return INITIAL_STATE;
-  return {
-    loading: false,
-    libre: initial.libre ?? null,
-    google: initial.google ?? null,
-    bing: initial.bing ?? null,
-    error: initial.error ?? null,
-  };
+function freshProviders() {
+  return Object.fromEntries(KEYS.map((key) => [key, { status: 'loading', result: null, error: null }]));
+}
+
+function updateProvider(state, key, patch) {
+  return { ...state, providers: { ...state.providers, [key]: { ...state.providers[key], ...patch } } };
 }
 
 export function useTranslation({
@@ -25,113 +22,54 @@ export function useTranslation({
   mainProvider,
   providers,
   attempt,
-  initial,
 }) {
-  const [state, setState] = useState(() => stateFromInitial(initial));
+  const [state, setState] = useState(() => ({ error: null, providers: freshProviders() }));
 
   useEffect(() => {
-    if (initial && attempt === 0) {
-      setState(stateFromInitial(initial));
-      return undefined;
-    }
-
     if (!word) {
-      setState({ loading: false, libre: null, google: null, bing: null, error: 'No word was provided.' });
+      setState({ error: 'No word was provided.', providers: freshProviders() });
       return undefined;
     }
 
-    const enabled = (name) => providers?.[name] ?? true;
+    const enabled = (key) => providers?.[key] ?? true;
     const controller = new AbortController();
-    setState({ loading: true, libre: null, google: null, bing: null, error: null });
+    setState({ error: null, providers: freshProviders() });
 
-    const onProvider = (name, promise) => {
-      return promise.then(
+    const run = (key, request) => {
+      if (!enabled(key)) return Promise.resolve(null);
+      return request().then(
         (value) => {
           if (controller.signal.aborted) return value;
-          setState((current) => ({ ...current, [name]: value }));
+          setState((current) => updateProvider(current, key, { status: 'done', result: value, error: null }));
+          addRecentWord(word);
           return value;
         },
         (reason) => {
-          if (controller.signal.aborted) throw reason;
-          setState((current) => ({ ...current, [name]: null }));
-          throw reason;
+          if (controller.signal.aborted) return null;
+          setState((current) =>
+            updateProvider(current, key, {
+              status: 'error',
+              result: null,
+              error: reason?.message ?? 'Translation failed.',
+            }),
+          );
+          return null;
         },
       );
     };
 
-    const requests = [
-      enabled('libre')
-        ? onProvider(
-            'libre',
-            api.translate({
-              word,
-              source: sourceLang,
-              target: targetLang,
-              alternatives,
-              signal: controller.signal,
-            }),
-          )
-        : Promise.resolve(null),
-      enabled('google')
-        ? onProvider(
-            'google',
-            api.googleTranslate({
-              word,
-              source: sourceLang,
-              target: targetLang,
-              signal: controller.signal,
-            }),
-          )
-        : Promise.resolve(null),
-      enabled('bing')
-        ? onProvider(
-            'bing',
-            api.bingTranslate({
-              word,
-              source: sourceLang,
-              target: targetLang,
-              signal: controller.signal,
-            }),
-          )
-        : Promise.resolve(null),
-    ];
-
-    Promise.allSettled(requests).then(([libreResult, googleResult, bingResult]) => {
-      if (controller.signal.aborted) return;
-
-      const libre = enabled('libre') && libreResult.status === 'fulfilled' ? libreResult.value : null;
-      const google = enabled('google') && googleResult.status === 'fulfilled' ? googleResult.value : null;
-      const bing = enabled('bing') && bingResult.status === 'fulfilled' ? bingResult.value : null;
-
-      let error = null;
-      if (!libre && !google && !bing) {
-        error =
-          libreResult.reason?.message ||
-          googleResult.reason?.message ||
-          bingResult.reason?.message ||
-          'Translation failed.';
-      }
-
-      setState((current) => ({
-        ...current,
-        loading: false,
-        libre,
-        google,
-        bing,
-        error,
-      }));
-
-      if (libre || google || bing) addRecentWord(word);
-    });
+    run('libre', () =>
+      api.translate({ word, source: sourceLang, target: targetLang, alternatives, signal: controller.signal }),
+    );
+    run('google', () =>
+      api.googleTranslate({ word, source: sourceLang, target: targetLang, signal: controller.signal }),
+    );
+    run('bing', () =>
+      api.bingTranslate({ word, source: sourceLang, target: targetLang, signal: controller.signal }),
+    );
 
     return () => controller.abort();
-  }, [word, sourceLang, targetLang, alternatives, mainProvider, providers, attempt, initial]);
-
-  useEffect(() => {
-    if (initial) {
-      setState(stateFromInitial(initial));
-    }
-  }, [initial]);
+  }, [word, sourceLang, targetLang, alternatives, mainProvider, providers, attempt]);
 
   return state;
 }

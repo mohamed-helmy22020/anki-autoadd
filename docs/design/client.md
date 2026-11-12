@@ -34,26 +34,30 @@ the route children, `SettingsDialog`, and the toast.
 
 Pages receive what they need as props; there is no global store.
 
-## Word page
+## Lookup pages
 
-`components/word/WordPage.jsx` is the only page with data dependencies:
+`app/sentence/[sentence]/page.jsx` is the only lookup route. `SentenceBody` renders the sentence
+as clickable words; selecting a word shows that word's translation, and selecting it again (or
+another word) returns to the whole sentence. Both views reuse `WordBody` with
+`routeBase="sentence"`; there is no server-side translation pre-fetch.
 
-## Sentence page
-
-`app/sentence/[sentence]/page.jsx` mirrors the word page. `SentenceBody` renders the sentence as
-clickable words; selecting a word shows that word's translation, and selecting it again (or
-another word) returns to the whole sentence. It reuses `WordBody` with `routeBase="sentence"`.
+Translations load progressively: `useTranslation` requests every enabled provider in parallel and
+records the word in recent history once one resolves. `deriveWordTranslations` maps each provider
+to a `loading`, `done`, or `error` entry, filtered to enabled providers only. `TranslationGrid`
+renders a skeleton card per pending provider, the error message inside the failed provider's own
+card, and nothing at all for disabled providers. Cards are ordered main provider first, then the
+remaining enabled providers, with LibreTranslate and its alternatives last.
 
 ## Pending and saved notes
 
 Pending notes (queued Anki additions) and saved notes are managed by `usePendingQueue` and
 `useSavedQueue`, with explorers in `components/pending` and `components/saved`.
 
-- `useTranslation` fetches the translation and records the word in recent history.
+- `useTranslation` fetches each enabled provider independently and records the word in recent history.
 - `useAddNote` owns per-translation add state (`idle`, `loading`, `added`, `duplicate`, `error`).
-- `TranslationGrid` renders the main card, alternatives, and manually added translations.
+- `TranslationGrid` renders provider cards, LibreTranslate alternatives, and manually added translations.
 - `ManualTranslation` validates locally that a draft is non-empty and not already listed.
-- `LoadingCards`, `TranslationError`, `WordHeader`, and `WordFooter` are presentational.
+- `LoadingCards`, `SkeletonCard`, `TranslationError`, `WordHeader`, and `WordFooter` are presentational.
 
 Each card has its own button and status, so one failed add does not affect the others.
 
