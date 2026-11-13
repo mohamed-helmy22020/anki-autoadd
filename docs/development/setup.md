@@ -57,6 +57,8 @@ because both upstreams are stateful.
 3. Run `npm run build`.
 4. Check that no source file crossed the size ceiling; split instead of growing a file.
 5. Update the matching page in [`../design/`](../design/) if the structure changed.
+6. Add an entry to `client/src/docs/sections.js` when you add a page under `docs/`; the `/docs`
+   route renders it from Markdown and needs no JSX copy.
 
 ## Conventions in one line
 

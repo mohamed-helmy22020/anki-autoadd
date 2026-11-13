@@ -29,10 +29,11 @@ Anki-Connect, and gives one place to normalize errors and escape note fields.
 
 ```text
 client/src/
-├── app/          routes: home and /sentence/[sentence]
-├── components/   app shell, home, sentence, word, settings, dialogs, icons
+├── app/          routes: home, /sentence/[sentence], /docs
+├── components/   app shell, home, sentence, word, settings, docs, dialogs, icons
 ├── hooks/        stateful logic, one concern per hook
 ├── api/          the only fetch callers
+├── docs/         documentation manifest, Markdown loader, link mapping
 ├── settings/     defaults, validation, tags, language list, storage
 ├── storage/      recent, pending, and saved lists
 ├── styles/       one stylesheet per concern, imported by styles/index.css
@@ -57,6 +58,8 @@ server/
   memory and they are safe to lose.
 - **Errors are structured.** `HttpError` carries a status; the client's `ApiError` carries the
   status and details, which is how `409` becomes *Already in Anki*.
+- **Documentation is single-sourced.** `docs/**/*.md` is the only copy; `/docs` renders it at build
+  time, and relative `.md` links become `/docs/<slug>` routes.
 
 ## Read more
 

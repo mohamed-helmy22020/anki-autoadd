@@ -1,8 +1,7 @@
 # Design overview
 
-Anki Autoadd turns a URL such as `/word/serendipity` into a translation workflow: LibreTranslate
-returns a main translation plus alternatives, and any result can be written to Anki through
-Anki-Connect.
+Anki Autoadd turns a word or a sentence into an Anki note: the client asks every enabled provider
+for a translation, you pick or edit one, and the server writes it through Anki-Connect.
 
 ## Architecture
 
@@ -10,35 +9,45 @@ Anki-Connect.
 flowchart LR
   Browser["React client"] -->|"/api/*"| Server["Express server"]
   Server -->|"POST /translate"| LT["LibreTranslate"]
+  Server -->|"HTTPS"| Google["Google Translate"]
+  Server -->|"npm package"| Bing["Bing Translate"]
   Server -->|"JSON-RPC /api/v1"| AC["Anki-Connect"]
   AC --> Anki[("Anki")]
 ```
 
-The browser never talks to LibreTranslate or Anki-Connect directly. The server keeps optional API
-keys private and avoids browser CORS/origin problems with Anki-Connect.
+The browser never talks to a translation service or Anki-Connect directly. The server keeps optional
+API keys private, avoids browser CORS/origin problems with Anki-Connect, and is the one place that
+normalizes errors and escapes note fields.
 
 ## Runtime modes
 
 | Mode | Command | Client | API |
 | --- | --- | --- | --- |
-| Development | `npm run dev` | Next.js on `:3000`, rewrites `/api` to `:3001` | Express on `:3001` |
-| Production | `npm run build && npm start` | `client/dist`, served by Express | Express on `PORT` (default `3000`) |
+| Development | `npm run dev` | `next dev` on `:3000`, rewrites `/api` to `:3001` | Express on `:3001` |
+| Production | `npm run build && npm start` | `next start` on `:3000`, same rewrite | Express on `:3001` |
+
+Next.js serves the client and handles `/`, `/sentence/[sentence]`, and `/docs` in both modes. Express
+serves only `/api`, so the browser always uses one origin and no CORS setup is needed.
 
 ## Request flows
 
 ### Lookup
 
-1. The client reads `:word` from the route and decodes it.
-2. `GET /api/translate?q=&source=&target=&alternatives=` calls LibreTranslate.
-3. The server trims the main translation, removes blanks/duplicates, and caps alternatives.
-4. The client renders one main card, up to three alternative cards, and a manual-translation form.
+1. The page reads the text, language pair, and alternative count from the URL.
+2. The client calls `/api/translate`, `/api/google-translate`, and `/api/bing-translate` in
+   parallel, skipping disabled providers.
+3. LibreTranslate returns a main translation plus alternatives; the server trims, dedupes, and caps
+   them. Google and Bing return one translation each.
+4. Each provider fills its own card, and a failure stays inside that card.
 
 ### Add to Anki
 
-1. The client posts the word, chosen translation, and current settings to `POST /api/anki/notes`.
+1. The client posts the word, chosen translation, deck, note type, fields, and tags to
+   `POST /api/anki/notes`.
 2. The server validates required strings and builds a note with HTML-escaped field values.
-3. It calls `notes.validate`, mapping duplicate notes to HTTP `409` and other issues to `400`.
-4. It calls `notes.create` with `duplicates.allow: false` and returns the new note ID.
+3. It calls `notes.validate`, mapping duplicates to HTTP `409` and other issues to `400`.
+4. It calls `notes.create` with `duplicates.allow: false` and returns the new IDs.
+5. If the server or Anki cannot be reached, the client queues the note locally and retries later.
 
 ### Settings
 
@@ -49,8 +58,8 @@ defaults come from `.env` through `GET /api/config`.
 ## Configuration
 
 Environment variables live in `.env` at the repository root; see `.env.example` for the full list.
-They cover the server port, both upstream URLs/API keys, and the first-run translation/Anki
-defaults.
+They cover the server port, both required upstream URLs/API keys, and the first-run
+translation/Anki defaults. Google and Bing need no configuration.
 
 ## API surface
 
@@ -59,7 +68,9 @@ defaults.
 | `GET` | `/api/config` | First-run defaults |
 | `GET` | `/api/health` | Upstream reachability |
 | `GET` | `/api/languages` | LibreTranslate language list |
-| `GET` | `/api/translate` | Main translation plus alternatives |
+| `GET` | `/api/translate` | LibreTranslate translation plus alternatives |
+| `GET` | `/api/google-translate` | Google translation |
+| `GET` | `/api/bing-translate` | Bing translation |
 | `GET` | `/api/anki/decks` | Deck names and IDs |
 | `GET` | `/api/anki/note-types` | Note type names and IDs |
 | `GET` | `/api/anki/note-types/:name/fields` | Field names |
@@ -68,7 +79,10 @@ defaults.
 Errors are JSON: `{ "error": "message" }`, with optional `details`. Upstream failures surface as
 `502`; invalid user input as `400`; duplicates as `409`.
 
-## Documentation map
+## Documentation
+
+The guides in [`../README.md`](../README.md) are the user-facing documentation, and the same
+Markdown is rendered in the app at `/docs`. The design pages below stay next to the code:
 
 - [`client.md`](client.md) — React structure and state flow.
 - [`server.md`](server.md) — Express structure and upstream clients.

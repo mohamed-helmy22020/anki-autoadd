@@ -17,15 +17,30 @@ files. Target under ~80 lines, hard ceiling 150. Split before growing. See `AGEN
 | Stateful React logic | `client/src/hooks/` |
 | Pure client helpers | `client/src/utils/`, `client/src/settings/` |
 | API calls | `client/src/api/` |
+| Documentation manifest and Markdown plumbing | `client/src/docs/` |
 | Styles | `client/src/styles/<concern>.css` |
+| User and design documentation | `docs/**/*.md` |
 
 A file may re-export siblings from a local `index.js`; that barrel should contain exports only.
+
+## Documentation
+
+Documentation is written once, in Markdown under `docs/`. To add a page:
+
+1. Create the Markdown file in the section folder (`user-guide/`, `reference/`, `operations/`,
+   `development/`, or `design/`).
+2. Add an entry with `slug`, `file`, `title`, and `description` to
+   `client/src/docs/sections.js`.
+3. Link to it from related pages with a relative `.md` path; the app rewrites those links to
+   `/docs/<slug>` automatically.
+
+Do not copy page content into JSX. Keep each page focused on one subject and under the size ceiling.
 
 ## Naming
 
 - Files: `camelCase.js` for modules, `PascalCase.jsx` for components.
-- Components export named functions (`export function Header`), not default exports, except
-  `App.jsx`.
+- Components export named functions (`export function Header`). Only App Router files
+  (`page.jsx`, `layout.jsx`, `not-found.jsx`) use default exports, as Next.js requires.
 - Hooks start with `use`; one hook per file.
 - Server route files are plural (`decks.js`, `notes.js`); service files match the operation
   (`listDecks`, `translate`).

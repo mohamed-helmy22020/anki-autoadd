@@ -6,14 +6,16 @@ Next.js 16 (App Router). Plain JavaScript with `.jsx` only where JSX appears. No
 
 ```text
 client/src/
-├── app/                    Next.js App Router routes and layouts
+├── app/                    routes and layouts (`/`, `/sentence/[sentence]`, `/docs`)
 ├── components/             React components (mostly client components)
+│   └── docs/               docs index, sidebar, and page layout
 ├── context/                cross-page client context
+├── docs/                   documentation manifest, Markdown loader, link mapping
 ├── hooks/                  one hook per file
 ├── lib/                    server-only helpers (cached data)
 ├── api/                    fetch wrapper, split per upstream concern
 ├── settings/               defaults, localStorage, validation, tags
-├── storage/                recent-word history
+├── storage/                recent, pending, and saved lists
 ├── styles/                 one CSS concern per file
 ├── theme/                  light/dark resolution, storage, DOM application
 └── utils/                  tiny pure helpers
@@ -21,33 +23,33 @@ client/src/
 
 ## Composition
 
-`app/layout.jsx` is the server root; `components/AppShell.jsx` owns cross-page state: bootstrap
-data, health polling, the toast, and whether the settings dialog is open. It renders `Header`,
-the route children, `SettingsDialog`, and the toast.
+`app/layout.jsx` is the server root: it loads the cached config, prefetches health data, installs
+the theme script, and wraps everything in `AppShell`. `AppShell` owns cross-page state: bootstrap
+data, health polling, the toast, the settings dialog, and the pending and saved queues. It renders
+`Header`, the route children, and the dialogs.
 
-- `useBootstrap` loads config, decks, and note types, merges server defaults with
-  `FALLBACK_SETTINGS`, and exposes the current settings. Languages are static
-  (`settings/languages.js`) and are not fetched from LibreTranslate.
-- `useLanguageParams` resolves the lookup language pair from the URL, falling back to
-  detect-language and the most recent target (`anki-autoadd.recentTarget.v1`), then writes the
-  resolved pair back to the URL.
+- `useBootstrap` merges server defaults with `FALLBACK_SETTINGS`, prefers stored settings, and
+  exposes the current settings. Languages are static (`settings/languages.js`) and are not fetched
+  from LibreTranslate.
+- `useLanguageParams` resolves the lookup pair from the URL, falling back to detect-language and the
+  most recent target (`anki-autoadd.recentTarget.v1`), then writes the resolved pair back to the URL.
 - `useTheme` resolves the stored/system theme, applies `data-theme` to `<html>`, and persists the
   choice under `anki-autoadd.theme.v1`.
-- `useHealth` polls `/api/health` every 30 seconds.
-- `useToast` owns the transient success message.
+- `useHealth` polls `/api/health` every 30 seconds, after the server-side prefetch.
+- `useToast` owns the transient message.
 
 Pages receive what they need as props; there is no global store.
 
 ## Lookup pages
 
 `app/sentence/[sentence]/page.jsx` is the only lookup route. `SentenceHeaderClient` shows the
-source/target `<select>`s; changing them updates the URL. The home page's `LookupForm` uses the
-same `LanguageSelects` component and starts a lookup with the chosen pair. `SentenceBody` renders
-the sentence as clickable words; selecting a word shows that word's translation, and selecting it
-again (or another word) returns to the whole sentence. Both views reuse `WordBody` with
-`routeBase="sentence"`; there is no server-side translation pre-fetch.
+source/target `<select>`s; changing them updates the URL. The home page's `LookupForm` uses the same
+`LanguageSelects` component and starts a lookup with the chosen pair. `SentenceBody` renders the
+sentence as clickable words; selecting a word shows that word's translation, and selecting it again
+returns to the whole sentence. Both views reuse `WordBody` with `routeBase="sentence"`; there is no
+server-side translation pre-fetch.
 
-Language state lives in the URL: `useLanguageParams` defaults a missing/source to `auto` and a
+Language state lives in the URL: `useLanguageParams` defaults a missing source to `auto` and a
 missing/unsupported target to the most recent target, and replaces the URL so the pair is always
 explicit. Provider caches are keyed by `q` + source + target, so the same word in different pairs
 is cached separately. Recent words are stored with their source/target and filtered to the pair
@@ -63,13 +65,15 @@ remaining enabled providers, with LibreTranslate and its alternatives last.
 ## Pending and saved notes
 
 Pending notes (queued Anki additions) and saved notes are managed by `usePendingQueue` and
-`useSavedQueue`, with explorers in `components/pending` and `components/saved`.
+`useSavedQueue`, with explorers in `components/pending` and `components/saved`. Both lists are
+plain `localStorage` arrays; the queues retry against `/api/anki/notes` and drop duplicates.
 
-- `useTranslation` fetches each enabled provider independently and records the word in recent history.
-- `useAddNote` owns per-translation add state (`idle`, `loading`, `added`, `duplicate`, `error`).
-- `TranslationGrid` renders provider cards, LibreTranslate alternatives, and manually added translations.
-- `ManualTranslation` validates locally that a draft is non-empty and not already listed.
-- `LoadingCards`, `SkeletonCard`, `TranslationError`, `WordHeader`, and `WordFooter` are presentational.
+- `useAddNote` owns per-translation add state (`idle`, `loading`, `added`, `duplicate`, `error`,
+  `queued`) and enqueues on `0`/`502`.
+- `TranslationCard` renders **Add to Anki**, **Edit & Add**, and **Save**; `ManualTranslation`
+  validates locally that a draft is non-empty and not already listed.
+- `LoadingCards`, `SkeletonCard`, `TranslationError`, `WordHeader`, and `WordFooter` are
+  presentational.
 
 Each card has its own button and status, so one failed add does not affect the others.
 
@@ -81,6 +85,15 @@ Each card has its own button and status, so one failed add does not affect the o
 
 Validation lives in `settings/form.js`; storage in `settings/storage.js`; tag parsing in
 `settings/tags.js`. All are pure and covered by `client/test/`.
+
+## Documentation route
+
+`app/docs/page.jsx` lists every page from `src/docs/sections.js`. `app/docs/[slug]/page.jsx`
+prerenders one page per manifest entry: `loadDoc` reads the Markdown from the repository `docs/`
+directory at build time, and `Markdown` renders it with `react-markdown` + `remark-gfm`. Relative
+links between Markdown files are mapped to `/docs/<slug>` routes by `resolveHref`, and headings get
+anchor ids so deep links work. Adding a documentation page means adding Markdown under `docs/` and
+one manifest entry; nothing is duplicated in JSX.
 
 ## API layer
 
@@ -96,7 +109,8 @@ overrides those tokens under `[data-theme='dark']`; components never hard-code t
 `styles/index.css` imports the stylesheets in cascade order:
 
 `tokens → theme-dark → base → layout → header → buttons → home-hero → home-preview → home-steps →
-word-page → translation-card → manual-translation → word-footer → loading → errors →
-modal-shell → settings-form → modal-footer → toast → responsive`.
+word-page → sentence → translation-card → manual-translation → word-footer → loading → errors →
+modal-shell → settings-form → modal-footer → pending → toast → docs-layout → docs-typography →
+responsive`.
 
 Add new rules to the file matching the concern. Do not create a second import entry point.

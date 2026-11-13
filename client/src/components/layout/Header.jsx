@@ -1,6 +1,7 @@
 'use client';
 
-import { GearIcon } from '../ui/icons/index.js';
+import Link from 'next/link';
+import { BookIcon, GearIcon } from '../ui/icons/index.js';
 import { Brand } from './Brand.jsx';
 import { HealthIndicator } from './HealthIndicator.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
@@ -34,6 +35,10 @@ export function Header({ health, theme, onToggleTheme, onOpenSettings, onOpenPen
               {savedCount} saved
             </button>
           )}
+          <Link href="/docs" className="button button-ghost settings-button" aria-label="Documentation">
+            <BookIcon className="icon" />
+            <span>Docs</span>
+          </Link>
           <button type="button" className="button button-ghost settings-button" onClick={onOpenSettings}>
             <GearIcon className="icon" />
             <span>Settings</span>

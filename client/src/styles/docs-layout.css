@@ -1,0 +1,125 @@
+/* ---------- Documentation ---------- */
+
+.docs {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 22px;
+}
+
+.docs-nav {
+  display: grid;
+  gap: 20px;
+}
+
+.docs-nav-title {
+  margin-bottom: 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.docs-nav ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-nav a {
+  display: block;
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.87rem;
+  text-decoration: none;
+}
+
+.docs-nav a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.docs-nav a.is-current {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.docs-index {
+  max-width: 840px;
+}
+
+.docs-intro {
+  margin-bottom: 40px;
+}
+
+.docs-intro h1 {
+  margin: 8px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.docs-intro p:last-child {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.docs-section {
+  margin-bottom: 34px;
+}
+
+.docs-section h2 {
+  font-size: 1.1rem;
+}
+
+.docs-section > p {
+  margin: 4px 0 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-cards li {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.docs-cards a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.docs-cards a:hover {
+  color: var(--accent-strong);
+}
+
+.docs-cards span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}

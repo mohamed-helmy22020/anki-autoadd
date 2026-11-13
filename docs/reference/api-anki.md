@@ -22,7 +22,7 @@ Deck names and IDs, sorted by name.
 Field names for one note type, in Anki's order. The name is URL-encoded.
 
 ```json
-["Front", "Back"]
+{ "name": "Basic", "fields": ["Front", "Back"] }
 ```
 
 ## `POST /api/anki/notes`

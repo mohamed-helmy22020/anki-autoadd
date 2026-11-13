@@ -15,28 +15,34 @@
   <a href="https://git.sr.ht/~foosoft/anki-connect"><img src="https://img.shields.io/badge/Anki--Connect-v1-2e6da4" alt="Anki-Connect v1" /></a>
 </p>
 
-Anki Autoadd is a small self-hosted web app for language learners. Open a URL such as
-`http://localhost:3000/word/serendipity`, get a main translation plus three alternatives from
-LibreTranslate, then add any of them to an Anki deck with one click. It also lets you write your
-own translation when none of the suggestions fit.
+Anki Autoadd is a small self-hosted web app for language learners. Type a word or a sentence,
+compare translations from LibreTranslate, Google Translate, and Bing Translate, then add the one you
+like to an Anki deck with one click. It also lets you write your own translation when none of the
+suggestions fit, and documents every screen in the app at `/docs`.
 
-The Next.js client talks only to a small Express server. The server proxies LibreTranslate and
-Anki-Connect, which keeps API keys on the server and avoids browser CORS/origin restrictions with
-Anki-Connect.
+The Next.js client talks only to a small Express server. The server proxies the translation
+services and Anki-Connect, which keeps API keys on the server and avoids browser CORS/origin
+restrictions with Anki-Connect.
 
 ```mermaid
 flowchart LR
   Browser["Next.js client<br/>localhost:3000"] -->|"/api/*"| Server["Express server<br/>localhost:3001"]
   Server -->|"POST /translate"| LT["LibreTranslate<br/>localhost:5000"]
+  Server -->|"HTTPS"| GT["Google Translate"]
+  Server -->|"npm package"| BT["Bing Translate"]
   Server -->|"JSON-RPC /api/v1"| AC["Anki-Connect<br/>localhost:8765"]
   AC --> Anki[("Anki")]
 ```
 
 ## Features
 
-- **URL-driven lookup** — `/word/:word` translates the word in the URL, so lookups can be
-  bookmarked or opened from a browser search shortcut.
-- **Main translation + three alternatives** — powered by LibreTranslate's `alternatives` option.
+- **URL-driven lookup** — `/sentence/:text` translates the word or sentence in the URL, so lookups
+  can be bookmarked or opened from a browser search shortcut.
+- **Three translation providers** — LibreTranslate, Google Translate, and Bing Translate side by
+  side; enable or disable each one in Settings.
+- **Configurable alternatives** — LibreTranslate's `alternatives` option, from zero to five cards.
+- **Built-in documentation** — `/docs` renders the user guide, reference, and development pages in
+  this repository.
 - **Add your own translation** — a fourth, editable card appears when you want different wording.
 - **One-click Anki cards** — each translation has an *Add to Anki* button. Success, duplicate, and
   error states are shown on the card.
@@ -96,13 +102,13 @@ npm start
 ```
 
 `npm start` runs the Next.js client on port `3000` and the Express API on port `3001`. Open
-<http://localhost:3000/word/hello>.
+<http://localhost:3000/sentence/hello>.
 
 ## Usage
 
 1. Open the home page and type a word, or navigate directly to
-   `http://localhost:3000/word/<word>`.
-2. Review the main translation and the three alternatives returned by LibreTranslate.
+   `http://localhost:3000/sentence/<word>`.
+2. Compare the translations from the enabled providers and LibreTranslate's alternatives.
 3. Click **Add to Anki** on the card you want.
 4. Click **Add another translation** to type your own wording and add that instead.
 5. Open **Settings** to change the languages, deck, note type, fields, or tags.
@@ -141,9 +147,9 @@ root, even when it is started from the `server/` workspace.
 | `DEFAULT_BACK_FIELD` | `Back` | Note type field that receives the translation |
 | `DEFAULT_TAGS` | `anki-autoadd` | Comma-separated tags for new notes |
 
-The language selects are populated from LibreTranslate's `/languages` endpoint, so the available
-languages match your instance. Decks and note types are populated from Anki-Connect; you can still
-type a custom name into either field.
+The language selects are fixed to English and Arabic, with *Detect language* as a source option.
+Decks and note types are populated from Anki-Connect; you can still type a custom name into either
+field. Source and target can also be set per lookup with the `source` and `target` URL parameters.
 
 ## API
 
@@ -155,6 +161,8 @@ The client uses these endpoints. They are also useful from scripts.
 | `GET` | `/api/health` | Reachability of LibreTranslate and Anki-Connect |
 | `GET` | `/api/languages` | LibreTranslate language list |
 | `GET` | `/api/translate?q=&source=&target=&alternatives=` | Main translation plus alternatives |
+| `GET` | `/api/google-translate?q=&source=&target=` | Google translation |
+| `GET` | `/api/bing-translate?q=&source=&target=` | Bing translation |
 | `GET` | `/api/anki/decks` | Deck names and IDs |
 | `GET` | `/api/anki/note-types` | Note type names and IDs |
 | `GET` | `/api/anki/note-types/:name/fields` | Field names for one note type |
@@ -215,6 +223,7 @@ anki-autoadd/
 │   │   ├── hooks/                one stateful concern per hook
 │   │   ├── lib/                  server-only cached data helpers
 │   │   ├── api/                  fetch wrapper, split per concern
+│   │   ├── docs/                 documentation manifest and Markdown loader
 │   │   ├── settings/             defaults, storage, validation, tags
 │   │   ├── storage/              recent-word history
 │   │   ├── styles/               one stylesheet per concern
@@ -230,12 +239,17 @@ anki-autoadd/
 │   ├── services/
 │   │   ├── libretranslate/       language list + translation client
 │   │   ├── googletranslate/      Google Translate client
+│   │   ├── bingtranslate/        Bing Translate client
 │   │   └── anki/                 Anki-Connect v1 JSON-RPC client
 │   ├── test/                     node:test files
 │   ├── app.js                    Express app factory
 │   ├── errors.js                 central error handler
 │   └── index.js                  listen + startup log
-├── docs/
+├── docs/                         documentation, rendered in the app at /docs
+│   ├── user-guide/               using the app, screen by screen
+│   ├── reference/                configuration and the HTTP API
+│   ├── operations/               troubleshooting
+│   ├── development/              setup and architecture
 │   ├── design/                   architecture and conventions
 │   └── logo.svg
 ├── AGENTS.md                     instructions for contributors and agents
@@ -248,7 +262,8 @@ See [`docs/design/overview.md`](docs/design/overview.md) for the full module map
 ## Documentation
 
 - [`docs/README.md`](docs/README.md) — the documentation hub: user guide, configuration, API
-  reference, troubleshooting, and development setup.
+  reference, troubleshooting, and development setup. The same pages render in the app at
+  <http://localhost:3000/docs>.
 - [`AGENTS.md`](AGENTS.md) — contributor and agent instructions, including the mandatory
   small-files rule.
 - [`docs/design/overview.md`](docs/design/overview.md) — architecture, request flows, API surface.

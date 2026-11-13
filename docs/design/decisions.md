@@ -4,19 +4,19 @@ Short records of choices that shape the code. Add a new entry instead of silentl
 
 ## Server-side proxy
 
-**Decision:** the browser talks only to the Express server; the server calls LibreTranslate and
-Anki-Connect.
+**Decision:** the browser talks only to the Express server; the server calls LibreTranslate, Google,
+Bing, and Anki-Connect.
 
-**Why:** API keys stay private, browser CORS is irrelevant, and Anki-Connect origin restrictions
-can remain enabled. It also gives one place to normalize errors and escape note fields.
+**Why:** API keys stay private, browser CORS is irrelevant, and Anki-Connect origin restrictions can
+remain enabled. It also gives one place to normalize errors and escape note fields.
 
 ## Anki-Connect v1 JSON-RPC
 
-**Decision:** use `POST /api/v1` with JSON-RPC 2.0 methods (`decks.list`, `noteTypes.get`,
-`notes.validate`, `notes.create`).
+**Decision:** use `POST /api/v1` with JSON-RPC 2.0 methods (`decks.list`, `noteTypes.list`,
+`noteTypes.get`, `notes.validate`, `notes.create`).
 
-**Why:** it is the supported API for new integrations, has typed records and structured errors,
-and requires Anki 26.08+. The legacy action API at `/` is intentionally unused.
+**Why:** it is the supported API for new integrations, has typed records and structured errors, and
+requires Anki 26.08+. The legacy action API at `/` is intentionally unused.
 
 ## Validate before create
 
@@ -25,6 +25,15 @@ and requires Anki 26.08+. The legacy action API at `/` is intentionally unused.
 **Why:** validation distinguishes duplicates from field/deck problems, letting the UI show
 *Already in Anki* (HTTP `409`) instead of a generic failure. `allow: false` is a second guard
 against races.
+
+## Multiple translation providers
+
+**Decision:** query LibreTranslate, Google, and Bing independently and render one card per enabled
+provider, with a configurable main provider.
+
+**Why:** no single engine gives the wording a learner wants, and one slow or blocked provider should
+not break a lookup. Independent requests mean independent failures; disabling a provider simply
+removes its card and request.
 
 ## No automatic deck creation
 
@@ -35,26 +44,36 @@ dialog lists existing decks and still allows typing a name.
 
 ## Settings in localStorage
 
-**Decision:** language, deck, note type, fields, and tags live under
+**Decision:** language, deck, note type, fields, tags, provider choices, and speech values live under
 `anki-autoadd.settings.v1`; `.env` only supplies first-run defaults via `/api/config`.
 
 **Why:** settings are per-browser and need no server database. The server stays stateless and
 restart-safe.
 
+## Client-side queues
+
+**Decision:** notes that cannot reach Anki are queued in `localStorage`
+(`anki-autoadd.pending.v1`), and "save for later" lives in `anki-autoadd.saved.v1`.
+
+**Why:** Anki-Connect is often unavailable when Anki is closed, and a failed add should not lose the
+translation. A browser-side queue needs no database, survives reloads, retries when health recovers,
+and keeps the server stateless. The trade-off is that queues are per browser and are lost with site
+data.
+
 ## Plain JavaScript, no TypeScript
 
 **Decision:** the client and server are plain ESM JavaScript.
 
-**Why:** the app is small, and the original build was JS. Type safety comes from small pure
-modules and tests rather than a compiler step. Revisit only with a full migration, not piecemeal.
+**Why:** the app is small, and the original build was JS. Type safety comes from small pure modules
+and tests rather than a compiler step. Revisit only with a full migration, not piecemeal.
 
 ## Small-file architecture
 
 **Decision:** aggressively split modules, components, hooks, routes, services, and stylesheets.
 
-**Why:** small files are easier for humans and agents to navigate, review, and replace. The cost
-is more files and barrels, which is acceptable at this size. The rule is enforced in `AGENTS.md`
-and `conventions.md`.
+**Why:** small files are easier for humans and agents to navigate, review, and replace. The cost is
+more files and barrels, which is acceptable at this size. The rule is enforced in `AGENTS.md` and
+`conventions.md`.
 
 ## Theme
 
@@ -62,12 +81,24 @@ and `conventions.md`.
 
 **Why:** every colour already flowed through custom properties, so a dark theme only needs token
 overrides. The header toggle starts from `prefers-color-scheme`, then persists an explicit choice
-under `anki-autoadd.theme.v1`. A tiny inline script in `index.html` applies the theme before React
-loads to avoid a flash.
+under `anki-autoadd.theme.v1`. A small inline script in `app/layout.jsx` applies the theme before
+React loads to avoid a flash.
 
-## Server serves the production build
+## Next.js serves the production build
 
-**Decision:** in production Express serves `client/dist` and falls back to `index.html`; in
-development Vite serves the client and proxies `/api`.
+**Decision:** `npm start` runs `next start` on port `3000` and the Express API on `3001`; Next
+rewrites `/api` to the API, exactly as in development.
 
-**Why:** one process and one port in production, hot reload in development, and no CORS setup.
+**Why:** one origin for the browser, so no CORS configuration and no duplicated proxy rules. Next
+keeps ownership of routing, assets, and the prerendered pages, while Express stays a small JSON API.
+Development and production use the same ports and the same rewrite, so port mistakes surface
+locally rather than in production.
+
+## Documentation in Markdown
+
+**Decision:** the user documentation lives as Markdown under `docs/`, and the app renders it at
+`/docs` instead of keeping a second copy in JSX.
+
+**Why:** Markdown stays readable in the repository and on the code host, and a single source cannot
+drift from the UI. A small manifest (`client/src/docs/sections.js`) supplies navigation; the loader
+reads files at build time and maps relative `.md` links onto `/docs` routes.

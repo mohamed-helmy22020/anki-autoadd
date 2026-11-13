@@ -79,3 +79,4 @@ rewritten to the API port.
 
 - [Home page](home-page.md) — what the first screen offers.
 - [Settings](settings.md) — deck, note type, fields, tags, providers, and speech.
+- The whole documentation set is also rendered inside the app at <http://localhost:3000/docs>.

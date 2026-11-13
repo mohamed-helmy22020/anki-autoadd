@@ -5,6 +5,9 @@ translations from several providers, edit the wording if you want, and send the 
 deck through Anki-Connect. The Next.js client talks only to the small Express server in this
 repository, which proxies the translation services and Anki.
 
+These pages are Markdown files in `docs/`. The app renders the same files at
+<http://localhost:3000/docs>, so you can read them without leaving the site.
+
 ## Start here
 
 | Goal | Page |

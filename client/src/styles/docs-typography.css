@@ -1,0 +1,122 @@
+/* ---------- Documentation content ---------- */
+
+.docs-body {
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.docs-body > * + * {
+  margin-top: 14px;
+}
+
+.docs-body h1 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.docs-body h2 {
+  margin-top: 34px;
+  font-size: 1.22rem;
+  color: var(--ink);
+}
+
+.docs-body h3 {
+  margin-top: 24px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.docs-body h4 {
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.docs-body a {
+  color: var(--accent-strong);
+  text-underline-offset: 2px;
+}
+
+.docs-body strong {
+  color: var(--ink);
+}
+
+.docs-body ul,
+.docs-body ol {
+  display: grid;
+  gap: 5px;
+  padding-left: 22px;
+}
+
+.docs-body li > ul,
+.docs-body li > ol {
+  margin-top: 5px;
+}
+
+.docs-body code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  font-size: 0.84em;
+}
+
+.docs-body pre {
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.docs-body pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.82rem;
+}
+
+.docs-table {
+  overflow-x: auto;
+}
+
+.docs-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.docs-body th,
+.docs-body td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.docs-body th {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.docs-body blockquote {
+  margin: 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent-soft);
+}
+
+.docs-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.docs-body img {
+  max-width: 100%;
+}
