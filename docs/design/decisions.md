@@ -81,8 +81,9 @@ more files and barrels, which is acceptable at this size. The rule is enforced i
 
 **Why:** every colour already flowed through custom properties, so a dark theme only needs token
 overrides. The header toggle starts from `prefers-color-scheme`, then persists an explicit choice
-under `anki-autoadd.theme.v1`. A small inline script in `app/layout.jsx` applies the theme before
-React loads to avoid a flash.
+under `anki-autoadd.theme.v1`. `ThemeScript` inserts a small bootstrap script with
+`useServerInsertedHTML`, so the theme is applied before the page paints without a client-rendered
+script warning.
 
 ## Next.js serves the production build
 

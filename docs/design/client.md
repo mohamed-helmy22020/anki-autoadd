@@ -23,8 +23,8 @@ client/src/
 
 ## Composition
 
-`app/layout.jsx` is the server root: it loads the cached config, prefetches health data, installs
-the theme script, and wraps everything in `AppShell`. `AppShell` owns cross-page state: bootstrap
+`app/layout.jsx` is the server root: it loads the cached config, prefetches health data, mounts
+`ThemeScript` (which inserts the pre-paint theme bootstrap), and wraps everything in `AppShell`. `AppShell` owns cross-page state: bootstrap
 data, health polling, the toast, the settings dialog, and the pending and saved queues. It renders
 `Header`, the route children, and the dialogs.
 
