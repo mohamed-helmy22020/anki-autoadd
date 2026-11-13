@@ -1,5 +1,6 @@
 const RECENT_KEY = 'anki-autoadd.recent.v1';
 const MAX_RECENT = 8;
+export const RECENT_CLEARED_EVENT = 'anki-autoadd:recent-cleared';
 
 function normalize(item) {
   if (typeof item === 'string') {
@@ -37,6 +38,9 @@ export function clearRecentWords() {
     localStorage.removeItem(RECENT_KEY);
   } catch {
     // Ignore storage failures.
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(RECENT_CLEARED_EVENT));
   }
 }
 

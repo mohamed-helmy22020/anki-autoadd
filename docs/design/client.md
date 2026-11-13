@@ -51,7 +51,7 @@ Language state lives in the URL: `useLanguageParams` defaults a missing/source t
 missing/unsupported target to the most recent target, and replaces the URL so the pair is always
 explicit. Provider caches are keyed by `q` + source + target, so the same word in different pairs
 is cached separately. Recent words are stored with their source/target and filtered to the pair
-shown on the home page, where the list can be cleared in one action.
+shown on the home page. The Settings dialog's History section clears the whole list.
 
 Translations load progressively: `useTranslation` requests every enabled provider in parallel and
 records the word in recent history once one resolves. `deriveWordTranslations` maps each provider

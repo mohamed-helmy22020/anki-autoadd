@@ -106,6 +106,7 @@ export function AppShell({ children, initialConfig = null }) {
           settings={settings}
           defaults={defaults}
           onSave={handleSaveSettings}
+          onNotify={notify}
         />
 
         <PendingDialog

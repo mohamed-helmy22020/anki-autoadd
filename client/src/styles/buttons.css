@@ -50,6 +50,18 @@
   color: var(--ink);
 }
 
+.button-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  background: var(--danger-solid);
+  border-color: var(--danger-solid);
+  color: var(--on-danger);
+}
+
 .settings-button {
   padding: 9px 15px;
   background: var(--glass-soft);

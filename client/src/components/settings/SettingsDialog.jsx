@@ -8,6 +8,7 @@ import { normalizeDraft, validateSettings } from '../../settings/form.js';
 import { alignFields } from '../../utils/alignFields.js';
 import { CloseIcon } from '../ui/icons/index.js';
 import { AnkiSettings } from './AnkiSettings.jsx';
+import { HistorySettings } from './HistorySettings.jsx';
 import { SettingsFooter } from './SettingsFooter.jsx';
 import { SpeechSettings } from './SpeechSettings.jsx';
 import { TranslationSettings } from './TranslationSettings.jsx';
@@ -18,6 +19,7 @@ export function SettingsDialog({
   settings,
   defaults,
   onSave,
+  onNotify,
 }) {
   const [draft, setDraft] = useState(settings);
   const [error, setError] = useState('');
@@ -125,6 +127,7 @@ export function SettingsDialog({
             onChange={change}
           />
           <SpeechSettings draft={draft} onChange={change} />
+          <HistorySettings onNotify={onNotify} />
 
           {error && <p className="form-error">{error}</p>}
 
