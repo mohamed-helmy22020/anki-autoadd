@@ -5,7 +5,7 @@ import { LookupForm } from './LookupForm.jsx';
 import { RecentWords } from './RecentWords.jsx';
 import { ServiceWarning } from './ServiceWarning.jsx';
 
-export function Hero({ health, recent }) {
+export function Hero({ health, recent, source, target }) {
   return (
     <section className="hero">
       <div className="hero-copy">
@@ -21,7 +21,7 @@ export function Hero({ health, recent }) {
         </p>
 
         <LookupForm />
-        <RecentWords words={recent} />
+        <RecentWords words={recent} source={source} target={target} />
         <ServiceWarning health={health} />
       </div>
 

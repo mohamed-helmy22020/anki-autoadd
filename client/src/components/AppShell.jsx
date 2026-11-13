@@ -19,8 +19,8 @@ import { api } from '../api/index.js';
 
 const INITIAL_HEALTH = { libretranslate: null, anki: null };
 
-export function AppShell({ children, initialLanguages = [], initialConfig = null }) {
-  const { settings, setSettings, defaults, languages } = useBootstrap(initialLanguages, initialConfig);
+export function AppShell({ children, initialConfig = null }) {
+  const { settings, setSettings, defaults, languages } = useBootstrap(initialConfig);
   const [health, setHealth] = useState(INITIAL_HEALTH);
   const { theme, toggle: toggleTheme } = useTheme();
   const { toast, notify } = useToast();
@@ -106,7 +106,6 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
           settings={settings}
           defaults={defaults}
           onSave={handleSaveSettings}
-          languages={languages}
         />
 
         <PendingDialog

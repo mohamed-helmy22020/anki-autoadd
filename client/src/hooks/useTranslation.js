@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { addRecentWord } from '../storage/recent.js';
+import { storeRecentTarget } from '../settings/recentTarget.js';
 
 const KEYS = ['libre', 'google', 'bing'];
 
@@ -42,6 +43,7 @@ export function useTranslation({
           if (controller.signal.aborted) return value;
           setState((current) => updateProvider(current, key, { status: 'done', result: value, error: null }));
           addRecentWord(word, sourceLang, targetLang);
+          storeRecentTarget(targetLang);
           return value;
         },
         (reason) => {

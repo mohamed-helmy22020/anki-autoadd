@@ -1,10 +1,6 @@
 import { request } from './request.js';
 
 export const translationApi = {
-  getLanguages() {
-    return request('/api/languages');
-  },
-
   translate({ word, source, target, alternatives = 3, signal }) {
     const params = new URLSearchParams({
       q: word,

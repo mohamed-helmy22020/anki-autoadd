@@ -4,7 +4,22 @@ import Link from 'next/link';
 import { ArrowLeftIcon, Spinner } from '../ui/icons/index.js';
 import { SpeakButton } from '../ui/SpeakButton.jsx';
 
-export function WordHeader({ word, sourceLabel, targetLabel, loading, speakLang, voiceName, rate, pitch, volume, onRefresh }) {
+export function WordHeader({
+  word,
+  sourceLang,
+  targetLang,
+  sourceOptions = [],
+  targetOptions = [],
+  onSourceChange,
+  onTargetChange,
+  loading,
+  speakLang,
+  voiceName,
+  rate,
+  pitch,
+  volume,
+  onRefresh,
+}) {
   return (
     <>
       <Link href="/" className="back-link">
@@ -14,9 +29,31 @@ export function WordHeader({ word, sourceLabel, targetLabel, loading, speakLang,
 
       <header className="word-header">
         <div>
-          <p className="eyebrow">
-            {sourceLabel} → {targetLabel}
-          </p>
+          <div className="language-row-inline">
+            <select
+              value={sourceLang}
+              onChange={(event) => onSourceChange?.(event.target.value)}
+              aria-label="Source language"
+            >
+              {sourceOptions.map((language) => (
+                <option key={language.code} value={language.code}>
+                  {language.name}
+                </option>
+              ))}
+            </select>
+            <span className="language-arrow" aria-hidden="true">→</span>
+            <select
+              value={targetLang}
+              onChange={(event) => onTargetChange?.(event.target.value)}
+              aria-label="Target language"
+            >
+              {targetOptions.map((language) => (
+                <option key={language.code} value={language.code}>
+                  {language.name}
+                </option>
+              ))}
+            </select>
+          </div>
           <h1 className="word-title" dir="auto">
             {word}
           </h1>

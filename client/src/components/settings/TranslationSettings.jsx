@@ -1,60 +1,10 @@
 'use client';
 
-import { ensureOption } from '../../utils/ensureOption.js';
-import { SwapIcon } from '../ui/icons/index.js';
-
-export function TranslationSettings({ draft, languages, onChange }) {
-  const sourceOptions = ensureOption(
-    [{ code: 'auto', name: 'Detect language' }, ...languages],
-    draft.sourceLang,
-  );
-  const targetOptions = ensureOption(languages, draft.targetLang);
-
+export function TranslationSettings({ draft, onChange }) {
   return (
     <section className="settings-section">
       <h3>Translation</h3>
-      <p className="section-hint">Languages passed to LibreTranslate.</p>
-
-      <div className="language-row">
-        <label className="field">
-          <span>Translate from</span>
-          <select
-            value={draft.sourceLang}
-            onChange={(event) => onChange('sourceLang', event.target.value)}
-          >
-            {sourceOptions.map((language) => (
-              <option key={language.code} value={language.code}>
-                {language.name}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <button
-          type="button"
-          className="swap-button"
-          onClick={() => onChange('swap')}
-          disabled={draft.sourceLang === 'auto'}
-          title={draft.sourceLang === 'auto' ? 'Choose a source language to swap' : 'Swap languages'}
-          aria-label="Swap languages"
-        >
-          <SwapIcon className="icon" />
-        </button>
-
-        <label className="field">
-          <span>Translate to</span>
-          <select
-            value={draft.targetLang}
-            onChange={(event) => onChange('targetLang', event.target.value)}
-          >
-            {targetOptions.map((language) => (
-              <option key={language.code} value={language.code}>
-                {language.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+      <p className="section-hint">Which services translate your lookups.</p>
 
       <div className="field-grid">
         <div className="field">

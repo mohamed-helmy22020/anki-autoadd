@@ -5,11 +5,11 @@ import { api } from '../api/index.js';
 import { FALLBACK_SETTINGS, loadStoredSettings } from '../settings/index.js';
 import { LANGUAGES } from '../settings/languages.js';
 
-export function useBootstrap(initialLanguages = [], initialConfig = null) {
+export function useBootstrap(initialConfig = null) {
   const [stored] = useState(() => loadStoredSettings());
   const [settings, setSettings] = useState(FALLBACK_SETTINGS);
   const [defaults, setDefaults] = useState(FALLBACK_SETTINGS);
-  const [languages, setLanguages] = useState(LANGUAGES);
+  const languages = LANGUAGES;
 
   useEffect(() => {
     if (stored) setSettings({ ...FALLBACK_SETTINGS, ...stored });

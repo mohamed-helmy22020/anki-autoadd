@@ -25,8 +25,12 @@ client/src/
 data, health polling, the toast, and whether the settings dialog is open. It renders `Header`,
 the route children, `SettingsDialog`, and the toast.
 
-- `useBootstrap` loads config, languages, decks, and note types with `Promise.allSettled`, merges
-  server defaults with `FALLBACK_SETTINGS`, and exposes the current settings.
+- `useBootstrap` loads config, decks, and note types, merges server defaults with
+  `FALLBACK_SETTINGS`, and exposes the current settings. Languages are static
+  (`settings/languages.js`) and are not fetched from LibreTranslate.
+- `useLanguageParams` resolves the lookup language pair from the URL, falling back to
+  detect-language and the most recent target (`anki-autoadd.recentTarget.v1`), then writes the
+  resolved pair back to the URL.
 - `useTheme` resolves the stored/system theme, applies `data-theme` to `<html>`, and persists the
   choice under `anki-autoadd.theme.v1`.
 - `useHealth` polls `/api/health` every 30 seconds.
@@ -36,10 +40,17 @@ Pages receive what they need as props; there is no global store.
 
 ## Lookup pages
 
-`app/sentence/[sentence]/page.jsx` is the only lookup route. `SentenceBody` renders the sentence
+`app/sentence/[sentence]/page.jsx` is the only lookup route. `SentenceHeaderClient` shows the
+source/target `<select>`s; changing them updates the URL. `SentenceBody` renders the sentence
 as clickable words; selecting a word shows that word's translation, and selecting it again (or
 another word) returns to the whole sentence. Both views reuse `WordBody` with
 `routeBase="sentence"`; there is no server-side translation pre-fetch.
+
+Language state lives in the URL: `useLanguageParams` defaults a missing/source to `auto` and a
+missing/unsupported target to the most recent target, and replaces the URL so the pair is always
+explicit. Provider caches are keyed by `q` + source + target, so the same word in different pairs
+is cached separately. Recent words are stored with their source/target and filtered to the pair
+shown on the home page.
 
 Translations load progressively: `useTranslation` requests every enabled provider in parallel and
 records the word in recent history once one resolves. `deriveWordTranslations` maps each provider

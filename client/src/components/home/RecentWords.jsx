@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 
-export function RecentWords({ words }) {
+export function RecentWords({ words, source, target }) {
   const router = useRouter();
   const { settings } = useApp();
 
@@ -20,8 +20,8 @@ export function RecentWords({ words }) {
             className="chip"
             onClick={() => {
               const params = new URLSearchParams({
-                source: settings.sourceLang,
-                target: settings.targetLang,
+                source,
+                target,
                 alternatives: String(settings.alternativesCount),
               });
               router.push(`/sentence/${encodeURIComponent(word)}?${params}`);

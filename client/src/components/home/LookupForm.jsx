@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
+import { DEFAULT_SOURCE, DEFAULT_TARGET } from '../../settings/languages.js';
+import { loadRecentTarget } from '../../settings/recentTarget.js';
 import { SearchIcon } from '../ui/icons/index.js';
 
 export function LookupForm() {
@@ -14,13 +16,13 @@ export function LookupForm() {
     event.preventDefault();
     const word = value.trim();
     if (!word) return;
-    const base = '/sentence';
+    const target = loadRecentTarget() || settings.targetLang || DEFAULT_TARGET;
     const params = new URLSearchParams({
-      source: settings.sourceLang,
-      target: settings.targetLang,
+      source: DEFAULT_SOURCE,
+      target,
       alternatives: String(settings.alternativesCount),
     });
-    router.push(`${base}/${encodeURIComponent(word)}?${params}`);
+    router.push(`/sentence/${encodeURIComponent(word)}?${params}`);
   };
 
   return (

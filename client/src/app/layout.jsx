@@ -1,5 +1,4 @@
 import { AppShell } from '../components/AppShell.jsx';
-import { getCachedLanguages } from '../lib/cachedLanguages.js';
 import { getCachedConfig } from '../lib/cachedConfig.js';
 import { Suspense } from 'react';
 import HealthData from '../components/HealthData.jsx';
@@ -11,7 +10,6 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const languages = await getCachedLanguages();
   const config = await getCachedConfig();
   return (
     <html lang="en" suppressHydrationWarning>
@@ -29,7 +27,7 @@ export default async function RootLayout({ children }) {
         <Suspense fallback={null}>
           <HealthData />
         </Suspense>
-        <AppShell initialLanguages={languages} initialConfig={config}>{children}</AppShell>
+        <AppShell initialConfig={config}>{children}</AppShell>
       </body>
     </html>
   );

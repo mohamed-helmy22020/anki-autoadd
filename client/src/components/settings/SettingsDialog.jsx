@@ -18,7 +18,6 @@ export function SettingsDialog({
   settings,
   defaults,
   onSave,
-  languages,
 }) {
   const [draft, setDraft] = useState(settings);
   const [error, setError] = useState('');
@@ -76,16 +75,6 @@ export function SettingsDialog({
 
   const change = (key, value) => {
     setError('');
-
-    if (key === 'swap') {
-      setDraft((current) => ({
-        ...current,
-        sourceLang: current.targetLang,
-        targetLang: current.sourceLang,
-      }));
-      return;
-    }
-
     setDraft((current) => ({ ...current, [key]: value }));
   };
 
@@ -126,7 +115,7 @@ export function SettingsDialog({
         </div>
 
         <form className="settings-form" onSubmit={submit}>
-          <TranslationSettings draft={draft} languages={languages} onChange={change} />
+          <TranslationSettings draft={draft} onChange={change} />
           <AnkiSettings
             draft={draft}
             decks={decks}

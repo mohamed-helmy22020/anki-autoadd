@@ -8,8 +8,8 @@ async function Resolved({ params, searchParams }) {
   const resolvedParams = await params;
   const resolvedSearch = await searchParams;
   const sentence = safeDecode(resolvedParams.sentence ?? '').trim();
-  const source = resolvedSearch?.source || 'en';
-  const target = resolvedSearch?.target || 'ar';
+  const source = resolvedSearch?.source;
+  const target = resolvedSearch?.target;
   const alternatives = Number(resolvedSearch?.alternatives) || 3;
   const selectedWord = resolvedSearch?.selectedWord || undefined;
 

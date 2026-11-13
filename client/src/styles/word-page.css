@@ -35,3 +35,32 @@
   gap: 10px;
 }
 
+.language-row-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-row-inline select {
+  padding: 5px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--input-bg);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.language-row-inline select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.language-arrow {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
