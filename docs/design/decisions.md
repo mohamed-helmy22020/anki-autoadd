@@ -60,6 +60,15 @@ translation. A browser-side queue needs no database, survives reloads, retries w
 and keeps the server stateless. The trade-off is that queues are per browser and are lost with site
 data.
 
+## Manual translations in localStorage
+
+**Decision:** translations the user adds by hand are stored under `anki-autoadd.extras.v1`, keyed
+by word + source + target, in `localStorage` rather than IndexedDB.
+
+**Why:** the payload is a few short strings per word, and the lookup needs them synchronously
+while rendering. `localStorage` keeps that simple; IndexedDB only pays off for large records,
+binary data, or queries.
+
 ## Plain JavaScript, no TypeScript
 
 **Decision:** the client and server are plain ESM JavaScript.

@@ -72,7 +72,8 @@ plain `localStorage` arrays; the queues retry against `/api/anki/notes` and drop
   `queued`) and enqueues on `0`/`502`.
 - `TranslationCard` renders **Add to Anki**, **Edit & Add**, and **Save**; `ManualTranslation`
   renders the last grid card, opens an inline card form, and validates locally that a draft is
-  non-empty and not already listed.
+  non-empty and not already listed. Added translations persist in `anki-autoadd.extras.v1` per
+  word + source + target, so they reappear for the same pair.
 - `LoadingCards`, `SkeletonCard`, `TranslationError`, `WordHeader`, and `WordFooter` are
   presentational.
 

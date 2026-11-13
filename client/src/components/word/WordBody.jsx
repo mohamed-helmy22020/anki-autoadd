@@ -8,6 +8,7 @@ import { useApp } from '../../context/AppContext.jsx';
 import { useSaved } from '../../context/SavedContext.jsx';
 import { languageName } from '../../utils/languageName.js';
 import { deriveWordTranslations } from '../../utils/deriveTranslations.js';
+import { addExtra, loadExtras } from '../../storage/extras.js';
 import { parseTags } from '../../settings/index.js';
 import { EditNoteDialog } from './EditNoteDialog.jsx';
 import { ManualTranslation } from './ManualTranslation.jsx';
@@ -41,8 +42,8 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
   });
 
   useEffect(() => {
-    setExtras([]);
-  }, [word]);
+    setExtras(loadExtras(word, effectiveSettings.sourceLang, effectiveSettings.targetLang));
+  }, [word, effectiveSettings.sourceLang, effectiveSettings.targetLang]);
 
   useEffect(() => {
     if (alternativesProp !== undefined && settings.alternativesCount !== alternativesProp) {
@@ -103,7 +104,10 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
           <ManualTranslation
             key={word}
             existing={translations}
-            onAdd={(text) => setExtras((current) => [...current, text])}
+            onAdd={(text) => {
+              addExtra(word, effectiveSettings.sourceLang, effectiveSettings.targetLang, text);
+              setExtras((current) => [...current, text]);
+            }}
           />
         }
       />
