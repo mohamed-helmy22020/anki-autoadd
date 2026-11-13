@@ -108,14 +108,14 @@
   padding: 2px 4px;
   border: none;
   background: none;
-  color: var(--faint);
+  color: var(--danger);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .recent-clear:hover {
-  color: var(--ink-soft);
+  color: var(--danger-ink);
   text-decoration: underline;
 }
 
