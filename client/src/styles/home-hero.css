@@ -103,6 +103,22 @@
   flex-wrap: wrap;
 }
 
+.recent-clear {
+  margin-inline-start: auto;
+  padding: 2px 4px;
+  border: none;
+  background: none;
+  color: var(--faint);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recent-clear:hover {
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
 .chip {
   border: 1px solid var(--border);
   background: var(--glass-soft);

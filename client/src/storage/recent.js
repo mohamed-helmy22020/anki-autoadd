@@ -32,6 +32,14 @@ export function loadRecentWords(source, target) {
   }
 }
 
+export function clearRecentWords() {
+  try {
+    localStorage.removeItem(RECENT_KEY);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
 export function addRecentWord(word, source, target) {
   const trimmed = String(word ?? '').trim();
   if (!trimmed) return;

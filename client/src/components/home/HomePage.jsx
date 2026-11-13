@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
-import { loadRecentWords } from '../../storage/recent.js';
+import { loadRecentWords, clearRecentWords } from '../../storage/recent.js';
 import { DEFAULT_SOURCE, DEFAULT_TARGET } from '../../settings/languages.js';
 import { loadRecentTarget, storeRecentTarget } from '../../settings/recentTarget.js';
 import { Hero } from './Hero.jsx';
@@ -28,6 +28,11 @@ export function HomePage({ health }) {
     setRecent(loadRecentWords(next.source, next.target));
   };
 
+  const clearRecent = () => {
+    clearRecentWords();
+    setRecent([]);
+  };
+
   return (
     <>
       <Hero
@@ -36,6 +41,7 @@ export function HomePage({ health }) {
         source={pair.source}
         target={pair.target}
         onPairChange={changePair}
+        onClearRecent={clearRecent}
       />
       <Steps />
     </>

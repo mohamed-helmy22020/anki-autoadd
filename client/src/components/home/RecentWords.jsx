@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 
-export function RecentWords({ words, source, target }) {
+export function RecentWords({ words, source, target, onClear }) {
   const router = useRouter();
   const { settings } = useApp();
 
@@ -31,6 +31,14 @@ export function RecentWords({ words, source, target }) {
           </button>
         ))}
       </div>
+      <button
+        type="button"
+        className="recent-clear"
+        onClick={onClear}
+        aria-label="Clear recent words"
+      >
+        Clear
+      </button>
     </div>
   );
 }
