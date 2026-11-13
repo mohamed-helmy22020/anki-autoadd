@@ -15,7 +15,7 @@ import { TranslationError } from './TranslationError.jsx';
 import { TranslationGrid } from './TranslationGrid.jsx';
 import { WordFooter } from './WordFooter.jsx';
 
-export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, routeBase = 'sentence' }) {
+export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, selectedWord, routeBase = 'sentence' }) {
   const { settings, languages, notify } = useApp();
   const { save: saveEntry } = useSaved();
   const router = useRouter();
@@ -51,9 +51,10 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
         target: targetProp ?? settings.targetLang,
         alternatives: String(settings.alternativesCount),
       });
+      if (selectedWord) params.set('selectedWord', selectedWord);
       router.replace(`/${routeBase}/${encodeURIComponent(routeWord)}?${params}`);
     }
-  }, [settings.alternativesCount, alternativesProp, routeWord, sourceProp, targetProp, router, settings.sourceLang, settings.targetLang]);
+  }, [settings.alternativesCount, alternativesProp, routeWord, sourceProp, targetProp, router, settings.sourceLang, settings.targetLang, selectedWord]);
 
   const {
     providers,

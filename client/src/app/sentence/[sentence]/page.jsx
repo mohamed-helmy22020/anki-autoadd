@@ -11,6 +11,7 @@ async function Resolved({ params, searchParams }) {
   const source = resolvedSearch?.source || 'en';
   const target = resolvedSearch?.target || 'ar';
   const alternatives = Number(resolvedSearch?.alternatives) || 3;
+  const selectedWord = resolvedSearch?.selectedWord || undefined;
 
   return (
     <SentenceBody
@@ -18,6 +19,7 @@ async function Resolved({ params, searchParams }) {
       source={source}
       target={target}
       alternatives={alternatives}
+      selectedWord={selectedWord}
     />
   );
 }

@@ -1,19 +1,40 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { WordBody } from '../word/WordBody.jsx';
 
-export function SentenceBody({ sentence, source, target, alternatives }) {
+export function SentenceBody({ sentence, source, target, alternatives, selectedWord: selectedWordProp }) {
+  const router = useRouter();
   const [selectedIndex, setSelectedIndex] = useState(null);
   const words = sentence
     .replace(/[^\p{L}\p{N}'\s]/gu, ' ')
     .split(/\s+/)
     .map((word) => word.replace(/^'+|'+$/g, ''))
     .filter(Boolean);
+
+  // Auto-select the word requested via the URL.
+  useEffect(() => {
+    if (!selectedWordProp) {
+      setSelectedIndex(null);
+      return;
+    }
+    const index = words.indexOf(selectedWordProp);
+    if (index >= 0) setSelectedIndex(index);
+  }, [selectedWordProp]);
+
   const selected = selectedIndex === null ? null : words[selectedIndex];
 
   const toggle = (index) => {
-    setSelectedIndex((current) => (current === index ? null : index));
+    const next = selectedIndex === index ? null : index;
+    setSelectedIndex(next);
+
+    const params = new URLSearchParams();
+    params.set('source', source);
+    params.set('target', target);
+    params.set('alternatives', String(alternatives));
+    if (next !== null) params.set('selectedWord', words[next]);
+    router.replace(`/sentence/${encodeURIComponent(sentence)}?${params}`);
   };
 
   return (
@@ -40,6 +61,7 @@ export function SentenceBody({ sentence, source, target, alternatives }) {
         sourceLang={source}
         targetLang={target}
         alternatives={alternatives}
+        selectedWord={selected}
         routeBase="sentence"
       />
     </>
