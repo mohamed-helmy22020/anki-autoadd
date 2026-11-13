@@ -247,6 +247,8 @@ See [`docs/design/overview.md`](docs/design/overview.md) for the full module map
 
 ## Documentation
 
+- [`docs/README.md`](docs/README.md) — the documentation hub: user guide, configuration, API
+  reference, troubleshooting, and development setup.
 - [`AGENTS.md`](AGENTS.md) — contributor and agent instructions, including the mandatory
   small-files rule.
 - [`docs/design/overview.md`](docs/design/overview.md) — architecture, request flows, API surface.

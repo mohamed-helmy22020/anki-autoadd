@@ -1,0 +1,97 @@
+# API reference
+
+The Express server exposes JSON endpoints under `/api`. In development and production the Next.js
+client proxies `/api` to port `3001`, so `http://localhost:3000/api/...` works from your machine.
+
+All responses are JSON. Errors use `{ "error": "message" }` with an optional `details` object.
+
+## Translation
+
+### `GET /api/translate`
+
+LibreTranslate main translation plus alternatives.
+
+| Query | Required | Notes |
+| --- | --- | --- |
+| `q` | yes | Word or sentence. |
+| `source` | yes | Language code, or `auto`. |
+| `target` | yes | Language code. |
+| `alternatives` | no | `0`–`5`; anything else falls back to `3`. |
+
+```bash
+curl 'http://localhost:3000/api/translate?q=run&source=en&target=ar&alternatives=3'
+```
+
+```json
+{
+  "word": "run",
+  "source": "en",
+  "target": "ar",
+  "translatedText": "اركض",
+  "alternatives": ["تشغيل", "اركضوا", "اهرب"],
+  "detectedLanguage": null
+}
+```
+
+Alternatives exclude the main translation and duplicates, and are capped at the requested count.
+
+### `GET /api/google-translate`
+
+Requires `q`, `source`, and `target`. Returns `{ word, source, target, translatedText }`.
+
+```bash
+curl 'http://localhost:3000/api/google-translate?q=run&source=en&target=ar'
+```
+
+### `GET /api/bing-translate`
+
+Same parameters as Google, and also returns `detectedLanguage` when Bing reports one.
+
+## Metadata
+
+### `GET /api/config`
+
+First-run defaults derived from `.env`.
+
+```json
+{
+  "defaults": {
+    "sourceLang": "en",
+    "targetLang": "ar",
+    "deck": "Default",
+    "noteType": "Basic",
+    "frontField": "Front",
+    "backField": "Back",
+    "tags": "anki-autoadd"
+  }
+}
+```
+
+`tags` is a comma-separated string here, even though the internal config stores an array.
+
+### `GET /api/health`
+
+Reachability of both required services. Each check has a two-second timeout and the whole result is
+cached for ten seconds.
+
+```json
+{
+  "libretranslate": { "ok": true, "error": null },
+  "anki": { "ok": false, "error": "fetch failed" }
+}
+```
+
+### `GET /api/languages`
+
+The raw language list from LibreTranslate, normally `[{ "code": "en", "name": "English" }, ...]`.
+The client does not call it; its language selects are fixed.
+
+## Anki
+
+Deck, note type, field, and note endpoints are documented in the
+[Anki API reference](api-anki.md).
+
+## Errors
+
+Status codes, response bodies, and how the client reacts are documented in the
+[error reference](api-errors.md).
