@@ -41,9 +41,10 @@ Pages receive what they need as props; there is no global store.
 ## Lookup pages
 
 `app/sentence/[sentence]/page.jsx` is the only lookup route. `SentenceHeaderClient` shows the
-source/target `<select>`s; changing them updates the URL. `SentenceBody` renders the sentence
-as clickable words; selecting a word shows that word's translation, and selecting it again (or
-another word) returns to the whole sentence. Both views reuse `WordBody` with
+source/target `<select>`s; changing them updates the URL. The home page's `LookupForm` uses the
+same `LanguageSelects` component and starts a lookup with the chosen pair. `SentenceBody` renders
+the sentence as clickable words; selecting a word shows that word's translation, and selecting it
+again (or another word) returns to the whole sentence. Both views reuse `WordBody` with
 `routeBase="sentence"`; there is no server-side translation pre-fetch.
 
 Language state lives in the URL: `useLanguageParams` defaults a missing/source to `auto` and a

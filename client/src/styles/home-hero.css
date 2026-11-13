@@ -24,8 +24,12 @@
   color: var(--muted);
 }
 
-.lookup-form {
+.lookup-languages {
   margin-top: 30px;
+}
+
+.lookup-form {
+  margin-top: 12px;
   display: flex;
   gap: 10px;
   max-width: 34rem;

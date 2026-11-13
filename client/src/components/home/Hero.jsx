@@ -5,7 +5,7 @@ import { LookupForm } from './LookupForm.jsx';
 import { RecentWords } from './RecentWords.jsx';
 import { ServiceWarning } from './ServiceWarning.jsx';
 
-export function Hero({ health, recent, source, target }) {
+export function Hero({ health, recent, source, target, onPairChange }) {
   return (
     <section className="hero">
       <div className="hero-copy">
@@ -20,7 +20,7 @@ export function Hero({ health, recent, source, target }) {
           you like straight to your Anki deck.
         </p>
 
-        <LookupForm />
+        <LookupForm source={source} target={target} onPairChange={onPairChange} />
         <RecentWords words={recent} source={source} target={target} />
         <ServiceWarning health={health} />
       </div>

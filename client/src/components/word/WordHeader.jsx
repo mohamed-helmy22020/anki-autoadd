@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import { ArrowLeftIcon, Spinner } from '../ui/icons/index.js';
 import { SpeakButton } from '../ui/SpeakButton.jsx';
+import { LanguageSelects } from '../ui/LanguageSelects.jsx';
 
 export function WordHeader({
   word,
   sourceLang,
   targetLang,
-  sourceOptions = [],
-  targetOptions = [],
   onSourceChange,
   onTargetChange,
   loading,
@@ -29,31 +28,12 @@ export function WordHeader({
 
       <header className="word-header">
         <div>
-          <div className="language-row-inline">
-            <select
-              value={sourceLang}
-              onChange={(event) => onSourceChange?.(event.target.value)}
-              aria-label="Source language"
-            >
-              {sourceOptions.map((language) => (
-                <option key={language.code} value={language.code}>
-                  {language.name}
-                </option>
-              ))}
-            </select>
-            <span className="language-arrow" aria-hidden="true">→</span>
-            <select
-              value={targetLang}
-              onChange={(event) => onTargetChange?.(event.target.value)}
-              aria-label="Target language"
-            >
-              {targetOptions.map((language) => (
-                <option key={language.code} value={language.code}>
-                  {language.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          <LanguageSelects
+            source={sourceLang}
+            target={targetLang}
+            onSourceChange={onSourceChange}
+            onTargetChange={onTargetChange}
+          />
           <h1 className="word-title" dir="auto">
             {word}
           </h1>

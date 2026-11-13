@@ -4,7 +4,6 @@ import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 import { useLanguageParams } from '../../hooks/useLanguageParams.js';
 import { safeDecode } from '../../utils/safeDecode.js';
-import { SOURCE_LANGUAGES, TARGET_LANGUAGES } from '../../settings/languages.js';
 import { storeRecentTarget } from '../../settings/recentTarget.js';
 import { WordHeader } from '../word/WordHeader.jsx';
 
@@ -33,8 +32,6 @@ export function SentenceHeaderClient() {
       word={sentence}
       sourceLang={source}
       targetLang={target}
-      sourceOptions={SOURCE_LANGUAGES}
-      targetOptions={TARGET_LANGUAGES}
       onSourceChange={(value) => updateParam('source', value)}
       onTargetChange={(value) => updateParam('target', value)}
       loading={false}
