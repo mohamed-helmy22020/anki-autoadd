@@ -4,7 +4,7 @@ import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';
 import { CloseIcon } from '../ui/icons/index.js';
 import { SavedItem } from './SavedItem.jsx';
 
-export function SavedDialog({ open, onClose, saved, onRemove, onUpdate, onAddOne, onAddAll, onClearAll }) {
+export function SavedDialog({ open, onClose, saved, onRemove, onUpdate, onAddOne, onAddAndDelete, onAddAll, onClearAll }) {
   useDialogLifecycle(open, onClose);
 
   if (!open) return null;
@@ -39,7 +39,7 @@ export function SavedDialog({ open, onClose, saved, onRemove, onUpdate, onAddOne
                   onSave={onUpdate}
                   onDelete={onRemove}
                   onAdd={onAddOne}
-                  onAddAndDelete={onAddOne}
+                  onAddAndDelete={onAddAndDelete}
                 />
               ))}
             </ul>

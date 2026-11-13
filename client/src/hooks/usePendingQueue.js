@@ -14,9 +14,18 @@ export function usePendingQueue(health, notify) {
   const refresh = () => setPending(loadPending());
 
   const enqueue = (item) => {
+    const list = loadPending();
+    const duplicate = list.some(
+      (entry) => entry.word === item.word && entry.translation === item.translation,
+    );
+    if (duplicate) {
+      notify?.('Already queued');
+      return false;
+    }
     const entry = { id: crypto.randomUUID(), createdAt: Date.now(), ...item };
     const next = enqueuePending(entry);
     setPending(next);
+    return true;
   };
 
   const remove = (id) => {
@@ -26,9 +35,21 @@ export function usePendingQueue(health, notify) {
 
   const update = (id, patch) => {
     const list = loadPending();
+    const current = list.find((item) => item.id === id);
+    if (!current) return false;
+    const nextWord = patch.word ?? current.word;
+    const nextTranslation = patch.translation ?? current.translation;
+    const duplicate = list.some(
+      (entry) => entry.id !== id && entry.word === nextWord && entry.translation === nextTranslation,
+    );
+    if (duplicate) {
+      notify?.('Already queued');
+      return false;
+    }
     const next = list.map((item) => (item.id === id ? { ...item, ...patch } : item));
     savePending(next);
     setPending(next);
+    return true;
   };
 
   const process = async () => {

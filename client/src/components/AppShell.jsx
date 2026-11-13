@@ -26,7 +26,7 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
   const { toast, notify } = useToast();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { pending, enqueue, remove, update, process, refresh } = usePendingQueue(health, notify);
-  const { saved, save, remove: removeSaved, update: updateSaved, clearAll: clearSaved, addOne: addSavedOne, addAll: addAllSaved, refresh: refreshSaved } = useSavedQueue(notify);
+  const { saved, save, remove: removeSaved, update: updateSaved, clearAll: clearSaved, addOne: addSavedOne, addAll: addAllSaved, addOneAndDelete: addSavedOneAndDelete, refresh: refreshSaved } = useSavedQueue(notify, enqueue);
   const [pendingOpen, setPendingOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
 
@@ -125,6 +125,7 @@ export function AppShell({ children, initialLanguages = [], initialConfig = null
           onRemove={removeSaved}
           onUpdate={updateSaved}
           onAddOne={addSavedOne}
+          onAddAndDelete={addSavedOneAndDelete}
           onAddAll={addAllSaved}
           onClearAll={clearSaved}
         />

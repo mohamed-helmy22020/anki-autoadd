@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { loadSaved, saveSaved, addSaved, removeSaved, updateSaved, clearSaved } from '../storage/saved.js';
 
-export function useSavedQueue(notify) {
+export function useSavedQueue(notify, enqueue) {
   const [saved, setSaved] = useState([]);
 
   useEffect(() => {
@@ -33,8 +33,22 @@ export function useSavedQueue(notify) {
   };
 
   const update = (id, patch) => {
+    const list = loadSaved();
+    const current = list.find((item) => item.id === id);
+    if (current) {
+      const nextWord = patch.word ?? current.word;
+      const nextTranslation = patch.translation ?? current.translation;
+      const duplicate = list.some(
+        (entry) => entry.id !== id && entry.word === nextWord && entry.translation === nextTranslation,
+      );
+      if (duplicate) {
+        notify?.('Already saved');
+        return list;
+      }
+    }
     const next = updateSaved(id, patch);
     setSaved(next);
+    return next;
   };
 
   const clearAll = () => {
@@ -57,12 +71,39 @@ export function useSavedQueue(notify) {
         notify?.('Already in Anki');
         return;
       }
+      if (error?.status === 0 || error?.status === 502) {
+        const queued = enqueue?.(item);
+        if (queued !== false) notify?.('Queued for retry');
+        return;
+      }
       notify?.(error?.message || 'Failed to add to Anki');
     }
   };
 
   const addOneAndDelete = async (id) => {
-    await addOne(id);
+    const item = loadSaved().find((entry) => entry.id === id);
+    if (!item) return;
+    try {
+      await api.addNote(item);
+      notify?.('Added to Anki');
+      const next = removeSaved(id);
+      setSaved(next);
+    } catch (error) {
+      if (error?.status === 409) {
+        const next = removeSaved(id);
+        setSaved(next);
+        notify?.('Already in Anki');
+        return;
+      }
+      if (error?.status === 0 || error?.status === 502) {
+        const queued = enqueue?.(item);
+        const next = removeSaved(id);
+        setSaved(next);
+        if (queued !== false) notify?.('Queued for retry');
+        return;
+      }
+      notify?.(error?.message || 'Failed to add to Anki');
+    }
   };
 
   const addAll = async () => {

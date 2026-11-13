@@ -34,7 +34,7 @@ export function useAddNote({ word, settings, notify }) {
       notify('Added to Anki');
     } catch (error) {
       if (error.status === 0 || error.status === 502) {
-        enqueue({
+        const queued = enqueue({
           word,
           translation: text,
           deck: settings.deck,
@@ -47,7 +47,7 @@ export function useAddNote({ word, settings, notify }) {
           ...current,
           [text]: { status: 'queued', message: 'Queued for retry when Anki is available.' },
         }));
-        notify?.('Queued for retry');
+        if (queued !== false) notify?.('Queued for retry');
         return;
       }
 
@@ -85,7 +85,7 @@ export function useAddNote({ word, settings, notify }) {
       return created;
     } catch (error) {
       if (error.status === 0 || error.status === 502) {
-        enqueue({
+        const queued = enqueue({
           word: front,
           translation: back,
           deck: settings.deck,
@@ -98,7 +98,7 @@ export function useAddNote({ word, settings, notify }) {
           ...current,
           [stateKey]: { status: 'queued', message: 'Queued for retry when Anki is available.' },
         }));
-        notify?.('Queued for retry');
+        if (queued !== false) notify?.('Queued for retry');
         return;
       }
 

@@ -22,7 +22,12 @@ export function savePending(list) {
 }
 
 export function enqueuePending(item) {
-  const next = [...loadPending(), item];
+  const existing = loadPending();
+  const duplicate = existing.some(
+    (entry) => entry.word === item.word && entry.translation === item.translation,
+  );
+  if (duplicate) return existing;
+  const next = [...existing, item];
   savePending(next);
   return next;
 }
