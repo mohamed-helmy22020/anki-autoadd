@@ -41,7 +41,7 @@ export function useTranslation({
         (value) => {
           if (controller.signal.aborted) return value;
           setState((current) => updateProvider(current, key, { status: 'done', result: value, error: null }));
-          addRecentWord(word);
+          addRecentWord(word, sourceLang, targetLang);
           return value;
         },
         (reason) => {

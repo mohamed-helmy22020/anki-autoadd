@@ -3,12 +3,13 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { FALLBACK_SETTINGS, loadStoredSettings } from '../settings/index.js';
+import { LANGUAGES } from '../settings/languages.js';
 
 export function useBootstrap(initialLanguages = [], initialConfig = null) {
   const [stored] = useState(() => loadStoredSettings());
   const [settings, setSettings] = useState(FALLBACK_SETTINGS);
   const [defaults, setDefaults] = useState(FALLBACK_SETTINGS);
-  const [languages, setLanguages] = useState(initialLanguages);
+  const [languages, setLanguages] = useState(LANGUAGES);
 
   useEffect(() => {
     if (stored) setSettings({ ...FALLBACK_SETTINGS, ...stored });
@@ -35,21 +36,12 @@ export function useBootstrap(initialLanguages = [], initialConfig = null) {
           // Keep fallback settings.
         }
       }
-
-      if (!initialLanguages.length) {
-        try {
-          const languagesResult = await api.getLanguages();
-          if (!cancelled) setLanguages(languagesResult);
-        } catch {
-          // Language names fall back to their codes.
-        }
-      }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [initialConfig, initialLanguages, stored]);
+  }, [initialConfig, stored]);
 
   return { settings, setSettings, defaults, languages };
 }
