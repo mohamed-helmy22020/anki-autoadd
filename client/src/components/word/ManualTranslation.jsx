@@ -34,40 +34,38 @@ export function ManualTranslation({ existing, onAdd }) {
 
   if (!open) {
     return (
-      <div className="manual-area">
-        <button type="button" className="add-another" onClick={() => setOpen(true)}>
+      <button type="button" className="add-card" onClick={() => setOpen(true)}>
+        <span className="add-card-icon">
           <PlusIcon className="icon" />
-          Add another translation
-        </button>
-      </div>
+        </span>
+        <span>Add another translation</span>
+      </button>
     );
   }
 
   return (
-    <div className="manual-area">
-      <form className="manual-card" onSubmit={submit}>
-        <label htmlFor="manual-translation">Your own translation</label>
-        <div className="manual-row">
-          <input
-            id="manual-translation"
-            value={draft}
-            onChange={(event) => {
-              setDraft(event.target.value);
-              setError('');
-            }}
-            placeholder="Type the translation you prefer…"
-            dir="auto"
-            autoFocus
-          />
-          <button type="submit" className="button button-primary" disabled={!draft.trim()}>
-            Add
-          </button>
-          <button type="button" className="button button-ghost" onClick={close}>
-            Cancel
-          </button>
-        </div>
-        {error && <p className="field-error">{error}</p>}
-      </form>
-    </div>
+    <form className="manual-card" onSubmit={submit}>
+      <label htmlFor="manual-translation">Your own translation</label>
+      <div className="manual-row">
+        <input
+          id="manual-translation"
+          value={draft}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            setError('');
+          }}
+          placeholder="Type the translation you prefer…"
+          dir="auto"
+          autoFocus
+        />
+        <button type="submit" className="button button-primary" disabled={!draft.trim()}>
+          Add
+        </button>
+        <button type="button" className="button button-ghost" onClick={close}>
+          Cancel
+        </button>
+      </div>
+      {error && <p className="field-error">{error}</p>}
+    </form>
   );
 }

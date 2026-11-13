@@ -16,6 +16,7 @@ export function TranslationGrid({
   onAdd,
   onEdit,
   onSave,
+  manualTranslation,
 }) {
   const cardProps = { addStates, lang, voiceName, rate, pitch, volume, onAdd, onEdit, onSave };
 
@@ -67,6 +68,8 @@ export function TranslationGrid({
           onSave={onSave}
         />
       ))}
+
+      {manualTranslation}
     </div>
   );
 }

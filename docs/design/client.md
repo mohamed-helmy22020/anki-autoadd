@@ -71,7 +71,8 @@ plain `localStorage` arrays; the queues retry against `/api/anki/notes` and drop
 - `useAddNote` owns per-translation add state (`idle`, `loading`, `added`, `duplicate`, `error`,
   `queued`) and enqueues on `0`/`502`.
 - `TranslationCard` renders **Add to Anki**, **Edit & Add**, and **Save**; `ManualTranslation`
-  validates locally that a draft is non-empty and not already listed.
+  renders the last grid card, opens an inline card form, and validates locally that a draft is
+  non-empty and not already listed.
 - `LoadingCards`, `SkeletonCard`, `TranslationError`, `WordHeader`, and `WordFooter` are
   presentational.
 

@@ -99,12 +99,13 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
         onAdd={addTranslation}
         onEdit={(text) => setEditTarget(text)}
         onSave={saveTranslation}
-      />
-
-      <ManualTranslation
-        key={word}
-        existing={translations}
-        onAdd={(text) => setExtras((current) => [...current, text])}
+        manualTranslation={
+          <ManualTranslation
+            key={word}
+            existing={translations}
+            onAdd={(text) => setExtras((current) => [...current, text])}
+          />
+        }
       />
 
       <EditNoteDialog
