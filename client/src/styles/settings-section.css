@@ -1,0 +1,19 @@
+.settings-section {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-section h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.section-hint {
+  margin-top: 3px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.section-action {
+  margin-top: 16px;
+}

@@ -1,0 +1,11 @@
+@media (max-width: 620px) {
+  .word-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .word-header .button {
+    align-self: flex-start;
+  }
+}

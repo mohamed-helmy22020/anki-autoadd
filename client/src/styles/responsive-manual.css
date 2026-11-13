@@ -1,0 +1,9 @@
+@media (max-width: 620px) {
+  .manual-row {
+    flex-direction: column;
+  }
+
+  .manual-row .button {
+    width: 100%;
+  }
+}

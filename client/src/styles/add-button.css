@@ -1,0 +1,33 @@
+.add-button {
+  align-self: flex-start;
+  padding: 9px 15px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+}
+
+.add-button:hover:not(:disabled) {
+  background: var(--accent-badge-bg);
+  border-color: var(--accent-badge-line);
+  transform: translateY(-1px);
+}
+
+.add-button.is-added {
+  background: var(--teal-soft);
+  border-color: var(--teal-line);
+  color: var(--teal);
+}
+
+.add-button.is-duplicate {
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
+  color: var(--amber);
+}
+
+.add-button.is-error {
+  background: var(--danger-soft);
+  border-color: var(--danger-line-soft);
+  color: var(--danger);
+}

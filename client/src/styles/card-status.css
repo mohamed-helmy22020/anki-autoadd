@@ -1,0 +1,14 @@
+.card-status:empty {
+  display: none;
+}
+
+.card-error {
+  font-size: 0.78rem;
+  color: var(--danger);
+  line-height: 1.4;
+}
+
+.card-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+}

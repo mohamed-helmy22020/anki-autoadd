@@ -1,0 +1,35 @@
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 34px;
+  }
+
+  .hero-preview {
+    max-width: 460px;
+    transform: none;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .lookup-form {
+    flex-direction: column;
+  }
+
+  .lookup-form .button {
+    width: 100%;
+    padding-block: 13px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .is-primary {
+    padding: 22px 20px;
+  }
+}

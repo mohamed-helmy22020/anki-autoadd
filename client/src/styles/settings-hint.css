@@ -1,0 +1,26 @@
+.inline-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.inline-hint .spinner {
+  width: 12px;
+  height: 12px;
+}
+
+.inline-hint-error {
+  color: var(--amber);
+}
+
+.form-error {
+  margin-top: 16px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.83rem;
+}

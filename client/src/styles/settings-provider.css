@@ -1,0 +1,53 @@
+.provider-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.provider-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.provider-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.provider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--border-strong);
+}
+
+.provider-toggle[data-provider='libre']:has(input:checked) .provider-dot {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+}
+
+.provider-toggle[data-provider='google']:has(input:checked) .provider-dot {
+  background: var(--google);
+  border-color: var(--google);
+}
+
+.provider-toggle[data-provider='bing']:has(input:checked) .provider-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.provider-toggle:has(input:checked) .provider-name {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.provider-toggle:focus-within {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
+}

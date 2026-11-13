@@ -70,7 +70,9 @@ Do not copy page content into JSX. Keep each page focused on one subject and und
 
 - One concern per stylesheet; add it to `styles/index.css` in cascade order.
 - Prefer existing tokens and class names over new one-off styles.
-- Keep responsive overrides in `responsive.css`.
+- Keep responsive overrides in the `responsive-<area>.css` file for that area (home, header, word,
+  manual, settings-form, modal, docs). `motion.css` holds the reduced-motion rule and is imported
+  last.
 
 ## Commits
 
