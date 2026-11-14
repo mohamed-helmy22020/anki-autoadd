@@ -17,9 +17,11 @@ function normalize(item) {
 }
 
 export function loadRecentWords(source, target) {
-  if (typeof window === 'undefined') return [];
+  const storage = globalThis.localStorage;
+  if (!storage) return [];
   try {
-    const parsed = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    const raw = storage.getItem(RECENT_KEY);
+    const parsed = JSON.parse(raw || '[]');
     if (!Array.isArray(parsed)) return [];
     const items = parsed.map(normalize).filter(Boolean);
     if (source && target) {
@@ -33,9 +35,20 @@ export function loadRecentWords(source, target) {
   }
 }
 
+export function countRecentWords() {
+  if (typeof globalThis.localStorage === 'undefined') return 0;
+  try {
+    const parsed = JSON.parse(globalThis.localStorage.getItem(RECENT_KEY) || '[]');
+    if (!Array.isArray(parsed)) return 0;
+    return parsed.map(normalize).filter(Boolean).length;
+  } catch {
+    return 0;
+  }
+}
+
 export function clearRecentWords() {
   try {
-    localStorage.removeItem(RECENT_KEY);
+    globalThis.localStorage?.removeItem(RECENT_KEY);
   } catch {
     // Ignore storage failures.
   }
@@ -50,9 +63,12 @@ export function addRecentWord(word, source, target) {
 
   const entry = { word: trimmed, source: source ?? null, target: target ?? null };
 
+  const storage = globalThis.localStorage;
   let list = [];
+  if (!storage) return;
   try {
-    const parsed = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    const raw = storage.getItem(RECENT_KEY);
+    const parsed = JSON.parse(raw || '[]');
     if (Array.isArray(parsed)) {
       list = parsed.map(normalize).filter(Boolean);
     }
@@ -72,7 +88,7 @@ export function addRecentWord(word, source, target) {
   const next = [entry, ...filtered].slice(0, MAX_RECENT);
 
   try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    storage.setItem(RECENT_KEY, JSON.stringify(next));
   } catch {
     // Ignore storage failures.
   }
