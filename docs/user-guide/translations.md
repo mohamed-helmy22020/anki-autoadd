@@ -20,6 +20,9 @@ If you disable the provider that currently supplies a card, that card disappears
 showing stale text. AI translations are cached for seven days, so repeating the same lookup with
 the same service, model, and language pair does not call the provider again.
 
+Every successful translation is also cached in your browser for seven days, so revisiting a word
+with the same language pair and settings is instant and does not contact the server again.
+
 ## Cards
 
 Each card shows its provider badge, the translation, and the same actions:

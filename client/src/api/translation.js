@@ -1,7 +1,28 @@
 import { request } from './request.js';
+import {
+  getCachedTranslation,
+  setCachedTranslation,
+  translationCacheKey,
+} from '../storage/translationCache.js';
 
 export const translationApi = {
   translate({ word, source, target, alternatives = 3, signal }) {
+    const key = translationCacheKey({
+      provider: 'libre',
+      q: word,
+      source,
+      target,
+      alternatives,
+    });
+
+    const cached = getCachedTranslation(key);
+    if (cached) {
+      if (signal?.aborted) {
+        throw new DOMException('The operation was aborted.', 'AbortError');
+      }
+      return Promise.resolve(cached);
+    }
+
     const params = new URLSearchParams({
       q: word,
       source,
@@ -9,30 +30,77 @@ export const translationApi = {
       alternatives: String(alternatives),
     });
 
-    return request(`/api/translate?${params}`, { signal });
+    return request(`/api/translate?${params}`, { signal }).then((result) => {
+      setCachedTranslation(key, result);
+      return result;
+    });
   },
 
   googleTranslate({ word, source, target, signal }) {
+    const key = translationCacheKey({ provider: 'google', q: word, source, target });
+
+    const cached = getCachedTranslation(key);
+    if (cached) {
+      if (signal?.aborted) {
+        throw new DOMException('The operation was aborted.', 'AbortError');
+      }
+      return Promise.resolve(cached);
+    }
+
     const params = new URLSearchParams({
       q: word,
       source,
       target,
     });
 
-    return request(`/api/google-translate?${params}`, { signal });
+    return request(`/api/google-translate?${params}`, { signal }).then((result) => {
+      setCachedTranslation(key, result);
+      return result;
+    });
   },
 
   bingTranslate({ word, source, target, signal }) {
+    const key = translationCacheKey({ provider: 'bing', q: word, source, target });
+
+    const cached = getCachedTranslation(key);
+    if (cached) {
+      if (signal?.aborted) {
+        throw new DOMException('The operation was aborted.', 'AbortError');
+      }
+      return Promise.resolve(cached);
+    }
+
     const params = new URLSearchParams({
       q: word,
       source,
       target,
     });
 
-    return request(`/api/bing-translate?${params}`, { signal });
+    return request(`/api/bing-translate?${params}`, { signal }).then((result) => {
+      setCachedTranslation(key, result);
+      return result;
+    });
   },
 
   aiTranslate({ word, source, target, signal, provider, model, baseUrl, apiKey }) {
+    const key = translationCacheKey({
+      provider: 'ai',
+      q: word,
+      source,
+      target,
+      aiProvider: provider,
+      model,
+      baseUrl,
+    });
+
+    const cached = getCachedTranslation(key);
+    if (cached) {
+      if (signal?.aborted) {
+        throw new DOMException('The operation was aborted.', 'AbortError');
+      }
+      return Promise.resolve(cached);
+    }
+
     return request('/api/ai-translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -46,6 +114,9 @@ export const translationApi = {
         apiKey,
       }),
       signal,
+    }).then((result) => {
+      setCachedTranslation(key, result);
+      return result;
     });
   },
 };
