@@ -32,14 +32,21 @@ Ensure that the translation maintains the original text’s tone and style."`;
 }
 
 async function translateWithOllama({ model, prompt, baseUrl }) {
-  const response = await fetch(`${baseUrl}/api/generate`, {
+  const response = await fetch(`${baseUrl.replace(/\/$/, '')}/api/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ model, prompt, stream: false }),
   });
 
   if (!response.ok) {
-    throw new Error(`Ollama returned HTTP ${response.status}.`);
+    let detail = '';
+    try {
+      const errData = await response.json();
+      detail = errData?.error ? ` ${errData.error}` : '';
+    } catch {
+      // Ignore parse errors.
+    }
+    throw new Error(`Ollama returned HTTP ${response.status}.${detail}`);
   }
 
   const data = await response.json();
@@ -52,7 +59,7 @@ async function translateWithOpenAI({ model, prompt, baseUrl, apiKey }) {
   const headers = { 'Content-Type': 'application/json' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
 
-  const response = await fetch(`${baseUrl}/chat/completions`, {
+  const response = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
     headers,
     body: JSON.stringify({
@@ -63,7 +70,14 @@ async function translateWithOpenAI({ model, prompt, baseUrl, apiKey }) {
   });
 
   if (!response.ok) {
-    throw new Error(`OpenAI returned HTTP ${response.status}.`);
+    let detail = '';
+    try {
+      const errData = await response.json();
+      detail = errData?.error?.message ? ` ${errData.error.message}` : errData?.error ? ` ${errData.error}` : '';
+    } catch {
+      // Ignore parse errors.
+    }
+    throw new Error(`OpenAI returned HTTP ${response.status}.${detail}`);
   }
 
   const data = await response.json();
@@ -95,7 +109,7 @@ async function handle(request, body) {
 
   const resolvedProvider = provider === 'openai' ? 'openai' : 'ollama';
   const resolvedModel = model || (resolvedProvider === 'openai' ? 'gpt-4o-mini' : 'llama3.2');
-  const resolvedBaseUrl = baseUrl || (resolvedProvider === 'openai' ? DEFAULT_OPENAI_URL : DEFAULT_OLLAMA_URL);
+  const resolvedBaseUrl = (baseUrl || (resolvedProvider === 'openai' ? DEFAULT_OPENAI_URL : DEFAULT_OLLAMA_URL)).replace(/\/$/, '');
 
   try {
     const translatedText =
