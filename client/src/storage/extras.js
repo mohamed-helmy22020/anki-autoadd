@@ -12,9 +12,11 @@ function normalize(item) {
 }
 
 function readAll() {
-  if (typeof window === 'undefined') return [];
+  const storage = globalThis.localStorage;
+  if (!storage) return [];
   try {
-    const parsed = JSON.parse(localStorage.getItem(KEY) || '[]');
+    const raw = storage.getItem(KEY);
+    const parsed = JSON.parse(raw || '[]');
     if (!Array.isArray(parsed)) return [];
     return parsed.map(normalize).filter(Boolean);
   } catch {
@@ -23,8 +25,10 @@ function readAll() {
 }
 
 function writeAll(items) {
+  const storage = globalThis.localStorage;
+  if (!storage) return;
   try {
-    localStorage.setItem(KEY, JSON.stringify(items.slice(0, MAX_ENTRIES)));
+    storage.setItem(KEY, JSON.stringify(items.slice(0, MAX_ENTRIES)));
   } catch {
     // Ignore storage failures.
   }
@@ -55,4 +59,19 @@ export function addExtra(word, source, target, text) {
   );
 
   writeAll([{ word: trimmedWord, source, target, text: trimmedText }, ...rest]);
+}
+
+
+export function clearExtras() {
+  const storage = globalThis.localStorage;
+  if (!storage) return;
+  try {
+    storage.removeItem(KEY);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function countExtras() {
+  return readAll().length;
 }

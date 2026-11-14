@@ -12,6 +12,7 @@ import { AiSettings } from './AiSettings.jsx';
 import { HistorySettings } from './HistorySettings.jsx';
 import { SettingsFooter } from './SettingsFooter.jsx';
 import { SpeechSettings } from './SpeechSettings.jsx';
+import { StorageSettings } from './StorageSettings.jsx';
 import { TranslationSettings } from './TranslationSettings.jsx';
 
 export function SettingsDialog({
@@ -130,6 +131,7 @@ export function SettingsDialog({
           />
           <SpeechSettings draft={draft} onChange={change} />
           <HistorySettings onNotify={onNotify} />
+          <StorageSettings onNotify={onNotify} />
 
           {error && <p className="form-error">{error}</p>}
 

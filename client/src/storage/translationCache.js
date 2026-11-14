@@ -67,3 +67,17 @@ export function setCachedTranslation(key, value) {
 
   writeCache(cache);
 }
+
+
+export function clearTranslationCache() {
+  if (typeof globalThis.localStorage === 'undefined') return;
+  try {
+    globalThis.localStorage.removeItem(CACHE_KEY);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function countCachedTranslations() {
+  return Object.keys(readCache()).length;
+}
