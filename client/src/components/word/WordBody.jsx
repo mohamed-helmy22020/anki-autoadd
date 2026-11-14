@@ -39,6 +39,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
     mainProvider: effectiveSettings.mainTranslationProvider,
     providers: effectiveSettings.providers,
     aiSettings: effectiveSettings,
+    recordRecent: selectedWord == null,
     attempt,
   });
 

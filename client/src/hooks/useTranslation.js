@@ -23,6 +23,7 @@ export function useTranslation({
   mainProvider,
   providers,
   aiSettings,
+  recordRecent = true,
   attempt,
 }) {
   const [state, setState] = useState(() => ({ error: null, providers: freshProviders() }));
@@ -43,8 +44,10 @@ export function useTranslation({
         (value) => {
           if (controller.signal.aborted) return value;
           setState((current) => updateProvider(current, key, { status: 'done', result: value, error: null }));
-          addRecentWord(word, sourceLang, targetLang);
-          storeRecentTarget(targetLang);
+          if (recordRecent) {
+            addRecentWord(word, sourceLang, targetLang);
+            storeRecentTarget(targetLang);
+          }
           return value;
         },
         (reason) => {
@@ -95,6 +98,7 @@ export function useTranslation({
     aiSettings?.aiModel,
     aiSettings?.aiBaseUrl,
     aiSettings?.aiApiKey,
+    recordRecent,
     attempt,
   ]);
 
