@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
+import { createCache } from './cache.js';
 import { translateWithOllama } from './ollama.js';
 import { translateWithOpenAI } from './openai.js';
 import { buildPrompt } from './prompt.js';
 
 const DEFAULT_OLLAMA_URL = 'http://localhost:11434';
 const DEFAULT_OPENAI_URL = 'https://api.openai.com/v1';
+const cache = createCache();
 
 function readParam(body, searchParams, ...names) {
   for (const name of names) {
@@ -54,9 +56,20 @@ async function handle(request, body) {
   const config = resolveConfig({ provider, model, baseUrl });
 
   try {
-    const translatedText = config.useOpenAI
-      ? await translateWithOpenAI({ ...config, prompt, apiKey })
-      : await translateWithOllama({ ...config, prompt });
+    const cacheKey = JSON.stringify({
+      q: sentence,
+      source,
+      target,
+      provider: config.useOpenAI ? 'openai' : 'ollama',
+      model: config.model,
+      baseUrl: config.baseUrl,
+    });
+
+    const translatedText = await cache.get(cacheKey, () =>
+      config.useOpenAI
+        ? translateWithOpenAI({ ...config, prompt, apiKey })
+        : translateWithOllama({ ...config, prompt }),
+    );
 
     return NextResponse.json({ translatedText });
   } catch (error) {
