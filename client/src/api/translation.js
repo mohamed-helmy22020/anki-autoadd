@@ -7,6 +7,8 @@ import {
 
 export const translationApi = {
   translate({ word, source, target, alternatives = 3, signal }) {
+    const providerSource = providerLanguageCode('libre', source);
+    const providerTarget = providerLanguageCode('libre', target);
     const key = translationCacheKey({
       provider: 'libre',
       q: word,
@@ -25,8 +27,8 @@ export const translationApi = {
 
     const params = new URLSearchParams({
       q: word,
-      source,
-      target,
+      source: providerSource,
+      target: providerTarget,
       alternatives: String(alternatives),
     });
 
@@ -37,6 +39,8 @@ export const translationApi = {
   },
 
   googleTranslate({ word, source, target, signal }) {
+    const providerSource = providerLanguageCode('google', source);
+    const providerTarget = providerLanguageCode('google', target);
     const key = translationCacheKey({ provider: 'google', q: word, source, target });
 
     const cached = getCachedTranslation(key);
@@ -49,8 +53,8 @@ export const translationApi = {
 
     const params = new URLSearchParams({
       q: word,
-      source,
-      target,
+      source: providerSource,
+      target: providerTarget,
     });
 
     return request(`/api/google-translate?${params}`, { signal }).then((result) => {
@@ -60,6 +64,8 @@ export const translationApi = {
   },
 
   bingTranslate({ word, source, target, signal }) {
+    const providerSource = providerLanguageCode('bing', source);
+    const providerTarget = providerLanguageCode('bing', target);
     const key = translationCacheKey({ provider: 'bing', q: word, source, target });
 
     const cached = getCachedTranslation(key);
@@ -72,8 +78,8 @@ export const translationApi = {
 
     const params = new URLSearchParams({
       q: word,
-      source,
-      target,
+      source: providerSource,
+      target: providerTarget,
     });
 
     return request(`/api/bing-translate?${params}`, { signal }).then((result) => {
