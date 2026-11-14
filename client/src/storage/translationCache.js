@@ -79,5 +79,24 @@ export function clearTranslationCache() {
 }
 
 export function countCachedTranslations() {
-  return Object.keys(readCache()).length;
+  const cache = readCache();
+  const now = Date.now();
+  let changed = false;
+  for (const key of Object.keys(cache)) {
+    if (!cache[key] || typeof cache[key].expires !== 'number' || cache[key].expires <= now) {
+      delete cache[key];
+      changed = true;
+    }
+  }
+  if (changed) {
+    const storage = globalThis.localStorage;
+    if (storage) {
+      try {
+        storage.setItem(CACHE_KEY, JSON.stringify(cache));
+      } catch {
+        // Ignore storage failures.
+      }
+    }
+  }
+  return Object.keys(cache).length;
 }
