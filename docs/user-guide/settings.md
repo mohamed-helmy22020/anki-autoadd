@@ -21,10 +21,14 @@ A disabled provider is not called at all and its card is hidden. See
 
 | Field | Meaning |
 | --- | --- |
-| Provider | `Ollama (local)` or `OpenAI / ChatGPT`. |
-| Model | Model name sent to the provider. |
+| Service | Ollama, OpenAI, OpenRouter, Groq, LM Studio, or a custom OpenAI-compatible endpoint. |
+| Model | Model name sent to the provider. Suggestions follow the selected service. |
 | Base URL | Endpoint root, e.g. `http://localhost:11434` or `https://api.openai.com/v1`. |
-| API key | Required for OpenAI; optional for Ollama. |
+| API key | Required by cloud services; not needed for Ollama or LM Studio. Stored only in this browser. |
+
+Changing **Service** fills in that service's default base URL and model. You can still edit both
+fields, for example to use a self-hosted OpenAI-compatible server. AI requests go through the
+Next.js server, so the browser never calls the provider directly.
 
 ## Anki
 

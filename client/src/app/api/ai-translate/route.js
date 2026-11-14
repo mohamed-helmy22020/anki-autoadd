@@ -1,4 +1,7 @@
 import { NextResponse } from 'next/server';
+import { translateWithOllama } from './ollama.js';
+import { translateWithOpenAI } from './openai.js';
+import { buildPrompt } from './prompt.js';
 
 const DEFAULT_OLLAMA_URL = 'http://localhost:11434';
 const DEFAULT_OPENAI_URL = 'https://api.openai.com/v1';
@@ -17,73 +20,16 @@ function readParam(body, searchParams, ...names) {
   return '';
 }
 
-function buildPrompt(sentence, source, target) {
-  return `"${sentence}"
+function resolveConfig({ provider, model, baseUrl }) {
+  const useOpenAI = provider !== 'ollama';
+  const fallbackModel = useOpenAI ? 'gpt-4o-mini' : 'llama3.2';
+  const fallbackUrl = useOpenAI ? DEFAULT_OPENAI_URL : DEFAULT_OLLAMA_URL;
 
-Above, you see a text in ${source}. Please translate it to ${target}. Do not print the original text, just the translation. 
-
-Follow the following instructions: 
-
-Ensure the translation accurately reflects the original text’s meaning. 
-The translation should have correct grammar, including proper sentence structure, verb conjugation, punctuation, and the correct use of articles. 
-The translation should read naturally and fluently as if originally written in the target language. Avoid awkward phrasing or literal translations that sound unnatural. 
-Pay special attention to proper nouns and specific terms. Names of people, places, organizations, and other terms that should not be translated must be handled with care to maintain their original meaning and recognition. 
-Ensure that the translation maintains the original text’s tone and style."`;
-}
-
-async function translateWithOllama({ model, prompt, baseUrl }) {
-  const response = await fetch(`${baseUrl.replace(/\/$/, '')}/api/generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, prompt, stream: false }),
-  });
-
-  if (!response.ok) {
-    let detail = '';
-    try {
-      const errData = await response.json();
-      detail = errData?.error ? ` ${errData.error}` : '';
-    } catch {
-      // Ignore parse errors.
-    }
-    throw new Error(`Ollama returned HTTP ${response.status}.${detail}`);
-  }
-
-  const data = await response.json();
-  const text = typeof data?.response === 'string' ? data.response.trim() : '';
-  if (!text) throw new Error('Ollama did not return a translation.');
-  return text;
-}
-
-async function translateWithOpenAI({ model, prompt, baseUrl, apiKey }) {
-  const headers = { 'Content-Type': 'application/json' };
-  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
-
-  const response = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      model,
-      messages: [{ role: 'user', content: prompt }],
-      temperature: 0.3,
-    }),
-  });
-
-  if (!response.ok) {
-    let detail = '';
-    try {
-      const errData = await response.json();
-      detail = errData?.error?.message ? ` ${errData.error.message}` : errData?.error ? ` ${errData.error}` : '';
-    } catch {
-      // Ignore parse errors.
-    }
-    throw new Error(`OpenAI returned HTTP ${response.status}.${detail}`);
-  }
-
-  const data = await response.json();
-  const text = data?.choices?.[0]?.message?.content?.trim?.() ?? '';
-  if (!text) throw new Error('OpenAI did not return a translation.');
-  return text;
+  return {
+    useOpenAI,
+    model: model || fallbackModel,
+    baseUrl: (baseUrl || fallbackUrl).replace(/\/+$/, ''),
+  };
 }
 
 async function handle(request, body) {
@@ -104,18 +50,13 @@ async function handle(request, body) {
     return NextResponse.json({ error: 'target is required.' }, { status: 400 });
   }
 
-  const sourceLabel = source === 'auto' ? 'the original language' : source;
-  const prompt = buildPrompt(sentence, sourceLabel, target);
-
-  const resolvedProvider = provider === 'openai' ? 'openai' : 'ollama';
-  const resolvedModel = model || (resolvedProvider === 'openai' ? 'gpt-4o-mini' : 'llama3.2');
-  const resolvedBaseUrl = (baseUrl || (resolvedProvider === 'openai' ? DEFAULT_OPENAI_URL : DEFAULT_OLLAMA_URL)).replace(/\/$/, '');
+  const prompt = buildPrompt(sentence, source, target);
+  const config = resolveConfig({ provider, model, baseUrl });
 
   try {
-    const translatedText =
-      resolvedProvider === 'openai'
-        ? await translateWithOpenAI({ model: resolvedModel, prompt, baseUrl: resolvedBaseUrl, apiKey })
-        : await translateWithOllama({ model: resolvedModel, prompt, baseUrl: resolvedBaseUrl });
+    const translatedText = config.useOpenAI
+      ? await translateWithOpenAI({ ...config, prompt, apiKey })
+      : await translateWithOllama({ ...config, prompt });
 
     return NextResponse.json({ translatedText });
   } catch (error) {

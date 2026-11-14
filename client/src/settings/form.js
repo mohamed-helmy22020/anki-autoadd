@@ -3,6 +3,11 @@ export function normalizeDraft(draft) {
   const pitch = Number(draft.speechPitch);
   const volume = Number(draft.speechVolume);
   const alternatives = Number(draft.alternativesCount);
+  const aiProvider = draft.aiProvider === 'openai' ? 'openai' : 'ollama';
+  const aiModel = String(draft.aiModel ?? '').trim() || (aiProvider === 'openai' ? 'gpt-4o-mini' : 'llama3.2');
+  const aiBaseUrl =
+    String(draft.aiBaseUrl ?? '').trim() ||
+    (aiProvider === 'openai' ? 'https://api.openai.com/v1' : 'http://localhost:11434');
 
   return {
     sourceLang: draft.sourceLang.trim(),
@@ -34,9 +39,9 @@ export function normalizeDraft(draft) {
     speechVolume: Number.isFinite(volume) ? Math.min(Math.max(volume, 0), 1) : 1,
     sourceVoice: String(draft.sourceVoice ?? '').trim(),
     targetVoice: String(draft.targetVoice ?? '').trim(),
-    aiProvider: draft.aiProvider === 'openai' ? 'openai' : 'ollama',
-    aiModel: String(draft.aiModel ?? '').trim() || 'llama3.2',
-    aiBaseUrl: String(draft.aiBaseUrl ?? '').trim() || 'http://localhost:11434',
+    aiProvider,
+    aiModel,
+    aiBaseUrl,
     aiApiKey: String(draft.aiApiKey ?? '').trim(),
   };
 }
