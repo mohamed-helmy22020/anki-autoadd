@@ -29,7 +29,7 @@ export function normalizeDraft(draft) {
       libre: Boolean(draft.providers?.libre ?? true),
       google: Boolean(draft.providers?.google ?? true),
       bing: Boolean(draft.providers?.bing ?? true),
-      ai: Boolean(draft.providers?.ai ?? true),
+      ai: Boolean(draft.providers?.ai ?? false),
     },
     alternativesCount: Number.isFinite(alternatives)
       ? Math.min(Math.max(Math.round(alternatives), 0), 5)

@@ -39,7 +39,7 @@ export function Header({ health, theme, onToggleTheme, onOpenSettings, onOpenPen
             <BookIcon className="icon" />
             <span>Docs</span>
           </Link>
-          <button type="button" className="button button-ghost settings-button" onClick={onOpenSettings}>
+          <button type="button" className="button button-ghost settings-button" aria-label="Settings" onClick={onOpenSettings}>
             <GearIcon className="icon" />
             <span>Settings</span>
           </button>

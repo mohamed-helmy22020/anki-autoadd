@@ -7,7 +7,7 @@ export const FALLBACK_SETTINGS = {
   backField: 'Back',
   tags: 'anki-autoadd',
   mainTranslationProvider: 'libre',
-  providers: { libre: true, google: true, bing: true, ai: true },
+  providers: { libre: true, google: true, bing: true, ai: false },
   alternativesCount: 3,
   speechRate: 1,
   speechPitch: 1,
