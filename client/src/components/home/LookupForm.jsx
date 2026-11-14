@@ -5,17 +5,19 @@ import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 import { storeRecentTarget } from '../../settings/recentTarget.js';
 import { LanguageSelects } from '../ui/LanguageSelects.jsx';
-import { SearchIcon } from '../ui/icons/index.js';
+import { SearchIcon, Spinner } from '../ui/icons/index.js';
 
 export function LookupForm({ source, target, onPairChange }) {
   const [value, setValue] = useState('');
+  const [isTranslating, setIsTranslating] = useState(false);
   const router = useRouter();
   const { settings } = useApp();
 
   const submit = (event) => {
     event.preventDefault();
     const word = value.trim();
-    if (!word) return;
+    if (!word || isTranslating) return;
+    setIsTranslating(true);
     storeRecentTarget(target);
     const params = new URLSearchParams({
       source,
@@ -51,8 +53,19 @@ export function LookupForm({ source, target, onPairChange }) {
             dir="auto"
           />
         </div>
-        <button type="submit" className="button button-primary" disabled={!value.trim()}>
-          Translate
+        <button
+          type="submit"
+          className="button button-primary"
+          disabled={!value.trim() || isTranslating}
+        >
+          {isTranslating ? (
+            <>
+              <Spinner />
+              <span>Translating…</span>
+            </>
+          ) : (
+            'Translate'
+          )}
         </button>
       </form>
     </>
