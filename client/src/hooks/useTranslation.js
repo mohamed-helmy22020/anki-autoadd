@@ -84,7 +84,19 @@ export function useTranslation({
     );
 
     return () => controller.abort();
-  }, [word, sourceLang, targetLang, alternatives, mainProvider, providers, aiSettings, attempt]);
+  }, [
+    word,
+    sourceLang,
+    targetLang,
+    alternatives,
+    mainProvider,
+    providers,
+    aiSettings?.aiProvider,
+    aiSettings?.aiModel,
+    aiSettings?.aiBaseUrl,
+    aiSettings?.aiApiKey,
+    attempt,
+  ]);
 
   return state;
 }
