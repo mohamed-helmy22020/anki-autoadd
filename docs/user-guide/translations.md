@@ -17,7 +17,8 @@ provider** is shown first; the remaining enabled providers follow, and LibreTran
 alternatives come last. At least one provider must stay enabled.
 
 If you disable the provider that currently supplies a card, that card disappears rather than
-showing stale text.
+showing stale text. AI translations are cached for seven days, so repeating the same lookup with
+the same service, model, and language pair does not call the provider again.
 
 ## Cards
 
