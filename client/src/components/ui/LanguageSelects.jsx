@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SOURCE_LANGUAGES, TARGET_LANGUAGES } from '../../settings/languages.js';
 
 function matches(language, query) {
@@ -12,44 +12,104 @@ function matches(language, query) {
   );
 }
 
-function LanguageSelect({ value, options, onChange, filter, onFilterChange, ariaLabel }) {
-  const filtered = options.filter((language) => matches(language, filter));
-  const selected = options.find((language) => language.code === value);
-  const visible = selected && !filtered.includes(selected) ? [selected, ...filtered] : filtered;
+function LanguageSelect({ value, options, onChange, ariaLabel }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const containerRef = useRef(null);
+  const inputRef = useRef(null);
+
+  const selected = options.find((language) => language.code === value) ?? options[0];
+  const filtered = options.filter((language) => matches(language, query));
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (!containerRef.current?.contains(event.target)) {
+        setOpen(false);
+        setQuery('');
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        setQuery('');
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    inputRef.current?.focus();
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
+
+  const choose = (code) => {
+    onChange?.(code);
+    setOpen(false);
+    setQuery('');
+  };
 
   return (
-    <div className="language-select">
-      <input
-        type="search"
-        className="language-filter"
-        value={filter}
-        onChange={(event) => onFilterChange(event.target.value)}
-        placeholder="Filter…"
-        aria-label={`${ariaLabel} filter`}
-      />
-      <select value={value} onChange={(event) => onChange?.(event.target.value)} aria-label={ariaLabel}>
-        {visible.map((language) => (
-          <option key={language.code} value={language.code}>
-            {language.name}
-          </option>
-        ))}
-      </select>
+    <div className="language-select" ref={containerRef}>
+      <button
+        type="button"
+        className="language-select-trigger"
+        onClick={() => setOpen((current) => !current)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={ariaLabel}
+      >
+        <span>{selected?.name}</span>
+        <span className="language-select-caret" aria-hidden="true">▾</span>
+      </button>
+
+      {open && (
+        <div className="language-select-menu" role="listbox" aria-label={ariaLabel}>
+          <input
+            ref={inputRef}
+            type="search"
+            className="language-select-filter"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Filter…"
+            aria-label={`${ariaLabel} filter`}
+          />
+          <div className="language-select-options">
+            {filtered.length === 0 ? (
+              <p className="language-select-empty">No matches</p>
+            ) : (
+              filtered.map((language) => (
+                <button
+                  key={language.code}
+                  type="button"
+                  role="option"
+                  aria-selected={language.code === value}
+                  className={`language-select-option${language.code === value ? ' is-selected' : ''}`}
+                  onClick={() => choose(language.code)}
+                >
+                  {language.name}
+                  <span className="language-select-code">{language.code}</span>
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 export function LanguageSelects({ source, target, onSourceChange, onTargetChange }) {
-  const [sourceFilter, setSourceFilter] = useState('');
-  const [targetFilter, setTargetFilter] = useState('');
-
   return (
     <div className="language-row-inline">
       <LanguageSelect
         value={source}
         options={SOURCE_LANGUAGES}
         onChange={onSourceChange}
-        filter={sourceFilter}
-        onFilterChange={setSourceFilter}
         ariaLabel="Source language"
       />
       <span className="language-arrow" aria-hidden="true">→</span>
@@ -57,8 +117,6 @@ export function LanguageSelects({ source, target, onSourceChange, onTargetChange
         value={target}
         options={TARGET_LANGUAGES}
         onChange={onTargetChange}
-        filter={targetFilter}
-        onFilterChange={setTargetFilter}
         ariaLabel="Target language"
       />
     </div>

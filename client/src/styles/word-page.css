@@ -43,28 +43,16 @@
 }
 
 .language-select {
+  position: relative;
+  display: inline-block;
+}
+
+.language-select-trigger {
   display: inline-flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.language-filter {
-  padding: 4px 8px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--input-bg);
-  font-size: 0.72rem;
-  color: var(--text);
-  width: 7.5rem;
-}
-
-.language-filter:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.language-row-inline select {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 7.5rem;
   padding: 5px 9px;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
@@ -74,12 +62,94 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
+  cursor: pointer;
 }
 
-.language-row-inline select:focus {
+.language-select-trigger:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.language-select-caret {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.language-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: 13rem;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.language-select-filter {
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--input-bg);
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.language-select-filter:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.language-select-options {
+  max-height: 14rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.language-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-select-option:hover {
+  background: var(--surface-2);
+}
+
+.language-select-option.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.language-select-code {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.language-select-empty {
+  margin: 0;
+  padding: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .language-arrow {
