@@ -4,18 +4,15 @@ const BADGES = {
   libre: 'LibreTranslate',
   google: 'Google Translate',
   bing: 'Bing Translate',
+  ai: 'AI Translate',
 };
 
-const ORDER_AFTER_MAIN = {
-  libre: ['google', 'bing'],
-  google: ['bing', 'libre'],
-  bing: ['google', 'libre'],
-};
+const OTHER_PROVIDERS = ['google', 'bing', 'ai', 'libre'];
 
 export function deriveWordTranslations(state, settings, extras) {
   const mainProvider = settings.mainTranslationProvider;
   const enabled = (key) => settings.providers?.[key] ?? true;
-  const order = [mainProvider, ...ORDER_AFTER_MAIN[mainProvider]];
+  const order = [mainProvider, ...OTHER_PROVIDERS.filter((key) => key !== mainProvider)];
 
   const providers = order
     .filter((key) => enabled(key))

@@ -10,6 +10,7 @@ slow or broken never blocks the others: each card loads, fails, or succeeds on i
 | LibreTranslate | Main translation | Up to five, set in Settings |
 | Google Translate | Main translation | None |
 | Bing Translate | Main translation | None |
+| AI Translate | Main translation | None |
 
 Enable or disable each provider in **Settings → Translation**. The chosen **Main translation
 provider** is shown first; the remaining enabled providers follow, and LibreTranslate's

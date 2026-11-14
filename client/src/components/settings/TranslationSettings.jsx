@@ -10,7 +10,7 @@ export function TranslationSettings({ draft, onChange }) {
         <div className="field">
           <span>Providers</span>
           <div className="provider-toggles">
-            {['libre', 'google', 'bing'].map((key) => (
+            {['libre', 'google', 'bing', 'ai'].map((key) => (
               <label key={key} className="provider-toggle" data-provider={key}>
                 <input
                   type="checkbox"
@@ -27,6 +27,7 @@ export function TranslationSettings({ draft, onChange }) {
                   {key === 'libre' && 'LibreTranslate'}
                   {key === 'google' && 'Google Translate'}
                   {key === 'bing' && 'Bing Translate'}
+                  {key === 'ai' && 'AI Translate'}
                 </span>
               </label>
             ))}
@@ -42,6 +43,7 @@ export function TranslationSettings({ draft, onChange }) {
             <option value="libre">LibreTranslate</option>
             <option value="google">Google Translate</option>
             <option value="bing">Bing Translate</option>
+            <option value="ai">AI Translate</option>
           </select>
         </label>
 

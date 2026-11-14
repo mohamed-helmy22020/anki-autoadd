@@ -10,12 +10,21 @@ All settings are per browser. The server never stores them; it only supplies def
 
 | Field | Meaning |
 | --- | --- |
-| Providers | Checkboxes for LibreTranslate, Google Translate, and Bing Translate. At least one must stay on. |
+| Providers | Checkboxes for LibreTranslate, Google Translate, Bing Translate, and AI Translate. At least one must stay on. |
 | Main translation provider | Which enabled provider is shown first. |
 | Number of alternatives | How many LibreTranslate alternatives to request, `0`–`5`. |
 
 A disabled provider is not called at all and its card is hidden. See
 [Translations](translations.md).
+
+## AI translation
+
+| Field | Meaning |
+| --- | --- |
+| Provider | `Ollama (local)` or `OpenAI / ChatGPT`. |
+| Model | Model name sent to the provider. |
+| Base URL | Endpoint root, e.g. `http://localhost:11434` or `https://api.openai.com/v1`. |
+| API key | Required for OpenAI; optional for Ollama. |
 
 ## Anki
 

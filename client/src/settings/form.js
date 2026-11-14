@@ -13,11 +13,18 @@ export function normalizeDraft(draft) {
     backField: draft.backField.trim(),
     tags: draft.tags.trim(),
     mainTranslationProvider:
-      draft.mainTranslationProvider === 'google' ? 'google' : draft.mainTranslationProvider === 'bing' ? 'bing' : 'libre',
+      draft.mainTranslationProvider === 'google'
+        ? 'google'
+        : draft.mainTranslationProvider === 'bing'
+          ? 'bing'
+          : draft.mainTranslationProvider === 'ai'
+            ? 'ai'
+            : 'libre',
     providers: {
       libre: Boolean(draft.providers?.libre ?? true),
       google: Boolean(draft.providers?.google ?? true),
       bing: Boolean(draft.providers?.bing ?? true),
+      ai: Boolean(draft.providers?.ai ?? true),
     },
     alternativesCount: Number.isFinite(alternatives)
       ? Math.min(Math.max(Math.round(alternatives), 0), 5)
@@ -27,6 +34,10 @@ export function normalizeDraft(draft) {
     speechVolume: Number.isFinite(volume) ? Math.min(Math.max(volume, 0), 1) : 1,
     sourceVoice: String(draft.sourceVoice ?? '').trim(),
     targetVoice: String(draft.targetVoice ?? '').trim(),
+    aiProvider: draft.aiProvider === 'openai' ? 'openai' : 'ollama',
+    aiModel: String(draft.aiModel ?? '').trim() || 'llama3.2',
+    aiBaseUrl: String(draft.aiBaseUrl ?? '').trim() || 'http://localhost:11434',
+    aiApiKey: String(draft.aiApiKey ?? '').trim(),
   };
 }
 
@@ -49,10 +60,10 @@ export function validateSettings(settings) {
   if (settings.frontField === settings.backField) {
     return 'The front and back fields must be different.';
   }
-  if (!['libre', 'google', 'bing'].includes(settings.mainTranslationProvider)) {
+  if (!['libre', 'google', 'bing', 'ai'].includes(settings.mainTranslationProvider)) {
     return 'Choose a main translation provider.';
   }
-  const enabledProviders = ['libre', 'google', 'bing'].filter(
+  const enabledProviders = ['libre', 'google', 'bing', 'ai'].filter(
     (key) => settings.providers?.[key] ?? true,
   );
   if (enabledProviders.length === 0) {

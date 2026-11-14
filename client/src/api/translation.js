@@ -31,4 +31,21 @@ export const translationApi = {
 
     return request(`/api/bing-translate?${params}`, { signal });
   },
+
+  aiTranslate({ word, source, target, signal, provider, model, baseUrl, apiKey }) {
+    return request('/api/ai-translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        q: word,
+        source,
+        target,
+        provider,
+        model,
+        baseUrl,
+        apiKey,
+      }),
+      signal,
+    });
+  },
 };

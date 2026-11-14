@@ -12,7 +12,7 @@ const failed = (message) => ({ status: 'error', result: null, error: message });
 
 const settings = {
   mainTranslationProvider: 'google',
-  providers: { libre: true, google: true, bing: true },
+  providers: { libre: true, google: true, bing: true, ai: false },
   sourceLang: 'en',
 };
 
@@ -50,7 +50,7 @@ test('disabled providers render nothing at all', () => {
         bing: done('bing text'),
       },
     },
-    { ...settings, providers: { libre: false, google: true, bing: true } },
+    { ...settings, providers: { libre: false, google: true, bing: true, ai: false } },
     [],
   );
 

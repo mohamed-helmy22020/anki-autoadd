@@ -8,6 +8,7 @@ import { normalizeDraft, validateSettings } from '../../settings/form.js';
 import { alignFields } from '../../utils/alignFields.js';
 import { CloseIcon } from '../ui/icons/index.js';
 import { AnkiSettings } from './AnkiSettings.jsx';
+import { AiSettings } from './AiSettings.jsx';
 import { HistorySettings } from './HistorySettings.jsx';
 import { SettingsFooter } from './SettingsFooter.jsx';
 import { SpeechSettings } from './SpeechSettings.jsx';
@@ -118,6 +119,7 @@ export function SettingsDialog({
 
         <form className="settings-form" onSubmit={submit}>
           <TranslationSettings draft={draft} onChange={change} />
+          <AiSettings draft={draft} onChange={change} />
           <AnkiSettings
             draft={draft}
             decks={decks}

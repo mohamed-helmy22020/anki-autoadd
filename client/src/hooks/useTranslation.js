@@ -5,7 +5,7 @@ import { api } from '../api/index.js';
 import { addRecentWord } from '../storage/recent.js';
 import { storeRecentTarget } from '../settings/recentTarget.js';
 
-const KEYS = ['libre', 'google', 'bing'];
+const KEYS = ['libre', 'google', 'bing', 'ai'];
 
 function freshProviders() {
   return Object.fromEntries(KEYS.map((key) => [key, { status: 'loading', result: null, error: null }]));
@@ -22,6 +22,7 @@ export function useTranslation({
   alternatives,
   mainProvider,
   providers,
+  aiSettings,
   attempt,
 }) {
   const [state, setState] = useState(() => ({ error: null, providers: freshProviders() }));
@@ -69,9 +70,21 @@ export function useTranslation({
     run('bing', () =>
       api.bingTranslate({ word, source: sourceLang, target: targetLang, signal: controller.signal }),
     );
+    run('ai', () =>
+      api.aiTranslate({
+        word,
+        source: sourceLang,
+        target: targetLang,
+        signal: controller.signal,
+        provider: aiSettings?.aiProvider,
+        model: aiSettings?.aiModel,
+        baseUrl: aiSettings?.aiBaseUrl,
+        apiKey: aiSettings?.aiApiKey,
+      }),
+    );
 
     return () => controller.abort();
-  }, [word, sourceLang, targetLang, alternatives, mainProvider, providers, attempt]);
+  }, [word, sourceLang, targetLang, alternatives, mainProvider, providers, aiSettings, attempt]);
 
   return state;
 }
