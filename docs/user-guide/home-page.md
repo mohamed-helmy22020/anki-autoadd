@@ -7,8 +7,8 @@ into a lookup.
 
 | Control | What it does |
 | --- | --- |
-| Source language | `Detect language`, `English`, or `Arabic`. The list is fixed in the client. |
-| Target language | `English` or `Arabic`. |
+| Source language | `Detect language` plus Arabic, Chinese, English, French, German, Japanese, and Spanish. Type in either language box to filter the list. |
+| Target language | Arabic, Chinese, English, French, German, Japanese, or Spanish. Type in either language box to filter the list. |
 | Word field | The word or sentence to translate. The button stays disabled while it is empty. |
 | **Translate** | Opens the lookup page for that text. |
 
