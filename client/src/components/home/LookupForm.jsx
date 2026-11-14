@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 import { storeRecentTarget } from '../../settings/recentTarget.js';
@@ -10,6 +10,13 @@ import { SearchIcon, Spinner } from '../ui/icons/index.js';
 export function LookupForm({ source, target, onPairChange }) {
   const [value, setValue] = useState('');
   const [isTranslating, setIsTranslating] = useState(false);
+
+  useEffect(() => {
+    const reset = () => setIsTranslating(false);
+    reset();
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
   const router = useRouter();
   const { settings } = useApp();
 
@@ -46,7 +53,10 @@ export function LookupForm({ source, target, onPairChange }) {
           <input
             id="word-input"
             value={value}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => {
+              setValue(event.target.value);
+              setIsTranslating(false);
+            }}
             placeholder="Type a word, e.g. serendipity"
             autoComplete="off"
             autoFocus
