@@ -2,7 +2,7 @@
 
 import { AddToAnkiButton } from './AddToAnkiButton.jsx';
 import { CardStatus } from './CardStatus.jsx';
-import { EditIcon, PlusIcon } from '../ui/icons/index.js';
+import { CloseIcon, EditIcon, PlusIcon } from '../ui/icons/index.js';
 import { SpeakButton } from '../ui/SpeakButton.jsx';
 
 export function TranslationCard({
@@ -20,6 +20,7 @@ export function TranslationCard({
   onAdd,
   onEdit,
   onSave,
+  onDelete,
 }) {
   const state = status?.status ?? 'idle';
 
@@ -71,6 +72,17 @@ export function TranslationCard({
               <PlusIcon className="icon" />
               <span>Save</span>
             </button>
+            {onDelete && (
+              <button
+                type="button"
+                className="button button-ghost edit-add-button"
+                onClick={() => onDelete?.(text)}
+                aria-label={`Delete ${text}`}
+              >
+                <CloseIcon className="icon" />
+                <span>Delete</span>
+              </button>
+            )}
           </div>
           <CardStatus state={state} message={status?.message} noteId={status?.noteId} />
         </div>

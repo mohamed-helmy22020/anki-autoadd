@@ -8,7 +8,7 @@ import { useApp } from '../../context/AppContext.jsx';
 import { useSaved } from '../../context/SavedContext.jsx';
 import { languageName } from '../../utils/languageName.js';
 import { deriveWordTranslations } from '../../utils/deriveTranslations.js';
-import { addExtra, loadExtras } from '../../storage/extras.js';
+import { addExtra, loadExtras, removeExtra } from '../../storage/extras.js';
 import { parseTags } from '../../settings/index.js';
 import { EditNoteDialog } from './EditNoteDialog.jsx';
 import { ManualTranslation } from './ManualTranslation.jsx';
@@ -66,6 +66,11 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
 
   const refresh = () => setAttempt((value) => value + 1);
 
+  const deleteExtra = (text) => {
+    removeExtra(word, effectiveSettings.sourceLang, effectiveSettings.targetLang, text);
+    setExtras((current) => current.filter((item) => item !== text));
+  };
+
   const saveTranslation = (text) => {
     saveEntry({
       word,
@@ -92,6 +97,7 @@ export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targe
         providers={providers}
         alternatives={alternatives}
         extras={extras}
+        onDeleteExtra={deleteExtra}
         addStates={addStates}
         lang={effectiveSettings.targetLang}
         voiceName={effectiveSettings.targetVoice}

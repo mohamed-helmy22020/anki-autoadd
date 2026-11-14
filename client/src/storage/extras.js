@@ -62,6 +62,20 @@ export function addExtra(word, source, target, text) {
 }
 
 
+export function removeExtra(word, source, target, text) {
+  const trimmedWord = String(word ?? '').trim();
+  const trimmedText = String(text ?? '').trim();
+  if (!trimmedWord || !trimmedText) return;
+
+  const rest = readAll().filter(
+    (item) =>
+      !(
+        inPair(item, trimmedWord, source, target) && item.text === trimmedText
+      ),
+  );
+  writeAll(rest);
+}
+
 export function clearExtras() {
   const storage = globalThis.localStorage;
   if (!storage) return;

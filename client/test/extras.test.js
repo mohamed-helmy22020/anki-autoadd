@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addExtra, loadExtras } from '../src/storage/extras.js';
+import { addExtra, loadExtras, removeExtra } from '../src/storage/extras.js';
 
 const store = new Map();
 
@@ -31,4 +31,12 @@ test('ignores duplicates for the same word and pair', () => {
 test('ignores empty translations', () => {
   addExtra('empty', 'en', 'ar', '   ');
   assert.deepEqual(loadExtras('empty', 'en', 'ar'), []);
+});
+
+
+test('removes a specific custom translation', () => {
+  addExtra('bye', 'en', 'ar', 'وداعا');
+  addExtra('bye', 'en', 'ar', 'مع السلامة');
+  removeExtra('bye', 'en', 'ar', 'وداعا');
+  assert.deepEqual(loadExtras('bye', 'en', 'ar'), ['مع السلامة']);
 });
