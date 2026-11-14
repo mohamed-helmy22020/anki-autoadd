@@ -1,12 +1,8 @@
 import { NextResponse } from 'next/server';
-import { createCache } from './cache.js';
-import { translateWithOllama } from './ollama.js';
-import { translateWithOpenAI } from './openai.js';
-import { buildPrompt } from './prompt.js';
+import { translate } from './translate.js';
 
 const DEFAULT_OLLAMA_URL = 'http://localhost:11434';
 const DEFAULT_OPENAI_URL = 'https://api.openai.com/v1';
-const cache = createCache();
 
 function readParam(body, searchParams, ...names) {
   for (const name of names) {
@@ -28,7 +24,7 @@ function resolveConfig({ provider, model, baseUrl }) {
   const fallbackUrl = useOpenAI ? DEFAULT_OPENAI_URL : DEFAULT_OLLAMA_URL;
 
   return {
-    useOpenAI,
+    provider: useOpenAI ? 'openai' : 'ollama',
     model: model || fallbackModel,
     baseUrl: (baseUrl || fallbackUrl).replace(/\/+$/, ''),
   };
@@ -52,24 +48,16 @@ async function handle(request, body) {
     return NextResponse.json({ error: 'target is required.' }, { status: 400 });
   }
 
-  const prompt = buildPrompt(sentence, source, target);
   const config = resolveConfig({ provider, model, baseUrl });
 
   try {
-    const cacheKey = JSON.stringify({
+    const translatedText = await translate({
       q: sentence,
       source,
       target,
-      provider: config.useOpenAI ? 'openai' : 'ollama',
-      model: config.model,
-      baseUrl: config.baseUrl,
+      ...config,
+      apiKey,
     });
-
-    const translatedText = await cache.get(cacheKey, () =>
-      config.useOpenAI
-        ? translateWithOpenAI({ ...config, prompt, apiKey })
-        : translateWithOllama({ ...config, prompt }),
-    );
 
     return NextResponse.json({ translatedText });
   } catch (error) {
