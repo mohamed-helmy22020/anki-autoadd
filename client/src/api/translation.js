@@ -126,4 +126,13 @@ export const translationApi = {
       return result;
     });
   },
+
+  aiModels({ provider, baseUrl, apiKey, signal }) {
+    return request('/api/ai-models', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ provider, baseUrl, apiKey }),
+      signal,
+    });
+  },
 };
