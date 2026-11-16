@@ -1,17 +1,32 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { AI_PRESETS, findAiPreset } from '../../settings/aiPresets.js';
 
-function applyPreset(preset, onChange) {
-  if (!preset) return;
-  onChange('aiProvider', preset.provider);
-  if (preset.key === 'custom') return;
-  onChange('aiBaseUrl', preset.baseUrl);
-  onChange('aiModel', preset.model);
-}
-
 export function AiSettings({ draft, onChange }) {
-  const preset = findAiPreset(draft);
+  const [selectedKey, setSelectedKey] = useState(() => findAiPreset(draft).key);
+  const manualRef = useRef(false);
+
+  useEffect(() => {
+    if (manualRef.current) {
+      manualRef.current = false;
+      return;
+    }
+    setSelectedKey(findAiPreset(draft).key);
+  }, [draft.aiProvider, draft.aiBaseUrl]);
+
+  const preset = AI_PRESETS.find((item) => item.key === selectedKey) || findAiPreset(draft);
+
+  const applyPreset = (next) => {
+    if (!next) return;
+    manualRef.current = true;
+    setSelectedKey(next.key);
+    onChange('aiProvider', next.provider);
+    if (next.key !== 'custom') {
+      onChange('aiBaseUrl', next.baseUrl);
+      onChange('aiModel', next.model);
+    }
+  };
 
   return (
     <section className="settings-section">
@@ -27,7 +42,7 @@ export function AiSettings({ draft, onChange }) {
           <select
             value={preset.key}
             onChange={(event) =>
-              applyPreset(AI_PRESETS.find((item) => item.key === event.target.value), onChange)
+              applyPreset(AI_PRESETS.find((item) => item.key === event.target.value))
             }
           >
             {AI_PRESETS.map((item) => (
