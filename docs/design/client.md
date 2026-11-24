@@ -21,6 +21,13 @@ client/src/
 └── utils/                  tiny pure helpers
 ```
 
+## Shared workspace
+
+Pure settings, language, translation-derivation, theme and storage logic is duplicated into the
+`shared` workspace during the expand step of the refactor; client call sites are not migrated
+yet. The shared copies are the future source of truth, and the client copies remain unchanged
+until the contract step removes them.
+
 ## Composition
 
 `app/layout.jsx` is the server root: it loads the cached config, prefetches health data, mounts

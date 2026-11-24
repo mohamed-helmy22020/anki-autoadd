@@ -19,6 +19,7 @@ files. Target under ~80 lines, hard ceiling 150. Split before growing. See `AGEN
 | API calls | `client/src/api/` |
 | Documentation manifest and Markdown plumbing | `client/src/docs/` |
 | Styles | `client/src/styles/<concern>.css` |
+| Pure shared logic (settings, languages, derivation, queues, theme, storage interface) | `shared/src/**` |
 | User and design documentation | `docs/**/*.md` |
 
 A file may re-export siblings from a local `index.js`; that barrel should contain exports only.
@@ -45,6 +46,11 @@ Do not copy page content into JSX. Keep each page focused on one subject and und
 - Server route files are plural (`decks.js`, `notes.js`); service files match the operation
   (`listDecks`, `translate`).
 - Booleans read as predicates (`isPrimary`, `hasClientBuild`).
+
+## Shared workspace
+
+The `shared` workspace is plain ESM JavaScript imported by both apps. It follows the
+same small-file and barrel rules; its tests live in `shared/test/` and run with `npm test`.
 
 ## Imports
 

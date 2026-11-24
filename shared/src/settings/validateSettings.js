@@ -1,0 +1,46 @@
+export function validateSettings(settings) {
+  if (!settings.sourceLang || !settings.targetLang) {
+    return 'Choose both languages.';
+  }
+  if (settings.sourceLang === settings.targetLang) {
+    return 'The source and target languages must be different.';
+  }
+  if (!settings.deck) {
+    return 'Deck name is required.';
+  }
+  if (!settings.noteType) {
+    return 'Note type is required.';
+  }
+  if (!settings.frontField || !settings.backField) {
+    return 'Both note fields are required.';
+  }
+  if (settings.frontField === settings.backField) {
+    return 'The front and back fields must be different.';
+  }
+  if (!['libre', 'google', 'bing', 'ai'].includes(settings.mainTranslationProvider)) {
+    return 'Choose a main translation provider.';
+  }
+  const enabledProviders = ['libre', 'google', 'bing', 'ai'].filter(
+    (key) => settings.providers?.[key] ?? true,
+  );
+  if (enabledProviders.length === 0) {
+    return 'Enable at least one translation provider.';
+  }
+  const alternatives = Number(settings.alternativesCount);
+  if (!Number.isInteger(alternatives) || alternatives < 0 || alternatives > 5) {
+    return 'Number of alternatives must be between 0 and 5.';
+  }
+  const rate = Number(settings.speechRate);
+  const pitch = Number(settings.speechPitch);
+  const volume = Number(settings.speechVolume);
+  if (!Number.isFinite(rate) || rate < 0.5 || rate > 2) {
+    return 'Speech rate must be between 0.5 and 2.';
+  }
+  if (!Number.isFinite(pitch) || pitch < 0 || pitch > 2) {
+    return 'Speech pitch must be between 0 and 2.';
+  }
+  if (!Number.isFinite(volume) || volume < 0 || volume > 1) {
+    return 'Speech volume must be between 0 and 1.';
+  }
+  return null;
+}

@@ -57,6 +57,12 @@ server/
 └── test/                 node:test files
 ```
 
+## Shared workspace
+
+The `shared` workspace holds pure logic used by both clients. The server does not import it
+today; AI translation and model discovery move into this server (see ADR 0003) and reuse its
+settings and language mapping where applicable.
+
 ## Request lifecycle
 
 1. `app.js` installs `express.json` (100 kB limit), mounts `/api`, then `errorHandler`.

@@ -19,6 +19,17 @@ The browser never talks to a translation service or Anki-Connect directly. The s
 API keys private, avoids browser CORS/origin problems with Anki-Connect, and is the one place that
 normalizes errors and escapes note fields.
 
+## Shared workspace
+
+Pure settings, language, translation-derivation, queue, theme and storage logic lives in the
+`shared` npm workspace (plain ESM JavaScript) so the web client and the extension cannot
+drift. It owns settings defaults and validation, the static language list and provider
+language-code mapping, translation derivation and ordering, pending and saved queue
+transitions and deduplication, theme rules, and a storage interface with a
+`localStorage` adapter (web client) and a `chrome.storage.local` adapter (extension).
+Each app keeps its own storage adapter; the shared code stays free of browser globals.
+The web client still ships its own copies during the expand step; migration happens later.
+
 ## Runtime modes
 
 | Mode | Command | Client | API |
@@ -53,7 +64,9 @@ serves only `/api`, so the browser always uses one origin and no CORS setup is n
 
 Settings are edited in a dialog, validated in the client, stored under
 `anki-autoadd.settings.v1` in `localStorage`, and sent with every add-note request. Server-side
-defaults come from `.env` through `GET /api/config`.
+defaults come from `.env` through `GET /api/config`. A user-entered AI key is pasted as
+plaintext once, encrypted by the app server, and only the resulting ciphertext is stored in
+the browser; the browser never holds an encryption key.
 
 ## Configuration
 

@@ -1,0 +1,19 @@
+{
+  "name": "shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./settings": "./src/settings/index.js",
+    "./storage": "./src/storage/index.js",
+    "./queue": "./src/queue/index.js",
+    "./theme": "./src/theme/index.js",
+    "./utils": "./src/utils/index.js"
+  },
+  "scripts": {
+    "build": "node -e \"process.exit(0)\"",
+    "test": "node --test test"
+  }
+}
