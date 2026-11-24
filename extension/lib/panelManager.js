@@ -29,7 +29,8 @@ export function createPanelManager() {
     close();
     const sourceRect = rect || { top: 100, left: 100, right: 100, bottom: 100 };
     const nextPanel = createFloatingPanel(text);
-    nextPanel.host.style.top = `${Math.min(window.innerHeight - 340, Math.max(8, sourceRect.top))}px`;
+    const top = Math.max(8, Math.min(window.innerHeight * 0.2 - 8, sourceRect.top ?? 8));
+    nextPanel.host.style.top = `${top}px`;
     nextPanel.host.style.left = `${Math.min(window.innerWidth - 360, Math.max(8, sourceRect.left))}px`;
     document.body.appendChild(nextPanel.host);
     panel = nextPanel;

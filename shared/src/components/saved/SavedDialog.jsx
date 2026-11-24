@@ -1,7 +1,7 @@
 'use client';
 
-import { useDialogLifecycle } from 'shared/hooks';
-import { CloseIcon } from 'shared/components';
+import { useDialogLifecycle } from '../../hooks/index.js';
+import { CloseIcon } from '../icons/index.js';
 import { SavedItem } from './SavedItem.jsx';
 
 export function SavedDialog({ open, onClose, saved, onRemove, onUpdate, onAddOne, onAddAndDelete, onAddAll, onClearAll }) {

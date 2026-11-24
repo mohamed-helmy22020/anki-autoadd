@@ -1,22 +1,22 @@
 import { defineBackground } from 'wxt/utils/define-background';
 import { lookup, health, config } from '../lib/index.js';
 import { fetchJson } from '../lib/appServer.js';
+import { getExtensionTheme } from '../lib/theme.js';
+
+const MENU_ID = 'anki-autoadd-selection';
 
 export default defineBackground(() => {
   function createMenu() {
-    try {
-      chrome.contextMenus.create({
-        id: 'anki-autoadd-selection',
-        title: 'Anki Autoadd: translate selection',
-        contexts: ['selection'],
-      });
-    } catch {
-      // Menu may already exist.
-    }
+    chrome.contextMenus.removeAll(() => {
+      void chrome.runtime.lastError;
+      chrome.contextMenus.create(
+        { id: MENU_ID, title: 'Anki Autoadd: translate selection', contexts: ['selection'] },
+        () => { void chrome.runtime.lastError; },
+      );
+    });
   }
 
   chrome.runtime.onInstalled.addListener(createMenu);
-  createMenu();
 
   chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId !== 'anki-autoadd-selection' || !tab?.id) return;
@@ -74,6 +74,8 @@ export default defineBackground(() => {
           } catch (error) {
             sendResponse({ ok: false, error: error?.message || 'Failed to load models.', status: error?.status ?? 0 });
           }
+        } else if (message?.type === 'theme') {
+          sendResponse({ ok: true, data: { theme: await getExtensionTheme() } });
         } else if (message?.type === 'open-options') {
           chrome.runtime.openOptionsPage();
           sendResponse({ ok: true });

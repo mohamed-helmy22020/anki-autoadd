@@ -28,7 +28,9 @@ A disabled provider is not called at all and its card is hidden. See
 
 Changing **Service** fills in that service's default base URL and model. You can still edit both
 fields, for example to use a self-hosted OpenAI-compatible server. AI requests go through the
-Next.js server, so the browser never calls the provider directly.
+Express app server, so the browser never calls the provider directly. When you enter an API key,
+the browser sends it once to the app server for encryption and stores only the returned
+ciphertext; it never holds plaintext or an encryption key.
 
 ## Anki
 

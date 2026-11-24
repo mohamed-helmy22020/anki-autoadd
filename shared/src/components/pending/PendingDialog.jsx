@@ -1,7 +1,7 @@
 'use client';
 
-import { useDialogLifecycle } from 'shared/hooks';
-import { CloseIcon } from 'shared/components';
+import { useDialogLifecycle } from '../../hooks/index.js';
+import { CloseIcon } from '../icons/index.js';
 import { PendingItem } from './PendingItem.jsx';
 
 export function PendingDialog({ open, onClose, pending, onRemove, onUpdate, onRetry }) {

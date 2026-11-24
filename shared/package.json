@@ -10,6 +10,7 @@
     "./components": "./src/components/index.js",
     "./hooks": "./src/hooks/index.js",
     "./settings": "./src/settings/index.js",
+    "./styles": "./src/styles/index.css",
     "./storage": "./src/storage/index.js",
     "./queue": "./src/queue/index.js",
     "./theme": "./src/theme/index.js",

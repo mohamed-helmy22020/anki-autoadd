@@ -86,6 +86,28 @@ cached for ten seconds.
 The raw language list from LibreTranslate, normally `[{ "code": "en", "name": "English" }, ...]`.
 The client does not call it; its language selects are fixed.
 
+## AI translation
+
+These endpoints are served by the Express app server. Provider calls are made server-side; browsers
+send only ciphertext keys.
+
+### `POST /api/ai-key/encrypt`
+
+Accepts `{ "apiKey": "<plaintext>" }` and returns `{ "encryptedKey": "enc:v1:..." }`. Plaintext
+`apiKey` fields are rejected elsewhere with HTTP `400`; browsers store only the ciphertext.
+
+### `GET|POST /api/ai-models`
+
+Returns available AI models for the configured provider. Accepts provider/settings in the query
+(GET) or body (POST), including `aiApiKey` as ciphertext.
+
+### `GET|POST /api/ai-translate`
+
+Translates text with the configured AI provider. Accepts translation input and provider settings,
+including `aiApiKey` as ciphertext.
+
+If `AI_ENCRYPTION_SECRET` is unset, AI endpoints return HTTP `503` with `setupError: true`.
+
 ## Anki
 
 Deck, note type, field, and note endpoints are documented in the

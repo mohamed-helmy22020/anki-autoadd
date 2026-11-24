@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { SentenceWords } from 'shared/components';
 import { useLanguageParams } from '../../hooks/useLanguageParams.js';
 import { WordBody } from '../word/WordBody.jsx';
 
@@ -45,21 +46,7 @@ export function SentenceBody({ sentence, source, target, alternatives, selectedW
 
   return (
     <>
-      {words.length > 1 && (
-        <div className="sentence-words" role="group" aria-label="Sentence words">
-          {words.map((word, index) => (
-            <button
-              key={`${word}-${index}`}
-              type="button"
-              className={`sentence-word${selectedIndex === index ? ' is-selected' : ''}`}
-              onClick={() => toggle(index)}
-              dir="auto"
-            >
-              {word}
-            </button>
-          ))}
-        </div>
-      )}
+      <SentenceWords words={words} selectedWord={selected} onSelect={(word) => toggle(words.indexOf(word))} />
 
       <WordBody
         word={selected ?? sentence}

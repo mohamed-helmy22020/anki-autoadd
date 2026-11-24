@@ -25,7 +25,8 @@ npm install
 cp .env.example .env
 ```
 
-`npm install` installs both npm workspaces, `client` and `server`. Adjust `.env` if your services
+`npm install` installs all four npm workspaces: `shared`, `client`, `server`, and `extension`.
+Adjust `.env` if your services
 run elsewhere; see [Configuration](../reference/configuration.md).
 
 ## Run in development

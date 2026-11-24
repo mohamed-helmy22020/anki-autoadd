@@ -3,14 +3,15 @@ import { encryptAiKeyForRequest } from '../../lib/aiKeyRequest.js';
 
 export function useAiModels(draft) {
   const [models, setModels] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [loadingModels, setLoadingModels] = useState(false);
+  const [modelError, setModelError] = useState('');
+  const [customModel, setCustomModel] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     const timer = setTimeout(async () => {
-      setLoading(true);
-      setError('');
+      setLoadingModels(true);
+      setModelError('');
       try {
         const encryptedKey = await encryptAiKeyForRequest(draft.aiApiKey);
         const response = await chrome.runtime.sendMessage({
@@ -18,18 +19,23 @@ export function useAiModels(draft) {
           payload: { provider: draft.aiProvider, baseUrl: draft.aiBaseUrl, encryptedKey },
         });
         if (cancelled) return;
-        if (response?.ok) setModels(Array.isArray(response.data?.models) ? response.data.models : []);
-        else {
+        if (response?.ok) {
+          const list = Array.isArray(response.data?.models) ? response.data.models : [];
+          setModels(list);
+          setCustomModel(list.length > 0 && !list.includes(draft.aiModel));
+        } else {
           setModels([]);
-          setError(response?.error || 'Could not load models.');
+          setModelError(response?.error || 'Could not load models.');
+          setCustomModel(true);
         }
       } catch (error) {
         if (!cancelled) {
           setModels([]);
-          setError(error?.message || 'AI encryption is not available.');
+          setModelError(error?.message || 'AI encryption is not available.');
+          setCustomModel(true);
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoadingModels(false);
       }
     }, 400);
 
@@ -39,5 +45,5 @@ export function useAiModels(draft) {
     };
   }, [draft.aiProvider, draft.aiBaseUrl, draft.aiApiKey]);
 
-  return { models, loading, error };
+  return { models, loadingModels, modelError, customModel, setCustomModel };
 }

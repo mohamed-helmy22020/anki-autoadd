@@ -1,71 +1,69 @@
 # Architecture
 
-Anki Autoadd is two npm workspaces in one repository: a Next.js client and an Express API. The
-browser talks only to the API, which owns every upstream call.
+Anki Autoadd is four npm workspaces in one repository: `shared` (plain ESM source of truth),
+`server` (Express API), `client` (Next.js web app), and `extension` (WXT + React MV3). The web
+client and extension talk only to the app server, which owns every upstream call.
 
 ```mermaid
 flowchart LR
-  Browser["Next.js client<br/>:3000"] -->|"/api/*"| Server["Express API<br/>:3001"]
-  Server -->|"POST /translate"| LT["LibreTranslate<br/>:5000"]
+  Browser["Web client<br/>:3000"] -->|"/api/* rewrite"| Server["Express app server<br/>:3001"]
+  Ext["Extension<br/>popup/content/options"] -->|"runtime message"| BG["Background worker"]
+  BG -->|"HTTP :3001"| Server
+  Shared["shared workspace"] -.-> Browser
+  Shared -.-> Ext
+  Server -->|"POST /translate"| LT["LibreTranslate"]
   Server -->|"HTTPS"| Google["Google Translate"]
   Server -->|"npm package"| Bing["Bing Translate"]
-  Server -->|"JSON-RPC /api/v1"| AC["Anki-Connect<br/>:8765"]
+  Server -->|"JSON-RPC /api/v1"| AC["Anki-Connect"]
   AC --> Anki[("Anki")]
 ```
 
-Keeping the calls server-side hides optional API keys, avoids browser CORS problems with
-Anki-Connect, and gives one place to normalize errors and escape note fields.
-
 ## Request flow
 
-1. A page reads the text and language pair from the URL.
-2. `useTranslation` calls one endpoint per enabled provider in parallel.
-3. Each response becomes a card; failures stay inside their own card.
-4. An add posts to `/api/anki/notes`; the server validates, rejects duplicates, escapes the
-   fields, and creates the note.
-5. Network or upstream failures queue the note locally instead of failing outright.
+1. The web client reads URL/state and calls `/api/*`; Next.js rewrites those calls to `:3001`.
+2. The extension UI sends runtime messages to the background service worker, the sole extension
+   network caller, which calls the Express app server on `:3001` directly.
+3. `useTranslation`/shared request logic calls one endpoint per enabled provider in parallel.
+4. Each response becomes a card; failures stay inside their own card.
+5. An add posts to `/api/anki/notes`; the server validates, rejects duplicates, escapes fields,
+   and creates the note. Network/upstream failures can be queued locally.
 
 ## Where things live
 
 ```text
+shared/src/     api, settings, storage logic, helpers, components, hooks, styles
 client/src/
-├── app/          routes: home, /sentence/[sentence], /docs
-├── components/   app shell, home, sentence, word, settings, docs, dialogs, icons
-├── hooks/        stateful logic, one concern per hook
-├── api/          the only fetch callers
-├── docs/         documentation manifest, Markdown loader, link mapping
-├── settings/     defaults, validation, tags, language list, storage
-├── storage/      recent, pending, and saved lists
-├── styles/       one stylesheet per concern, imported by styles/index.css
-├── theme/        theme resolution and persistence
-└── utils/        small pure helpers
-
-server/
-├── config/       dotenv, env defaults, assembled config
-├── lib/          errors, fetch with timeout, validation, escaping, cache
-├── routes/       one router per feature, mounted under /api
-├── services/     LibreTranslate, Google, Bing, and Anki-Connect clients
-├── app.js        Express app factory
-└── index.js      listen and startup log
+├── app/        routes: home, /sentence/[sentence], /docs
+├── components/ app shell, home, sentence, word, settings, docs, dialogs
+├── hooks/      stateful logic, one concern per hook
+├── context/    cross-page client context
+├── docs/       documentation manifest and Markdown loader
+├── lib/        server-only cached data helpers
+├── settings/   client-only sync localStorage settings adapter
+├── storage/    recent, pending, and saved lists
+└── theme/      theme resolution and persistence
+server/         config, lib, routes, services, app.js, index.js
+extension/      entrypoints, components, lib, styles, test, wxt.config.js
 ```
 
 ## Boundaries
 
 - **Pages are thin.** Files in `app/` resolve params and compose components.
-- **State lives in hooks and context.** `AppShell` owns settings, health, theme, toasts, and the
-  pending and saved queues; pages receive props.
-- **The server is stateless.** Settings and queues are browser-side; only caches are kept in
-  memory and they are safe to lose.
-- **Errors are structured.** `HttpError` carries a status; the client's `ApiError` carries the
-  status and details, which is how `409` becomes *Already in Anki*.
-- **Documentation is single-sourced.** `docs/**/*.md` is the only copy; `/docs` renders it at build
-  time, and relative `.md` links become `/docs/<slug>` routes.
+- **State lives in hooks and context.** `AppShell` owns settings, health, theme, toasts, and
+  queues; pages receive props.
+- **Shared is the source of truth.** Pure API/settings/storage logic, helpers, components, and
+  hooks live in `shared`; clients keep only intentional adapters/stateful UI.
+- **The server is stateless.** Settings and queues are browser-side; only caches are in memory.
+- **Extension network boundary.** The background worker is the sole extension network caller.
+  Declared permissions and their justifications are in [`../design/extension.md`](../design/extension.md)
+  and [`../adr/0002-extension-permissions-and-framework.md`](../adr/0002-extension-permissions-and-framework.md).
+- **Errors are structured.** `HttpError` carries a status; client `ApiError` carries status and
+  details, which is how `409` becomes *Already in Anki*.
 
 ## Read more
 
-- [`../design/overview.md`](../design/overview.md) — full request flows and configuration.
-- [`../design/client.md`](../design/client.md) — composition, hooks, styling.
-- [`../design/server.md`](../design/server.md) — routes, services, validation.
-- [`../design/decisions.md`](../design/decisions.md) — why these boundaries exist.
-- [`../reference/api.md`](../reference/api.md) — the HTTP surface, with
-  [`api-anki.md`](../reference/api-anki.md) and [`api-errors.md`](../reference/api-errors.md).
+- [`../design/overview.md`](../design/overview.md) — request flows and configuration.
+- [`../design/client.md`](../design/client.md) — React structure and state flow.
+- [`../design/server.md`](../design/server.md) — Express routes, services, validation.
+- [`../design/extension.md`](../design/extension.md) — extension structure and permissions.
+- [`../reference/api.md`](../reference/api.md) — HTTP surface.

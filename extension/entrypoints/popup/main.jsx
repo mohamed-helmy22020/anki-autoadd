@@ -1,3 +1,5 @@
+import '../../styles/index.css';
+import './popup.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.jsx';
 

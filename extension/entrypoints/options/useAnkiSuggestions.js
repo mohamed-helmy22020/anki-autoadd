@@ -6,6 +6,7 @@ export function useAnkiSuggestions(draft, setDraft) {
   const [decks, setDecks] = useState([]);
   const [noteTypes, setNoteTypes] = useState([]);
   const [fields, setFields] = useState([]);
+  const [fieldsState, setFieldsState] = useState({ loading: false, error: '' });
 
   useEffect(() => {
     (async () => {
@@ -20,18 +21,26 @@ export function useAnkiSuggestions(draft, setDraft) {
 
   useEffect(() => {
     if (!draft?.noteType) return;
+    let cancelled = false;
+    setFieldsState({ loading: true, error: '' });
     (async () => {
       try {
         const result = await fetchNoteFields(draft.noteType);
+        if (cancelled) return;
         const names = result?.fields ?? [];
         setFields(names);
         const aligned = alignFields(names, draft.frontField, draft.backField);
         setDraft((current) => ({ ...current, ...aligned }));
+        setFieldsState({ loading: false, error: '' });
       } catch {
-        setFields([]);
+        if (!cancelled) {
+          setFields([]);
+          setFieldsState({ loading: false, error: 'Could not load fields.' });
+        }
       }
     })();
+    return () => { cancelled = true; };
   }, [draft?.noteType]);
 
-  return { decks, noteTypes, fields };
+  return { decks, noteTypes, fields, fieldsState };
 }

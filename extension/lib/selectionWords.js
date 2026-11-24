@@ -1,7 +1,8 @@
 export function splitSelectionWords(text) {
   return String(text ?? '')
-    .trim()
+    .replace(/[^\p{L}\p{N}'\s]/gu, ' ')
     .split(/\s+/)
+    .map((word) => word.replace(/^'+|'+$/g, ''))
     .filter(Boolean);
 }
 

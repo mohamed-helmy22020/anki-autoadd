@@ -1,0 +1,39 @@
+.panel {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  width: 320px;
+  max-height: 80vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.panel .app { min-height: 0; }
+.panel .shell { padding: 0; }
+.panel .word-header { margin: 0 0 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+.panel .translation-card { min-height: 0; padding: 12px; }
+.panel .translation-card.is-primary { min-height: 0; padding: 14px; }
+.panel .card-grid { grid-template-columns: 1fr; gap: 10px; }
+.panel .card-actions { gap: 6px; }
+
+.panel * { min-width: 0; }
+.panel textarea,
+.panel input,
+.panel select { max-width: 100%; overflow-wrap: anywhere; }
+.panel .translation-text,
+.panel .translation-error,
+.panel .card-status,
+.panel .field > span,
+.panel .recent-list,
+.panel .chip,
+.panel .badge,
+.panel .health-item { overflow-wrap: anywhere; word-break: break-word; }
+.panel .card-actions,
+.panel .word-header-actions,
+.panel .language-row-inline,
+.panel .recent-list,
+.panel .lookup-form { flex-wrap: wrap; }

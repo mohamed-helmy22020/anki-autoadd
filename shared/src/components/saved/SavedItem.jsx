@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CloseIcon } from 'shared/components';
+import { CloseIcon } from '../icons/index.js';
 
 export function SavedItem({ item, onSave, onDelete, onAdd, onAddAndDelete }) {
   const [editing, setEditing] = useState(false);

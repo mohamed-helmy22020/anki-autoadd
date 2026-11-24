@@ -1,7 +1,8 @@
 # Configuration
 
-The server reads configuration from `.env` at the repository root. The client has no secrets; it
-gets its first-run defaults from `GET /api/config` and stores everything else in the browser.
+The server reads configuration from `.env` at the repository root. Browsers have no secrets: they
+get first-run defaults from `GET /api/config`, store settings locally, and hold only
+server-produced ciphertext for AI keys.
 
 ## Environment variables
 
@@ -21,6 +22,7 @@ Copy `.env.example` to `.env` and edit what you need.
 | `DEFAULT_FRONT_FIELD` | `Front` | Field that receives the word. |
 | `DEFAULT_BACK_FIELD` | `Back` | Field that receives the translation. |
 | `DEFAULT_TAGS` | `anki-autoadd` | Comma-separated tags; blanks are dropped. |
+| `AI_ENCRYPTION_SECRET` | *(empty)* | Encrypts user-entered AI keys server-side. If unset, AI endpoints return HTTP `503` with `setupError: true`. |
 
 Trailing slashes are removed from the two URLs. The `.env` file is read from the repository root
 even when the server is started from `server/`; a `server/.env` is also accepted as a fallback.
@@ -61,6 +63,13 @@ are different origins).
 | `anki-autoadd.saved.v1` | Notes saved for later. |
 
 Clearing site data removes all of them. There is no server-side backup.
+
+## AI endpoints
+
+The app server exposes `POST /api/ai-key/encrypt`, `GET|POST /api/ai-models`, and
+`GET|POST /api/ai-translate`. Plaintext `apiKey` fields are rejected with HTTP `400`; when
+`AI_ENCRYPTION_SECRET` is unset, AI endpoints return HTTP `503` with `setupError: true`. See
+[API reference](api.md) and [`design/server.md`](../design/server.md).
 
 ## Related
 

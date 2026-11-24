@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { FALLBACK_SETTINGS } from 'shared/settings';
 import { loadSettings, saveSettings } from '../../lib/settingsStore.js';
-import { loadTheme, storeTheme, resolveTheme, toggleTheme, applyTheme } from 'shared/theme';
+import { toggleTheme, applyTheme } from 'shared/theme';
+import { getExtensionTheme, setExtensionTheme } from '../../lib/theme.js';
 
 export function useSettings() {
   const [draft, setDraft] = useState(FALLBACK_SETTINGS);
@@ -13,9 +14,7 @@ export function useSettings() {
     (async () => {
       const settings = await loadSettings();
       setDraft(settings);
-      const stored = await loadTheme();
-      const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      const resolved = resolveTheme(stored, system);
+      const resolved = await getExtensionTheme();
       setTheme(resolved);
       applyTheme(resolved);
     })();
@@ -36,7 +35,7 @@ export function useSettings() {
   async function toggle() {
     const next = toggleTheme(theme);
     setTheme(next);
-    await storeTheme(next);
+    await setExtensionTheme(next);
     applyTheme(next);
   }
 

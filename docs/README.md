@@ -2,8 +2,9 @@
 
 Anki Autoadd turns a word or a sentence into an Anki flashcard. You look it up, compare
 translations from several providers, edit the wording if you want, and send the result to your
-deck through Anki-Connect. The Next.js client talks only to the small Express server in this
-repository, which proxies the translation services and Anki.
+deck through Anki-Connect. The Next.js web client and the Chrome extension are separate clients;
+both talk only to the small Express app server in this repository, which proxies translation
+services and Anki. The extension works with only the app server running.
 
 These pages are Markdown files in `docs/`. The app renders the same files at
 <http://localhost:3000/docs>, so you can read them without leaving the site.
@@ -17,6 +18,7 @@ These pages are Markdown files in `docs/`. The app renders the same files at
 | Fix a service that will not connect | [Troubleshooting](operations/troubleshooting.md) |
 | Change ports, URLs, or first-run defaults | [Configuration](reference/configuration.md) |
 | Call the HTTP API from a script | [API reference](reference/api.md) |
+| Load the browser extension | [Development setup](development/setup.md#chrome-extension) |
 | Work on the code | [Development setup](development/setup.md) |
 
 ## Using the app
@@ -56,6 +58,7 @@ The detailed design documentation lives in [`design/`](design/):
 - [`server.md`](design/server.md) — Express routes, services, validation.
 - [`conventions.md`](design/conventions.md) — file layout, naming, tests.
 - [`decisions.md`](design/decisions.md) — recorded design decisions.
+- [`extension.md`](design/extension.md) — extension structure, message flow, and permissions.
 
 Contributor rules, including the mandatory small-files rule, are in
 [`../AGENTS.md`](../AGENTS.md).

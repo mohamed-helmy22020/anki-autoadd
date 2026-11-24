@@ -17,7 +17,8 @@ files. Target under ~80 lines, hard ceiling 150. Split before growing. See `AGEN
 | Stateful React logic | `client/src/hooks/` |
 | Client-only adapters and client helpers | `client/src/settings/`, `client/src/storage/`, `client/src/theme/`, `client/src/lib/` |
 | Documentation manifest and Markdown plumbing | `client/src/docs/` |
-| Styles | `client/src/styles/<concern>.css` |
+| Shared design-system styles | `shared/src/styles/<concern>.css` |
+| Extension styles | `extension/styles/` |
 | Pure shared logic (settings, languages, derivation, queues, theme, storage interface) | `shared/src/**` |
 | Shared API/helpers/components/hooks used by web and extension | `shared/src/api/**`, `shared/src/components/**`, `shared/src/hooks/**` |
 | Extension entrypoints, components and helpers | `extension/entrypoints/**`, `extension/components/**`, `extension/lib/**` |
@@ -75,11 +76,12 @@ same small-file and barrel rules; its tests live in `shared/test/` and run with 
 
 ## CSS
 
-- One concern per stylesheet; add it to `styles/index.css` in cascade order.
+- One concern per stylesheet; add it to `shared/src/styles/index.css` in cascade order.
 - Prefer existing tokens and class names over new one-off styles.
 - Keep responsive overrides in the `responsive-<area>.css` file for that area (home, header, word,
   manual, settings-form, modal, docs). `motion.css` holds the reduced-motion rule and is imported
   last.
+- Extension imports shared styles via `extension/styles/index.css`; shadow-root UI injects inline CSS.
 
 ## Commits
 

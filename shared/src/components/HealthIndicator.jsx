@@ -20,7 +20,7 @@ export function HealthIndicator({ health }) {
   return (
     <div className="health" aria-label="Service status">
       {SERVICES.map(({ key, label }) => {
-        const service = health[key];
+        const service = health?.[key];
         const title = serviceTitle(service, label);
 
         return (

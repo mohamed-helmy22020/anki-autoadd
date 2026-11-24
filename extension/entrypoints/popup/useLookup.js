@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FALLBACK_SETTINGS, normalizeDraft } from 'shared/settings';
 import { loadRecent, recordRecent, storeLastPair, loadCustomTranslations, addCustomTranslation } from '../../lib/persist.js';
 import { useBootstrap } from './useBootstrap.js';
@@ -9,11 +9,13 @@ export function useLookup(initialText = '') {
   const [target, setTarget] = useState(FALLBACK_SETTINGS.targetLang);
   const [alternatives, setAlternatives] = useState(FALLBACK_SETTINGS.alternativesCount);
   const [settings, setSettings] = useState(FALLBACK_SETTINGS);
-  const [health, setHealth] = useState(null);
+  const [health, setHealth] = useState({ libretranslate: null, anki: null });
   const [state, setState] = useState({ providers: {}, error: null });
   const [recent, setRecent] = useState([]);
   const [extras, setExtras] = useState([]);
   const [manual, setManual] = useState('');
+  const [translating, setTranslating] = useState(false);
+  const requestRef = useRef(0);
 
   useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth });
 
@@ -31,39 +33,49 @@ export function useLookup(initialText = '') {
     })();
   }, [source, target]);
 
+  function updateText(value) {
+    requestRef.current += 1;
+    setText(value);
+    setTranslating(false);
+  }
+
   async function runLookup(nextText = text) {
     const word = String(nextText ?? '').trim();
     if (!word) return;
-
-    const draft = normalizeDraft({ ...settings, sourceLang: source, targetLang: target, alternativesCount: alternatives });
-    setSettings(draft);
+    const requestId = ++requestRef.current;
+    setTranslating(true);
     setState({ providers: {}, error: null });
 
-    const response = await chrome.runtime.sendMessage({
-      type: 'lookup',
-      payload: {
-        q: word,
-        source,
-        target,
-        alternatives,
-        providers: draft.providers,
-        aiProvider: draft.aiProvider,
-        aiModel: draft.aiModel,
-        aiBaseUrl: draft.aiBaseUrl,
-        aiApiKey: draft.aiApiKey,
-      },
-    });
+    try {
+      const draft = normalizeDraft({ ...settings, sourceLang: source, targetLang: target, alternativesCount: alternatives });
+      setSettings(draft);
 
-    if (!response?.ok) {
-      setState({ providers: {}, error: response?.error || 'Lookup failed.' });
-      return;
+      const response = await chrome.runtime.sendMessage({
+        type: 'lookup',
+        payload: {
+          q: word, source, target, alternatives,
+          providers: draft.providers,
+          aiProvider: draft.aiProvider,
+          aiModel: draft.aiModel,
+          aiBaseUrl: draft.aiBaseUrl,
+          aiApiKey: draft.aiApiKey,
+        },
+      });
+
+      if (requestId !== requestRef.current) return;
+      if (!response?.ok) {
+        setState({ providers: {}, error: response?.error || 'Lookup failed.' });
+        return;
+      }
+
+      setState(response.data);
+      await storeLastPair({ source, target });
+      await recordRecent(word, source, target);
+      setRecent(await loadRecent(source, target));
+      setExtras(await loadCustomTranslations(word, source, target));
+    } finally {
+      if (requestId === requestRef.current) setTranslating(false);
     }
-
-    setState(response.data);
-    await storeLastPair({ source, target });
-    await recordRecent(word, source, target);
-    setRecent(await loadRecent(source, target));
-    setExtras(await loadCustomTranslations(word, source, target));
   }
 
   async function saveManual(value = manual) {
@@ -76,7 +88,7 @@ export function useLookup(initialText = '') {
   }
 
   return {
-    text, setText, source, setSource, target, setTarget, alternatives, setAlternatives,
-    settings, health, state, recent, extras, manual, setManual, runLookup, saveManual,
+    text, setText: updateText, source, setSource, target, setTarget, alternatives, setAlternatives,
+    settings, health, state, recent, extras, manual, setManual, translating, runLookup, saveManual,
   };
 }

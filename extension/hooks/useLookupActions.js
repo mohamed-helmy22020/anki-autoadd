@@ -7,7 +7,7 @@ import { parseTags } from 'shared/settings';
 
 export function useLookupActions(initialText = '') {
   const lookup = useLookup(initialText);
-  const { text, settings, health, state, extras, manual, setManual, runLookup } = lookup;
+  const { text, settings, health, state, extras, manual, setManual, runLookup, translating } = lookup;
 
   const notify = (message) => {
     if (message) window.alert(message);
@@ -37,6 +37,7 @@ export function useLookupActions(initialText = '') {
     lookup,
     text,
     setText: lookup.setText,
+    saveManual: lookup.saveManual,
     source: lookup.source,
     setSource: lookup.setSource,
     target: lookup.target,
@@ -50,6 +51,7 @@ export function useLookupActions(initialText = '') {
     manual,
     setManual,
     runLookup,
+    translating,
     pending,
     anki,
     saved,

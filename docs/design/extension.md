@@ -8,13 +8,16 @@ talks only to the app server.
 ```text
 extension/
 ├── wxt.config.js         manifest and module configuration
+├── public/               icons generated from docs/logo.svg
 ├── entrypoints/
 │   ├── background.js     sole network caller, context menu and message router
 │   ├── content.jsx       selection action and floating panel on ordinary pages
 │   ├── popup/            popup HTML, React root, hooks and application
 │   └── options/          settings tab HTML, React root and application
-├── components/           presentational React components with an index barrel
-└── lib/                  app-server client, provider runners, persistence and barrels
+├── components/           barrel re-exporting extension views
+├── views/                popup/panel view composed from shared client components
+├── lib/                  app-server client, provider runners, persistence and barrels
+└── styles/               extension CSS entry and panel styles
 ```
 
 ## Message flow
@@ -25,15 +28,32 @@ performs every network request against `http://localhost:3001` and returns seria
 results. AI uses `encrypt-ai-key` and `ai-models`. Settings use `open-options`, `anki-decks`, `anki-note-types` and `anki-fields`.
 Add-to-Anki uses `add-note`; pending and saved queues persist through shared transition logic
 with the chrome adapter. Shared storage helpers are called with a `chrome.storage.local` adapter created in
-the extension. The floating panel reuses the same lookup view as the popup.
+the extension. The popup and floating panel reuse the same shared client components (`TranslationGrid`,
+`ManualTranslation`, `LookupForm`, `SpeakButton`, `EditNoteDialog`, `HealthIndicator`) and shared
+queue dialogs (`PendingDialog`, `SavedDialog`) so extension behavior and layout stay close to the
+web client. The popup is 480px wide; the floating panel omits the app header. `LookupForm`
+provides the search box, shows a spinner/disabled state during lookup in both popup and panel, and
+no provider skeletons render before a lookup. Shared `SentenceWords` chips split multi-word
+selections; selecting a word looks up only that word (client and extension reuse it). The selection action
+renders the project logo as an inline SVG so it always loads on ordinary pages; toolbar/manifest
+PNGs remain in `public/`. The options page also
+reuses shared client settings components; extension hooks still supply data through chrome
+messages/storage. Theme is stored in extension storage and applied to popup and floating panel;
+the panel uses themed CSS variables and the popup Settings control uses a gear icon. Extension-only layout overrides in
+`extension/styles/layout.css` adapt shared row-based lookup styles for the narrow popup and panel;
+panel CSS enforces vertical-only scrolling and wraps long content to prevent horizontal overflow.
 
 ## Selection action and panel
 
 The content script runs on `<all_urls>` but exits on non-http(s) pages. It shows a small
-icon for non-empty, non-editable selections, anchored to the selection. Clicking the icon or
+selection action using the bundled app icon for non-empty, non-editable selections, anchored to
+the selection. Clicking the icon or
 using the context-menu action opens a shadow-root floating panel anchored near the
 selection. Multi-word selections render clickable word chips. The panel dismisses on
-outside click or Escape.
+outside click or Escape. The floating panel is capped at 80vh, scrolls vertically, is positioned
+to stay inside the viewport, and wraps long content instead of scrolling horizontally. The panel
+injects `extension/styles/index.css` with Vite
+`?inline` into the shadow root, replacing `:root` with `:host` for design tokens.
 
 ## Permissions
 

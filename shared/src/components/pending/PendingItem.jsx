@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CloseIcon } from 'shared/components';
+import { CloseIcon } from '../icons/index.js';
 
 export function PendingItem({ item, onSave, onDelete, onRetry }) {
   const [editing, setEditing] = useState(false);
@@ -25,7 +25,7 @@ export function PendingItem({ item, onSave, onDelete, onRetry }) {
   const retry = async () => {
     setBusy(true);
     try {
-      await onRetry?.();
+      await onRetry?.(item.id);
     } finally {
       setBusy(false);
     }

@@ -15,7 +15,6 @@ client/src/
 ├── lib/                    server-only helpers (cached data)
 ├── settings/               client-only localStorage settings adapter
 ├── storage/                recent, pending, and saved lists
-├── styles/                 one CSS concern per file
 └── theme/                  light/dark resolution, storage, DOM application
 ```
 
@@ -122,10 +121,11 @@ helpers, and endpoint methods used by the web client and extension.
 
 ## Styling
 
-`styles/tokens.css` defines every themeable colour, shadow, and surface. `styles/theme-dark.css`
-overrides those tokens under `[data-theme='dark']`; components never hard-code theme colours.
+The design system lives in `shared/src/styles/` and is imported by the web client as
+`shared/styles`. `tokens.css` defines themeable colours, shadows, and surfaces;
+`theme-dark.css` overrides tokens under `[data-theme='dark']`.
 
-`styles/index.css` imports the stylesheets in cascade order:
+`shared/src/styles/index.css` imports stylesheets in cascade order:
 
 `tokens → theme-dark → base → layout → header → header-search → buttons → home-hero → home-preview → home-steps →
 word-page → sentence → card-grid → translation-card → badges → translation-text → add-button →
@@ -134,6 +134,5 @@ settings-language-row → settings-field → settings-provider → settings-hint
 toast → docs-layout → docs-typography → responsive-home → responsive-header → responsive-word →
 responsive-manual → responsive-settings-form → responsive-modal → responsive-docs → motion`.
 
-Add new rules to the file matching the concern. Do not create a second import entry point. Each
-responsive override lives in the `responsive-<area>.css` file for the area it adjusts, and
-`motion.css` (the reduced-motion rule) always comes last.
+Add new rules to the matching concern file in `shared/src/styles/`. Each responsive override lives
+in the `responsive-<area>.css` file for that area, and `motion.css` always comes last.
