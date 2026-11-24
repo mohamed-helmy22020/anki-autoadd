@@ -57,7 +57,7 @@ export function AppShell({ children, initialConfig = null }) {
     };
 
     check();
-    const timer = setInterval(check, 30000);
+    const timer = setInterval(check, 10000);
 
     return () => {
       cancelled = true;

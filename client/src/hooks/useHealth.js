@@ -5,7 +5,7 @@ import { api } from '../api/index.js';
 
 const INITIAL_HEALTH = { libretranslate: null, anki: null };
 
-export function useHealth(initialHealth = null, intervalMs = 30000) {
+export function useHealth(initialHealth = null, intervalMs = 10000) {
   const [health, setHealth] = useState(initialHealth ?? INITIAL_HEALTH);
 
   useEffect(() => {
