@@ -42,7 +42,7 @@ If a structural change makes a doc wrong, update the doc in the same commit.
 
 ## Project facts
 
-- npm workspaces: `shared` (plain JS ESM), `client` (Next.js 16), and `server` (Express 4, ESM).
+- npm workspaces: `shared` (plain JS ESM), `client` (Next.js 16), `server` (Express 4, ESM), and `extension` (WXT + React MV3).
 - Production: `npm run build` then `npm start`; Next.js serves the client on `:3000` and Express serves `/api` on `:3001`.
 - Development: `npm run dev` runs Next.js on `3000` and the API on `3001`; Next.js rewrites `/api`.
 - Tests: `npm test` (Node's built-in `node:test`, no test framework).

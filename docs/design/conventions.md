@@ -20,6 +20,7 @@ files. Target under ~80 lines, hard ceiling 150. Split before growing. See `AGEN
 | Documentation manifest and Markdown plumbing | `client/src/docs/` |
 | Styles | `client/src/styles/<concern>.css` |
 | Pure shared logic (settings, languages, derivation, queues, theme, storage interface) | `shared/src/**` |
+| Extension entrypoints, components and helpers | `extension/entrypoints/**`, `extension/components/**`, `extension/lib/**` |
 | User and design documentation | `docs/**/*.md` |
 
 A file may re-export siblings from a local `index.js`; that barrel should contain exports only.

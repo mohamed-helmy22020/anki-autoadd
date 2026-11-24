@@ -101,3 +101,4 @@ Markdown is rendered in the app at `/docs`. The design pages below stay next to 
 - [`server.md`](server.md) — Express structure and upstream clients.
 - [`conventions.md`](conventions.md) — file-size rule, naming, tests.
 - [`decisions.md`](decisions.md) — why the app is shaped this way.
+- [`extension.md`](extension.md) — extension structure, message flow and permissions.
