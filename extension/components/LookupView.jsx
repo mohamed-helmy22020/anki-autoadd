@@ -1,60 +1,70 @@
 import { deriveWordTranslations } from 'shared/utils';
-import { splitSelectionWords } from '../lib/selectionWords.js';
-import { LanguageSelects } from './index.js';
-import { ProviderCard } from './index.js';
 import { HealthIndicator } from './index.js';
-import { useLookup } from '../entrypoints/popup/useLookup.js';
+import { ProviderResults } from './ProviderResults.jsx';
+import { LookupControls } from './LookupControls.jsx';
+import { QueueDialogs } from './QueueDialogs.jsx';
+import { splitSelectionWords } from '../lib/selectionWords.js';
+import { useLookupActions } from '../hooks/useLookupActions.js';
 
 export function LookupView({ initialText = '' }) {
-  const {
-    text, setText, source, setSource, target, setTarget, alternatives, setAlternatives,
-    settings, health, state, recent, extras, manual, setManual, runLookup, saveManual,
-  } = useLookup(initialText);
-
-  const derived = deriveWordTranslations(state, settings, extras);
+  const actions = useLookupActions(initialText);
+  const derived = deriveWordTranslations(actions.state, actions.settings, actions.extras);
 
   return (
     <main>
       <h1>Anki Autoadd</h1>
-      <HealthIndicator health={health} />
+      <HealthIndicator health={actions.health} />
       <button onClick={() => chrome.runtime.sendMessage({ type: 'open-options' })}>Settings</button>
-      <textarea value={text} onChange={(e) => setText(e.target.value)} />
-      <LanguageSelects source={source} target={target} onSource={setSource} onTarget={setTarget} />
-      <label>
-        Alternatives
-        <input type="number" min="0" max="5" value={alternatives} onChange={(e) => setAlternatives(Number(e.target.value))} />
-      </label>
-      <button onClick={() => runLookup()}>Translate</button>
+      <button onClick={() => actions.setPendingOpen(true)}>Pending ({actions.pending.pending.length})</button>
+      <button onClick={() => actions.setSavedOpen(true)}>Saved ({actions.saved.saved.length})</button>
+
+      <LookupControls
+        text={actions.text}
+        setText={actions.setText}
+        source={actions.source}
+        setSource={actions.setSource}
+        target={actions.target}
+        setTarget={actions.setTarget}
+        alternatives={actions.alternatives}
+        setAlternatives={actions.setAlternatives}
+        recent={actions.lookup.recent}
+        manual={actions.manual}
+        setManual={actions.setManual}
+        onSaveManual={() => actions.saveManual(actions.manual)}
+        runLookup={actions.runLookup}
+      />
+
+      <ProviderResults
+        providers={derived.providers}
+        word={actions.text}
+        addStates={actions.anki.addStates}
+        onAdd={(value) => actions.anki.addTranslation(value)}
+        onEdit={(value) => actions.setEditing({ front: actions.text, back: value, key: value })}
+        onSave={actions.handleSave}
+      />
+
       {splitSelectionWords(initialText).length > 1 && (
         <div>
           {splitSelectionWords(initialText).map((word) => (
-            <button key={word} onClick={() => { setText(word); runLookup(word); }}>
+            <button key={word} onClick={() => { actions.setText(word); actions.runLookup(word); }}>
               {word}
             </button>
           ))}
         </div>
       )}
-      <div>
-        {recent.map((word) => (
-          <button key={word} onClick={() => { setText(word); runLookup(word); }}>
-            {word}
-          </button>
-        ))}
-      </div>
-      <div>
-        {derived.providers.map((provider) => (
-          <ProviderCard key={provider.key} provider={provider} />
-        ))}
-      </div>
-      <input value={manual} onChange={(e) => setManual(e.target.value)} placeholder="Add custom translation" />
-      <button onClick={() => saveManual(manual)}>Save</button>
-      {extras.length > 0 && (
-        <div>
-          {extras.map((value) => (
-            <span key={value}>{value}</span>
-          ))}
-        </div>
-      )}
+
+      <QueueDialogs
+        editing={actions.editing}
+        setEditing={actions.setEditing}
+        pending={actions.pending}
+        pendingOpen={actions.pendingOpen}
+        setPendingOpen={actions.setPendingOpen}
+        saved={actions.saved}
+        savedOpen={actions.savedOpen}
+        setSavedOpen={actions.setSavedOpen}
+        anki={actions.anki}
+        handleSave={actions.handleSave}
+      />
     </main>
   );
 }

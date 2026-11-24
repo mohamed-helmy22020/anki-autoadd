@@ -41,6 +41,17 @@ export default defineBackground(() => {
           sendResponse({ ok: true, data: await fetchJson('/api/anki/note-types') });
         } else if (message?.type === 'anki-fields') {
           sendResponse({ ok: true, data: await fetchJson(`/api/anki/note-types/${encodeURIComponent(message.name)}/fields`) });
+        } else if (message?.type === 'add-note') {
+          try {
+            const data = await fetchJson('/api/anki/notes', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(message.payload),
+            });
+            sendResponse({ ok: true, data });
+          } catch (error) {
+            sendResponse({ ok: false, error: error?.message || 'Failed to add note.', status: error?.status ?? 0 });
+          }
         } else if (message?.type === 'open-options') {
           chrome.runtime.openOptionsPage();
           sendResponse({ ok: true });

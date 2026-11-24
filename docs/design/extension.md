@@ -22,7 +22,9 @@ extension/
 The popup and content script never call `fetch`. They send `lookup`, `health` and `config`
 messages to the background service worker with `chrome.runtime.sendMessage`; the worker
 performs every network request against `http://localhost:3001` and returns serializable
-results. Settings use `open-options`, `anki-decks`, `anki-note-types` and `anki-fields`. Shared storage helpers are called with a `chrome.storage.local` adapter created in
+results. Settings use `open-options`, `anki-decks`, `anki-note-types` and `anki-fields`.
+Add-to-Anki uses `add-note`; pending and saved queues persist through shared transition logic
+with the chrome adapter. Shared storage helpers are called with a `chrome.storage.local` adapter created in
 the extension. The floating panel reuses the same lookup view as the popup.
 
 ## Selection action and panel
