@@ -2,11 +2,10 @@
 
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { BookIcon, GearIcon } from '../ui/icons/index.js';
+import { BookIcon, GearIcon, ThemeToggle } from 'shared/components';
 import { Brand } from './Brand.jsx';
 import { HeaderSearch } from './HeaderSearch.jsx';
 import { HealthIndicator } from './HealthIndicator.jsx';
-import { ThemeToggle } from './ThemeToggle.jsx';
 
 export function Header({ health, theme, onToggleTheme, onOpenSettings, onOpenPending, onOpenSaved, pendingCount = 0, savedCount = 0 }) {
   return (

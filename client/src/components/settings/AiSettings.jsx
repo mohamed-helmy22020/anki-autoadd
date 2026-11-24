@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AiModelField } from './AiModelField.jsx';
+import { AiModelField } from 'shared/components';
 import { useAiModels } from '../../hooks/useAiModels.js';
 import { AI_PRESETS, findAiPreset } from 'shared/settings';
 

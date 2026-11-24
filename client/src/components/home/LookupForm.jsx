@@ -6,8 +6,7 @@ import { useApp } from '../../context/AppContext.jsx';
 import { lookupHref } from '../../lib/lookupHref.js';
 import { storeRecentSource } from 'shared/settings';
 import { storeRecentTarget } from 'shared/settings';
-import { LanguageSelects } from '../ui/LanguageSelects.jsx';
-import { SearchIcon, Spinner } from '../ui/icons/index.js';
+import { LanguageSelects, SearchIcon, Spinner } from 'shared/components';
 
 export function LookupForm({ source, target, onPairChange }) {
   const [value, setValue] = useState('');

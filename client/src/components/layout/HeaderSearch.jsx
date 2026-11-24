@@ -12,7 +12,7 @@ import {
   RECENT_TARGET_EVENT,
   storeRecentTarget,
 } from 'shared/settings';
-import { SearchIcon } from '../ui/icons/index.js';
+import { SearchIcon } from 'shared/components';
 
 const shortCode = (code) => (code === 'auto' ? 'Auto' : code.toUpperCase());
 

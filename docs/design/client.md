@@ -38,6 +38,14 @@ the earlier client copies remain in place. The localStorage-backed settings, sto
 modules stay on the client for now because the shared storage layer is adapter-based and async,
 which would change behaviour; the contract step (#10) owns that migration.
 
+Through ticket #9 the same expand pattern moved the presentational layer: translation cards, the
+settings controls used by the dialog, the language selects, and the theme toggle now render from
+`shared/components` (`shared/components` export), while the earlier client copies remain in place
+until the contract step (#10) removes them. The extension's simplified components were never source
+of truth; the client's rich presentational copies were the ones adopted. Components that still own
+client state, hooks, contexts, or sync localStorage access (word bodies, dialogs that submit
+through client hooks, settings screens that load from client storage) stay on the client.
+
 ## Composition
 
 `app/layout.jsx` is the server root: it loads the cached config, prefetches health data, mounts

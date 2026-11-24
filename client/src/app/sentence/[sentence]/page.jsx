@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { SentenceHeaderClient } from '../../../components/sentence/SentenceHeaderClient.jsx';
 import { SentenceBody } from '../../../components/sentence/SentenceBody.jsx';
 import { safeDecode } from 'shared/utils';
-import { LoadingCards } from '../../../components/word/LoadingCards.jsx';
+import { LoadingCards } from 'shared/components';
 
 async function Resolved({ params, searchParams }) {
   const resolvedParams = await params;

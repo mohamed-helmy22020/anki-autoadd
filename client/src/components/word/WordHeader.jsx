@@ -1,9 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeftIcon, Spinner } from '../ui/icons/index.js';
-import { SpeakButton } from '../ui/SpeakButton.jsx';
-import { LanguageSelects } from '../ui/LanguageSelects.jsx';
+import { ArrowLeftIcon, LanguageSelects, SpeakButton, Spinner } from 'shared/components';
 
 export function WordHeader({
   word,

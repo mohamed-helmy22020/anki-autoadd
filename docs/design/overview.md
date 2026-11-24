@@ -30,6 +30,9 @@ transitions and deduplication, theme rules, and a storage interface with a
 Each app keeps its own storage adapter; the shared code stays free of browser globals.
 Pure settings, language and API helpers now come from the shared workspace; the web client keeps
 its localStorage-backed settings, storage and theme copies until the contract step migrates them.
+Through ticket #9 the presentational layer — translation cards, settings controls, language selects,
+and theme toggle — also comes from the shared workspace during the expand step, with the client
+copies left in place until the contract step removes them.
 
 ## Runtime modes
 

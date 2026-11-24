@@ -10,10 +10,8 @@ import { languageName } from 'shared/utils';
 import { deriveWordTranslations } from 'shared/utils';
 import { addExtra, loadExtras, removeExtra } from '../../storage/extras.js';
 import { parseTags } from 'shared/settings';
-import { EditNoteDialog } from './EditNoteDialog.jsx';
-import { ManualTranslation } from './ManualTranslation.jsx';
+import { EditNoteDialog, ManualTranslation, TranslationGrid } from 'shared/components';
 import { TranslationError } from './TranslationError.jsx';
-import { TranslationGrid } from './TranslationGrid.jsx';
 import { WordFooter } from './WordFooter.jsx';
 
 export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, selectedWord, routeBase = 'sentence' }) {

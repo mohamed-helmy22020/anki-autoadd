@@ -6,14 +6,11 @@ import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';
 import { useNoteTypeFields } from '../../hooks/useNoteTypeFields.js';
 import { normalizeDraft, validateSettings } from 'shared/settings';
 import { alignFields } from 'shared/settings';
-import { CloseIcon } from '../ui/icons/index.js';
-import { AnkiSettings } from './AnkiSettings.jsx';
+import { AnkiSettings, CloseIcon, SettingsFooter, TranslationSettings } from 'shared/components';
 import { AiSettings } from './AiSettings.jsx';
 import { HistorySettings } from './HistorySettings.jsx';
-import { SettingsFooter } from './SettingsFooter.jsx';
 import { SpeechSettings } from './SpeechSettings.jsx';
 import { StorageSettings } from './StorageSettings.jsx';
-import { TranslationSettings } from './TranslationSettings.jsx';
 
 export function SettingsDialog({
   open,
