@@ -1,6 +1,7 @@
 import { useSettings } from './useSettings.js';
 import { ProviderSettings } from './ProviderSettings.jsx';
 import { AnkiSettings } from './AnkiSettings.jsx';
+import { AiSettings } from './AiSettings.jsx';
 import { SpeechSettings } from './SpeechSettings.jsx';
 import { StorageSettings } from './StorageSettings.jsx';
 
@@ -19,6 +20,7 @@ export function App() {
 
       <ProviderSettings draft={draft} update={update} />
       <AnkiSettings draft={draft} update={update} />
+      <AiSettings draft={draft} update={update} />
       <SpeechSettings draft={draft} update={update} />
       <StorageSettings />
 

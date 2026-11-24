@@ -41,7 +41,17 @@ export function useLookup(initialText = '') {
 
     const response = await chrome.runtime.sendMessage({
       type: 'lookup',
-      payload: { q: word, source, target, alternatives, providers: draft.providers },
+      payload: {
+        q: word,
+        source,
+        target,
+        alternatives,
+        providers: draft.providers,
+        aiProvider: draft.aiProvider,
+        aiModel: draft.aiModel,
+        aiBaseUrl: draft.aiBaseUrl,
+        aiApiKey: draft.aiApiKey,
+      },
     });
 
     if (!response?.ok) {

@@ -118,7 +118,7 @@ export const translationApi = {
         provider,
         model,
         baseUrl,
-        apiKey,
+        encryptedKey: apiKey,
       }),
       signal,
     }).then((result) => {
@@ -131,7 +131,7 @@ export const translationApi = {
     return request('/api/ai-models', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ provider, baseUrl, apiKey }),
+      body: JSON.stringify({ provider, baseUrl, encryptedKey: apiKey }),
       signal,
     });
   },

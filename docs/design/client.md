@@ -23,6 +23,10 @@ client/src/
 
 ## Shared workspace
 
+AI translation and model discovery are no longer served by Next.js
+route handlers; `/api/ai-translate` and `/api/ai-models` are forwarded to the app server by the
+existing rewrite. The client stores only ciphertext for AI keys. If encrypting a typed AI key fails, the error is surfaced to the user and the settings are not saved.
+
 Pure settings, language, translation-derivation, theme and storage logic is duplicated into the
 `shared` workspace during the expand step of the refactor; client call sites are not migrated
 yet. The shared copies are the future source of truth, and the client copies remain unchanged

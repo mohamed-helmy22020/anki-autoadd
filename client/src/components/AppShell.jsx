@@ -12,7 +12,7 @@ import { PendingDialog } from './pending/PendingDialog.jsx';
 import { SavedDialog } from './saved/SavedDialog.jsx';
 import { PendingContext } from '../context/PendingContext.jsx';
 import { SavedContext } from '../context/SavedContext.jsx';
-import { storeSettings } from '../settings/index.js';
+import { useSaveSettings } from '../hooks/useSaveSettings.js';
 import { BootScreen } from './BootScreen.jsx';
 import { AppContext } from '../context/AppContext.jsx';
 import { api } from '../api/index.js';
@@ -71,12 +71,7 @@ export function AppShell({ children, initialConfig = null }) {
     }
   }, []);
 
-  const handleSaveSettings = (next) => {
-    setSettings(next);
-    storeSettings(next);
-    setSettingsOpen(false);
-    notify('Settings saved');
-  };
+  const saveSettings = useSaveSettings({ settings, setSettings, setSettingsOpen, notify });
 
   if (!settings) return <BootScreen />;
 
@@ -105,7 +100,7 @@ export function AppShell({ children, initialConfig = null }) {
           onClose={() => setSettingsOpen(false)}
           settings={settings}
           defaults={defaults}
-          onSave={handleSaveSettings}
+          onSave={saveSettings}
           onNotify={notify}
         />
 

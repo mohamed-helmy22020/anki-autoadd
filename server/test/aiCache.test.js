@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createCache } from '../src/app/api/ai-translate/cache.js';
+import { createCache } from '../services/ai/cache.js';
 
 test('returns a cached translation for the same key', async () => {
   const cache = createCache();

@@ -1,10 +1,10 @@
-import { LANGUAGES } from "../../../settings/languages.js";
+import { LANGUAGES } from 'shared/settings';
 
 export const SYSTEM_PROMPT =
-  "You are a professional translator. Return only the translated text, without quotes, explanations, or the original.";
+  'You are a professional translator. Return only the translated text, without quotes, explanations, or the original.';
 
 function languageLabel(code) {
-  if (!code || code === "auto") return "the original language";
+  if (!code || code === 'auto') return 'the original language';
   return LANGUAGES.find((language) => language.code === code)?.name || code;
 }
 
@@ -17,14 +17,11 @@ ${sentence}`;
 }
 
 export function cleanTranslation(value) {
-  let text = String(value ?? "").trim();
-  text = text
-    .replace(/^```(?:\w+)?\s*/, "")
-    .replace(/\s*```$/, "")
-    .trim();
+  let text = String(value ?? '').trim();
+  text = text.replace(/^```(?:\w+)?\s*/, '').replace(/\s*```$/, '').trim();
   if (
     (text.startsWith('"') && text.endsWith('"')) ||
-    (text.startsWith("“") && text.endsWith("”"))
+    (text.startsWith('“') && text.endsWith('”'))
   ) {
     text = text.slice(1, -1).trim();
   }

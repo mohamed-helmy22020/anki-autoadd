@@ -52,6 +52,28 @@ export default defineBackground(() => {
           } catch (error) {
             sendResponse({ ok: false, error: error?.message || 'Failed to add note.', status: error?.status ?? 0 });
           }
+        } else if (message?.type === 'encrypt-ai-key') {
+          try {
+            const data = await fetchJson('/api/ai-key/encrypt', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ apiKey: message.apiKey }),
+            });
+            sendResponse({ ok: true, data });
+          } catch (error) {
+            sendResponse({ ok: false, error: error?.message || 'Failed to encrypt key.', status: error?.status ?? 0 });
+          }
+        } else if (message?.type === 'ai-models') {
+          try {
+            const data = await fetchJson('/api/ai-models', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(message.payload),
+            });
+            sendResponse({ ok: true, data });
+          } catch (error) {
+            sendResponse({ ok: false, error: error?.message || 'Failed to load models.', status: error?.status ?? 0 });
+          }
         } else if (message?.type === 'open-options') {
           chrome.runtime.openOptionsPage();
           sendResponse({ ok: true });

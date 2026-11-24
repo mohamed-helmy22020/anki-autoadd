@@ -87,7 +87,7 @@ export function SettingsDialog({
     setError('');
   };
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     const next = normalizeDraft(draft);
     const validationError = validateSettings(next);
@@ -97,7 +97,7 @@ export function SettingsDialog({
       return;
     }
 
-    onSave(next);
+    await onSave(next);
   };
 
   return (

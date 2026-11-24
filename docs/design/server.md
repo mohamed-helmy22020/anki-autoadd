@@ -120,6 +120,13 @@ timeout, and cache the combined result for ten seconds.
 - Creating a note returns `201` with `{ noteId, cardIds }`.
 - Unknown `/api/*` routes → `404` JSON.
 
+## AI translation
+
+`POST /api/ai-translate` and `POST /api/ai-models` proxy AI provider calls. `POST /api/ai-key/encrypt`
+encrypts a user-entered AI key with `AI_ENCRYPTION_SECRET` and returns ciphertext. Missing
+secret → HTTP `503` with `setupError: true`; a plaintext `apiKey` field → HTTP `400`. Browsers
+store only ciphertext and the server decrypts in memory per request.
+
 ## Tests
 
 `server/test/` covers pure modules only: `escapeHtml`, `requireString`, `uniqueAlternatives`,

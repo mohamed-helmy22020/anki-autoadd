@@ -24,6 +24,7 @@ export function ProviderSettings({ draft, update }) {
       <label><input type="checkbox" checked={draft.providers.libre} onChange={(e) => update({ providers: { ...draft.providers, libre: e.target.checked } })} /> LibreTranslate</label>
       <label><input type="checkbox" checked={draft.providers.google} onChange={(e) => update({ providers: { ...draft.providers, google: e.target.checked } })} /> Google</label>
       <label><input type="checkbox" checked={draft.providers.bing} onChange={(e) => update({ providers: { ...draft.providers, bing: e.target.checked } })} /> Bing</label>
+      <label><input type="checkbox" checked={draft.providers.ai} onChange={(e) => update({ providers: { ...draft.providers, ai: e.target.checked } })} /> AI</label>
 
       <label>
         Main provider
@@ -31,6 +32,7 @@ export function ProviderSettings({ draft, update }) {
           <option value="libre">libre</option>
           <option value="google">google</option>
           <option value="bing">bing</option>
+          <option value="ai">ai</option>
         </select>
       </label>
 
