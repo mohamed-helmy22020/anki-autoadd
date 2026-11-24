@@ -1,4 +1,4 @@
-import { FALLBACK_SETTINGS } from './defaults.js';
+import { FALLBACK_SETTINGS } from 'shared/settings';
 
 const SETTINGS_KEY = 'anki-autoadd.settings.v1';
 

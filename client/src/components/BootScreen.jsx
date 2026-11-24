@@ -1,6 +1,6 @@
 'use client';
 
-import { Spinner } from './ui/icons/index.js';
+import { Spinner } from 'shared/components';
 
 export function BootScreen() {
   return (

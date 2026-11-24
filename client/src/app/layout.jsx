@@ -3,7 +3,7 @@ import { getCachedConfig } from '../lib/cachedConfig.js';
 import { Suspense } from 'react';
 import HealthData from '../components/HealthData.jsx';
 import { ThemeScript } from '../components/layout/ThemeScript.jsx';
-import '../styles/index.css';
+import 'shared/styles';
 
 export const metadata = {
   title: 'Anki Autoadd',

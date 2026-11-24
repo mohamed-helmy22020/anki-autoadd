@@ -1,0 +1,20 @@
+{
+  "name": "extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "test": "node --test test"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shared": "*"
+  },
+  "devDependencies": {
+    "wxt": "^0.20.0",
+    "@wxt-dev/module-react": "^1.0.0"
+  }
+}

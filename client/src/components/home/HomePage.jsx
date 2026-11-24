@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import { loadRecentWords, RECENT_CLEARED_EVENT } from '../../storage/recent.js';
-import { DEFAULT_SOURCE, DEFAULT_TARGET } from '../../settings/languages.js';
-import { loadRecentTarget, storeRecentTarget } from '../../settings/recentTarget.js';
+import { DEFAULT_SOURCE, DEFAULT_TARGET } from 'shared/settings';
+import { loadRecentTarget, storeRecentTarget } from 'shared/settings';
 import { Hero } from './Hero.jsx';
 import { Steps } from './Steps.jsx';
 

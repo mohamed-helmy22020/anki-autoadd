@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../api/index.js';
+import { api } from 'shared/api';
 import { loadSaved, saveSaved, addSaved, removeSaved, updateSaved, clearSaved } from '../storage/saved.js';
 
 export function useSavedQueue(notify, enqueue) {

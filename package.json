@@ -4,17 +4,19 @@
   "private": true,
   "description": "Look up a word with LibreTranslate and add it to Anki with Anki-Connect.",
   "workspaces": [
+    "shared",
     "server",
-    "client"
+    "client",
+    "extension"
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
     "dev:server": "npm run dev -w server",
     "dev:client": "npm run dev -w client",
-    "build": "npm run build -w client",
+    "build": "npm run build -w shared && npm run build -w client && npm run build -w extension",
     "start": "concurrently -k -n api,web -c blue,green \"npm run start -w server\" \"npm run start -w client\"",
     "preview": "npm run build && npm start",
-    "test": "npm run test -w server && npm run test -w client"
+    "test": "npm run test -w shared && npm run test -w server && npm run test -w client && npm run test -w extension"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

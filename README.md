@@ -15,18 +15,19 @@
   <a href="https://git.sr.ht/~foosoft/anki-connect"><img src="https://img.shields.io/badge/Anki--Connect-v1-2e6da4" alt="Anki-Connect v1" /></a>
 </p>
 
-Anki Autoadd is a small self-hosted web app for language learners. Type a word or a sentence,
-compare translations from LibreTranslate, Google Translate, and Bing Translate, then add the one you
-like to an Anki deck with one click. It also lets you write your own translation when none of the
-suggestions fit, and documents every screen in the app at `/docs`.
+Anki Autoadd is a small self-hosted tool for language learners. Use the Next.js web app or the
+standalone MV3 Chrome extension to look up a word or sentence, compare translations, and add the
+one you like to Anki with one click. The extension works with only the Express app server running
+on `:3001`; the web client is not required.
 
-The Next.js client talks only to a small Express server. The server proxies the translation
-services and Anki-Connect, which keeps API keys on the server and avoids browser CORS/origin
-restrictions with Anki-Connect.
+Both clients talk only to the Express app server. The server proxies translation services and
+Anki-Connect, keeps API keys server-side, and avoids browser CORS/origin restrictions with
+Anki-Connect.
 
 ```mermaid
 flowchart LR
-  Browser["Next.js client<br/>localhost:3000"] -->|"/api/*"| Server["Express server<br/>localhost:3001"]
+  Browser["Web client<br/>localhost:3000"] -->|"/api/*"| Server["Express app server<br/>localhost:3001"]
+  Ext["Chrome extension"] -->|"HTTP :3001"| Server
   Server -->|"POST /translate"| LT["LibreTranslate<br/>localhost:5000"]
   Server -->|"HTTPS"| GT["Google Translate"]
   Server -->|"npm package"| BT["Bing Translate"]
@@ -38,6 +39,9 @@ flowchart LR
 
 - **URL-driven lookup** — `/sentence/:text` translates the word or sentence in the URL, so lookups
   can be bookmarked or opened from a browser search shortcut.
+- **Chrome extension** — Standalone MV3 extension with popup, selection action via icon or
+  context menu, and a floating panel. It talks only to the app server on `:3001`; the web client
+  is not required.
 - **Three translation providers** — LibreTranslate, Google Translate, and Bing Translate side by
   side; enable or disable each one in Settings.
 - **Configurable alternatives** — LibreTranslate's `alternatives` option, from zero to five cards.
@@ -64,6 +68,7 @@ flowchart LR
 - A running [LibreTranslate](https://libretranslate.com) instance (default `http://localhost:5000`)
 - Anki desktop with [Anki-Connect](https://git.sr.ht/~foosoft/anki-connect) installed and enabled
   (default `http://localhost:8765`)
+- Chrome/Chromium to load the unpacked extension
 
 > [!IMPORTANT]
 > This app targets the Anki-Connect **v1 JSON-RPC API** at `/api/v1` (see
@@ -93,6 +98,17 @@ docker run -d --name libretranslate -p 5000:5000 libretranslate/libretranslate
 ```
 
 The header shows a green dot next to each service once it is reachable.
+
+### Use the browser extension
+
+The extension needs only the app server on `:3001`; the web client is not required.
+
+```bash
+npm run build -w extension
+```
+
+Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select
+`extension/.output/chrome-mv3`.
 
 ## Production build
 
@@ -146,6 +162,7 @@ root, even when it is started from the `server/` workspace.
 | `DEFAULT_FRONT_FIELD` | `Front` | Note type field that receives the word |
 | `DEFAULT_BACK_FIELD` | `Back` | Note type field that receives the translation |
 | `DEFAULT_TAGS` | `anki-autoadd` | Comma-separated tags for new notes |
+| `AI_ENCRYPTION_SECRET` | *(empty)* | Encrypts user-entered AI keys; if unset, AI endpoints are disabled |
 
 The language selects are fixed to English and Arabic, with *Detect language* as a source option.
 Decks and note types are populated from Anki-Connect; you can still type a custom name into either
@@ -163,6 +180,9 @@ The client uses these endpoints. They are also useful from scripts.
 | `GET` | `/api/translate?q=&source=&target=&alternatives=` | Main translation plus alternatives |
 | `GET` | `/api/google-translate?q=&source=&target=` | Google translation |
 | `GET` | `/api/bing-translate?q=&source=&target=` | Bing translation |
+| `POST` | `/api/ai-key/encrypt` | Encrypt a user-entered AI key |
+| `GET\|POST` | `/api/ai-models` | List AI models for the configured provider |
+| `GET\|POST` | `/api/ai-translate` | AI translation |
 | `GET` | `/api/anki/decks` | Deck names and IDs |
 | `GET` | `/api/anki/note-types` | Note type names and IDs |
 | `GET` | `/api/anki/note-types/:name/fields` | Field names for one note type |
@@ -215,44 +235,44 @@ Other Anki validation errors return `400` with a readable message.
 
 ```text
 anki-autoadd/
-├── client/                       Next.js 16 (App Router) front end
-│   ├── src/
-│   │   ├── app/                  routes and layouts
-│   │   ├── components/           app shell, home, word, settings, icons
-│   │   ├── context/              cross-page client context
-│   │   ├── hooks/                one stateful concern per hook
-│   │   ├── lib/                  server-only cached data helpers
-│   │   ├── api/                  fetch wrapper, split per concern
-│   │   ├── docs/                 documentation manifest and Markdown loader
-│   │   ├── settings/             defaults, storage, validation, tags
-│   │   ├── storage/              recent-word history
-│   │   ├── styles/               one stylesheet per concern
-│   │   ├── theme/                light/dark resolution and persistence
-│   │   └── utils/                small pure helpers
-│   ├── public/                   static assets
-│   ├── next.config.js            rewrites, cache components
-│   └── package.json
+├── shared/                       Plain ESM source of truth (web + extension)
+│   └── src/
+│       ├── api/                  request helpers and endpoint methods
+│       ├── components/           shared presentational UI
+│       ├── hooks/                shared hooks
+│       ├── settings/             defaults, validation, language/preset helpers
+│       ├── storage/              storage interface and adapters
+│       ├── styles/               shared design-system CSS
+│       └── ...                   queue, theme, utils
+├── client/                       Next.js 16 web client
+│   └── src/
+│       ├── app/                  routes and layouts
+│       ├── components/           app shell, home, word, settings, docs, dialogs
+│       ├── context/              cross-page client context
+│       ├── docs/                 documentation manifest and Markdown loader
+│       ├── hooks/                one stateful concern per hook
+│       ├── lib/                  server-only cached data helpers
+│       ├── settings/             client-only sync localStorage settings adapter
+│       ├── storage/              recent, pending, and saved lists
+│       └── theme/                light/dark resolution and persistence
 ├── server/                       Express API
 │   ├── config/                   dotenv, defaults, assembled config
 │   ├── lib/                      errors, fetch, validation, escaping, cache
 │   ├── routes/                   one router per feature
-│   ├── services/
-│   │   ├── libretranslate/       language list + translation client
-│   │   ├── googletranslate/      Google Translate client
-│   │   ├── bingtranslate/        Bing Translate client
-│   │   └── anki/                 Anki-Connect v1 JSON-RPC client
+│   ├── services/                 LibreTranslate, Google, Bing, AI, Anki clients
 │   ├── test/                     node:test files
 │   ├── app.js                    Express app factory
 │   ├── errors.js                 central error handler
 │   └── index.js                  listen + startup log
+├── extension/                    WXT + React MV3 Chrome extension
+│   ├── entrypoints/              background, content, popup, options
+│   ├── components/               extension UI
+│   ├── lib/                      extension helpers
+│   ├── styles/                   extension stylesheet entry and panel CSS
+│   ├── test/                     node:test files
+│   └── wxt.config.js             manifest/permissions
 ├── docs/                         documentation, rendered in the app at /docs
-│   ├── user-guide/               using the app, screen by screen
-│   ├── reference/                configuration and the HTTP API
-│   ├── operations/               troubleshooting
-│   ├── development/              setup and architecture
-│   ├── design/                   architecture and conventions
-│   └── logo.svg
-├── AGENTS.md                     instructions for contributors and agents
+├── AGENTS.md
 ├── .env.example
 └── package.json                  npm workspaces + dev/build/start/test scripts
 ```
@@ -271,3 +291,4 @@ See [`docs/design/overview.md`](docs/design/overview.md) for the full module map
 - [`docs/design/server.md`](docs/design/server.md) — Express routes, services, validation.
 - [`docs/design/conventions.md`](docs/design/conventions.md) — file layout, naming, tests.
 - [`docs/design/decisions.md`](docs/design/decisions.md) — recorded design decisions.
+- [`docs/design/extension.md`](docs/design/extension.md) — extension structure, message flow, and permissions.

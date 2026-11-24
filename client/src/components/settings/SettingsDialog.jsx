@@ -1,19 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../../api/index.js';
-import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';
+import { api } from 'shared/api';
+import { useDialogLifecycle } from 'shared/hooks';
 import { useNoteTypeFields } from '../../hooks/useNoteTypeFields.js';
-import { normalizeDraft, validateSettings } from '../../settings/form.js';
-import { alignFields } from '../../utils/alignFields.js';
-import { CloseIcon } from '../ui/icons/index.js';
-import { AnkiSettings } from './AnkiSettings.jsx';
+import { normalizeDraft, validateSettings } from 'shared/settings';
+import { alignFields } from 'shared/settings';
+import { AnkiSettings, CloseIcon, SettingsFooter, TranslationSettings } from 'shared/components';
 import { AiSettings } from './AiSettings.jsx';
 import { HistorySettings } from './HistorySettings.jsx';
-import { SettingsFooter } from './SettingsFooter.jsx';
 import { SpeechSettings } from './SpeechSettings.jsx';
 import { StorageSettings } from './StorageSettings.jsx';
-import { TranslationSettings } from './TranslationSettings.jsx';
 
 export function SettingsDialog({
   open,
@@ -87,7 +84,7 @@ export function SettingsDialog({
     setError('');
   };
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     const next = normalizeDraft(draft);
     const validationError = validateSettings(next);
@@ -97,7 +94,7 @@ export function SettingsDialog({
       return;
     }
 
-    onSave(next);
+    await onSave(next);
   };
 
   return (

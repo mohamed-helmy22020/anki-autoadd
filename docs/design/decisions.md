@@ -112,3 +112,23 @@ locally rather than in production.
 **Why:** Markdown stays readable in the repository and on the code host, and a single source cannot
 drift from the UI. A small manifest (`client/src/docs/sections.js`) supplies navigation; the loader
 reads files at build time and maps relative `.md` links onto `/docs` routes.
+
+## Shared workspace
+
+**Decision:** pure settings, language, translation-derivation, queue, theme and storage logic
+lives in a `shared` npm workspace imported by both the web client and the extension.
+
+**Why:** a single implementation keeps the two clients from drifting. Each app keeps its own
+storage adapter, so neither is forced into the other's storage model. See
+`docs/adr/0001-server-side-ai-key-encryption.md`,
+`docs/adr/0002-extension-permissions-and-framework.md`, and
+`docs/adr/0003-ai-proxy-relocation.md`.
+
+## AI key handling
+
+**Decision:** a user-entered AI key may be pasted in a browser, but the browser stores only
+server-produced ciphertext and never an encryption key; the app server encrypts and decrypts
+with a secret from `.env`.
+
+**Why:** this lets users supply their own AI credentials without exposing plaintext or an
+encryption key to browser storage. See ADR 0001.

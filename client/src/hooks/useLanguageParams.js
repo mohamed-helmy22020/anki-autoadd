@@ -8,8 +8,8 @@ import {
   DEFAULT_TARGET,
   isSourceLanguage,
   isTargetLanguage,
-} from '../settings/languages.js';
-import { loadRecentTarget } from '../settings/recentTarget.js';
+} from 'shared/settings';
+import { loadRecentTarget } from 'shared/settings';
 
 function fallbackTarget(settings) {
   if (isTargetLanguage(settings?.targetLang)) return settings.targetLang;

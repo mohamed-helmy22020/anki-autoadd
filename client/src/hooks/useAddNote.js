@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../api/index.js';
-import { parseTags } from '../settings/index.js';
+import { api } from 'shared/api';
+import { parseTags } from 'shared/settings';
 import { usePending } from '../context/PendingContext.jsx';
 
 export function useAddNote({ word, settings, notify }) {

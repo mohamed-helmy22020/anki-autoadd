@@ -13,29 +13,45 @@ client/src/
 ├── docs/                   documentation manifest, Markdown loader, link mapping
 ├── hooks/                  one hook per file
 ├── lib/                    server-only helpers (cached data)
-├── api/                    fetch wrapper, split per upstream concern
-├── settings/               defaults, localStorage, validation, tags
+├── settings/               client-only localStorage settings adapter
 ├── storage/                recent, pending, and saved lists
-├── styles/                 one CSS concern per file
-├── theme/                  light/dark resolution, storage, DOM application
-└── utils/                  tiny pure helpers
+└── theme/                  light/dark resolution, storage, DOM application
 ```
+
+## Shared workspace
+
+`shared` is the single source of truth for migrated pure helpers and presentational components.
+The web client imports settings/language/derivation helpers and the API layer from `shared/*`,
+and renders migrated translation/settings/language/theme UI from `shared/components`. The shared
+dialog lifecycle hook lives in `shared/hooks`.
+
+Superseded client copies of those migrated modules were removed in the contract step (#10).
+Modules intentionally remain client-side when they own synchronous localStorage behaviour, Next.js
+app/framework concerns, or hook/context-driven state: `client/src/settings/storage.js`, the
+`client/src/storage/**` and `client/src/theme/**` adapters, `client/src/app/**`, `client/src/context/**`,
+`client/src/hooks/**`, and stateful client components/screens such as `AppShell`, `BootScreen`,
+docs/home/pending/saved/sentence layouts, `WordBody`/`WordFooter`/`TranslationError`, and the
+settings dialog screens that load from client storage.
 
 ## Composition
 
 `app/layout.jsx` is the server root: it loads the cached config, prefetches health data, mounts
 `ThemeScript` (which inserts the pre-paint theme bootstrap), and wraps everything in `AppShell`. `AppShell` owns cross-page state: bootstrap
 data, health polling, the toast, the settings dialog, and the pending and saved queues. It renders
-`Header`, the route children, and the dialogs.
+`Header`, the route children, and the dialogs. `HeaderSearch` gives every page the same lookup field
+as the home page.
 
 - `useBootstrap` merges server defaults with `FALLBACK_SETTINGS`, prefers stored settings, and
   exposes the current settings. Languages are static (`settings/languages.js`) and are not fetched
   from LibreTranslate.
 - `useLanguageParams` resolves the lookup pair from the URL, falling back to detect-language and the
   most recent target (`anki-autoadd.recentTarget.v1`), then writes the resolved pair back to the URL.
+- `HeaderSearch` shows the current sentence on sentence routes, uses the current URL pair when one
+  is present, and otherwise falls back to the last-used source and target from `localStorage`;
+  submitting pushes the same `/sentence/...` route as the home form.
 - `useTheme` resolves the stored/system theme, applies `data-theme` to `<html>`, and persists the
   choice under `anki-autoadd.theme.v1`.
-- `useHealth` polls `/api/health` every 30 seconds, after the server-side prefetch.
+- Health polls `/api/health` every 10 seconds, after the server-side prefetch.
 - `useToast` owns the transient message.
 
 Pages receive what they need as props; there is no global store.
@@ -85,8 +101,9 @@ Each card has its own button and status, so one failed add does not affect the o
 `useNoteTypeFields` loads field names for the current note type (debounced 250 ms) and
 `alignFields` keeps the chosen front/back fields valid when the note type changes.
 
-Validation lives in `settings/form.js`; storage in `settings/storage.js`; tag parsing in
-`settings/tags.js`. All are pure and covered by `client/test/`.
+Validation, defaults, tag parsing, and AI presets live in `shared/settings`; the client keeps only
+`settings/storage.js` as the synchronous localStorage adapter. Pure shared behaviour is covered by
+`shared/test/`; client tests cover client-only storage/theme behaviour.
 
 ## Documentation route
 
@@ -99,24 +116,23 @@ one manifest entry; nothing is duplicated in JSX.
 
 ## API layer
 
-`api/request.js` is the single place that knows about `fetch`, JSON parsing, and error shaping.
-`api/meta.js`, `api/translation.js`, and `api/anki.js` expose one method per endpoint, and
-`api/index.js` merges them into `api`.
+The client uses the shared API layer from `shared/api`. It provides the fetch wrapper, request
+helpers, and endpoint methods used by the web client and extension.
 
 ## Styling
 
-`styles/tokens.css` defines every themeable colour, shadow, and surface. `styles/theme-dark.css`
-overrides those tokens under `[data-theme='dark']`; components never hard-code theme colours.
+The design system lives in `shared/src/styles/` and is imported by the web client as
+`shared/styles`. `tokens.css` defines themeable colours, shadows, and surfaces;
+`theme-dark.css` overrides tokens under `[data-theme='dark']`.
 
-`styles/index.css` imports the stylesheets in cascade order:
+`shared/src/styles/index.css` imports stylesheets in cascade order:
 
-`tokens → theme-dark → base → layout → header → buttons → home-hero → home-preview → home-steps →
+`tokens → theme-dark → base → layout → header → header-search → buttons → home-hero → home-preview → home-steps →
 word-page → sentence → card-grid → translation-card → badges → translation-text → add-button →
 card-status → manual-translation → word-footer → loading → errors → modal-shell → settings-section →
 settings-language-row → settings-field → settings-provider → settings-hint → modal-footer → pending →
 toast → docs-layout → docs-typography → responsive-home → responsive-header → responsive-word →
 responsive-manual → responsive-settings-form → responsive-modal → responsive-docs → motion`.
 
-Add new rules to the file matching the concern. Do not create a second import entry point. Each
-responsive override lives in the `responsive-<area>.css` file for the area it adjusts, and
-`motion.css` (the reduced-motion rule) always comes last.
+Add new rules to the matching concern file in `shared/src/styles/`. Each responsive override lives
+in the `responsive-<area>.css` file for that area, and `motion.css` always comes last.

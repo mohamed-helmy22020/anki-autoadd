@@ -57,6 +57,12 @@ server/
 └── test/                 node:test files
 ```
 
+## Shared workspace
+
+The `shared` workspace holds pure logic used by both clients. The server does not import it
+today; AI translation and model discovery move into this server (see ADR 0003) and reuse its
+settings and language mapping where applicable.
+
 ## Request lifecycle
 
 1. `app.js` installs `express.json` (100 kB limit), mounts `/api`, then `errorHandler`.
@@ -113,6 +119,13 @@ timeout, and cache the combined result for ten seconds.
   field-name strings.
 - Creating a note returns `201` with `{ noteId, cardIds }`.
 - Unknown `/api/*` routes → `404` JSON.
+
+## AI translation
+
+`POST /api/ai-translate` and `POST /api/ai-models` proxy AI provider calls. `POST /api/ai-key/encrypt`
+encrypts a user-entered AI key with `AI_ENCRYPTION_SECRET` and returns ciphertext. Missing
+secret → HTTP `503` with `setupError: true`; a plaintext `apiKey` field → HTTP `400`. Browsers
+store only ciphertext and the server decrypts in memory per request.
 
 ## Tests
 

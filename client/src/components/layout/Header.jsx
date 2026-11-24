@@ -1,16 +1,20 @@
 'use client';
 
 import Link from 'next/link';
-import { BookIcon, GearIcon } from '../ui/icons/index.js';
+import { Suspense } from 'react';
+import { BookIcon, GearIcon, HealthIndicator, ThemeToggle } from 'shared/components';
 import { Brand } from './Brand.jsx';
-import { HealthIndicator } from './HealthIndicator.jsx';
-import { ThemeToggle } from './ThemeToggle.jsx';
+import { HeaderSearch } from './HeaderSearch.jsx';
 
 export function Header({ health, theme, onToggleTheme, onOpenSettings, onOpenPending, onOpenSaved, pendingCount = 0, savedCount = 0 }) {
   return (
     <header className="app-header">
       <div className="app-header-inner">
         <Brand />
+
+        <Suspense fallback={null}>
+          <HeaderSearch />
+        </Suspense>
 
         <div className="header-right">
           <HealthIndicator health={health} />

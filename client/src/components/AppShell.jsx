@@ -8,14 +8,13 @@ import { useTheme } from '../hooks/useTheme.js';
 import { useToast } from '../hooks/useToast.js';
 import { usePendingQueue } from '../hooks/usePendingQueue.js';
 import { useSavedQueue } from '../hooks/useSavedQueue.js';
-import { PendingDialog } from './pending/PendingDialog.jsx';
-import { SavedDialog } from './saved/SavedDialog.jsx';
+import { PendingDialog, SavedDialog } from 'shared/components';
 import { PendingContext } from '../context/PendingContext.jsx';
 import { SavedContext } from '../context/SavedContext.jsx';
-import { storeSettings } from '../settings/index.js';
+import { useSaveSettings } from '../hooks/useSaveSettings.js';
 import { BootScreen } from './BootScreen.jsx';
 import { AppContext } from '../context/AppContext.jsx';
-import { api } from '../api/index.js';
+import { api } from 'shared/api';
 
 const INITIAL_HEALTH = { libretranslate: null, anki: null };
 
@@ -57,7 +56,7 @@ export function AppShell({ children, initialConfig = null }) {
     };
 
     check();
-    const timer = setInterval(check, 30000);
+    const timer = setInterval(check, 10000);
 
     return () => {
       cancelled = true;
@@ -71,12 +70,7 @@ export function AppShell({ children, initialConfig = null }) {
     }
   }, []);
 
-  const handleSaveSettings = (next) => {
-    setSettings(next);
-    storeSettings(next);
-    setSettingsOpen(false);
-    notify('Settings saved');
-  };
+  const saveSettings = useSaveSettings({ settings, setSettings, setSettingsOpen, notify });
 
   if (!settings) return <BootScreen />;
 
@@ -105,7 +99,7 @@ export function AppShell({ children, initialConfig = null }) {
           onClose={() => setSettingsOpen(false)}
           settings={settings}
           defaults={defaults}
-          onSave={handleSaveSettings}
+          onSave={saveSettings}
           onNotify={notify}
         />
 

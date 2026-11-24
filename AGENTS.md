@@ -42,16 +42,30 @@ If a structural change makes a doc wrong, update the doc in the same commit.
 
 ## Project facts
 
-- npm workspaces: `client` (Next.js 16) and `server` (Express 4, ESM).
+- npm workspaces: `shared` (plain JS ESM), `client` (Next.js 16), `server` (Express 4, ESM), and `extension` (WXT + React MV3).
 - Production: `npm run build` then `npm start`; Next.js serves the client on `:3000` and Express serves `/api` on `:3001`.
 - Development: `npm run dev` runs Next.js on `3000` and the API on `3001`; Next.js rewrites `/api`.
 - Tests: `npm test` (Node's built-in `node:test`, no test framework).
 - Upstreams: LibreTranslate and Anki-Connect v1 JSON-RPC at `/api/v1`.
-- Never put upstream API keys or direct upstream calls in the browser; the server proxies them.
+- Upstream API keys and direct upstream calls stay server-side; the server proxies them. A user-entered AI key may be pasted in a browser, but browsers hold only server-produced ciphertext and never an encryption key.
 
 ## Before you finish
 
-1. Run `npm test`.
-2. Run `npm run build`.
+1. Run `npm test` (root test now includes the `shared` workspace).
+2. Run `npm run build` (root build now includes the `shared` workspace).
 3. Check that no source file crossed the size ceiling.
 4. Update the matching design doc and this file if the structure changed.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as GitHub issues in `mohamed-helmy22020/anki-autoadd`, driven with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five canonical triage roles mapped 1:1 to label names (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`.

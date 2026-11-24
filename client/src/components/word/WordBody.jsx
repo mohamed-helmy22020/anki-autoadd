@@ -6,14 +6,12 @@ import { useAddNote } from '../../hooks/useAddNote.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { useApp } from '../../context/AppContext.jsx';
 import { useSaved } from '../../context/SavedContext.jsx';
-import { languageName } from '../../utils/languageName.js';
-import { deriveWordTranslations } from '../../utils/deriveTranslations.js';
+import { languageName } from 'shared/utils';
+import { deriveWordTranslations } from 'shared/utils';
 import { addExtra, loadExtras, removeExtra } from '../../storage/extras.js';
-import { parseTags } from '../../settings/index.js';
-import { EditNoteDialog } from './EditNoteDialog.jsx';
-import { ManualTranslation } from './ManualTranslation.jsx';
+import { parseTags } from 'shared/settings';
+import { EditNoteDialog, ManualTranslation, TranslationGrid } from 'shared/components';
 import { TranslationError } from './TranslationError.jsx';
-import { TranslationGrid } from './TranslationGrid.jsx';
 import { WordFooter } from './WordFooter.jsx';
 
 export function WordBody({ word, routeWord = word, sourceLang: sourceProp, targetLang: targetProp, alternatives: alternativesProp, selectedWord, routeBase = 'sentence' }) {

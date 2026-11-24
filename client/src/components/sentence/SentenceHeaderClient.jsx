@@ -3,8 +3,9 @@
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 import { useLanguageParams } from '../../hooks/useLanguageParams.js';
-import { safeDecode } from '../../utils/safeDecode.js';
-import { storeRecentTarget } from '../../settings/recentTarget.js';
+import { safeDecode } from 'shared/utils';
+import { storeRecentSource } from 'shared/settings';
+import { storeRecentTarget } from 'shared/settings';
 import { WordHeader } from '../word/WordHeader.jsx';
 
 export function SentenceHeaderClient() {
@@ -23,6 +24,7 @@ export function SentenceHeaderClient() {
   const updateParam = (key, value) => {
     const next = new URLSearchParams(searchParams.toString());
     next.set(key, value);
+    if (key === 'source') storeRecentSource(value);
     if (key === 'target') storeRecentTarget(value);
     router.replace(`/sentence/${encodeURIComponent(sentence)}?${next}`);
   };

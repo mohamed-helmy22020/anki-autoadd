@@ -1,0 +1,6 @@
+/* Extension-only overrides for narrow popup/panel layouts. */
+html, body { max-width: 100%; overflow-x: hidden; }
+.app { min-height: 0; max-width: 100%; overflow-wrap: anywhere; }
+.shell { padding: 16px; max-width: 100%; overflow-wrap: anywhere; }
+.word-header { margin: 0 0 16px; padding-bottom: 12px; }
+.settings-form { max-width: 100%; }

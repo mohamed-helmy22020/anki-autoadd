@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../api/index.js';
-import { FALLBACK_SETTINGS, loadStoredSettings } from '../settings/index.js';
-import { LANGUAGES } from '../settings/languages.js';
+import { api } from 'shared/api';
+import { FALLBACK_SETTINGS } from 'shared/settings';
+import { loadStoredSettings } from '../settings/storage.js';
+import { LANGUAGES } from 'shared/settings';
 
 export function useBootstrap(initialConfig = null) {
   const [stored] = useState(() => loadStoredSettings());

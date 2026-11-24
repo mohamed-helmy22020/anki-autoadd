@@ -2,6 +2,7 @@
 const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  transpilePackages: ['shared'],
   async rewrites() {
     return [
       {
