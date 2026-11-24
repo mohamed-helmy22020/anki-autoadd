@@ -11,7 +11,8 @@ extension/
 ├── entrypoints/
 │   ├── background.js     sole network caller, context menu and message router
 │   ├── content.jsx       selection action and floating panel on ordinary pages
-│   └── popup/            popup HTML, React root, hooks and application
+│   ├── popup/            popup HTML, React root, hooks and application
+│   └── options/          settings tab HTML, React root and application
 ├── components/           presentational React components with an index barrel
 └── lib/                  app-server client, provider runners, persistence and barrels
 ```
@@ -21,7 +22,7 @@ extension/
 The popup and content script never call `fetch`. They send `lookup`, `health` and `config`
 messages to the background service worker with `chrome.runtime.sendMessage`; the worker
 performs every network request against `http://localhost:3001` and returns serializable
-results. Shared storage helpers are called with a `chrome.storage.local` adapter created in
+results. Settings use `open-options`, `anki-decks`, `anki-note-types` and `anki-fields`. Shared storage helpers are called with a `chrome.storage.local` adapter created in
 the extension. The floating panel reuses the same lookup view as the popup.
 
 ## Selection action and panel

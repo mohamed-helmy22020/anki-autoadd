@@ -17,6 +17,7 @@ export function LookupView({ initialText = '' }) {
     <main>
       <h1>Anki Autoadd</h1>
       <HealthIndicator health={health} />
+      <button onClick={() => chrome.runtime.sendMessage({ type: 'open-options' })}>Settings</button>
       <textarea value={text} onChange={(e) => setText(e.target.value)} />
       <LanguageSelects source={source} target={target} onSource={setSource} onTarget={setTarget} />
       <label>

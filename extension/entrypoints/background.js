@@ -1,5 +1,6 @@
 import { defineBackground } from 'wxt/utils/define-background';
 import { lookup, health, config } from '../lib/index.js';
+import { fetchJson } from '../lib/appServer.js';
 
 export default defineBackground(() => {
   function createMenu() {
@@ -34,6 +35,15 @@ export default defineBackground(() => {
           sendResponse({ ok: true, data: await lookup(message.payload) });
         } else if (message?.type === 'config') {
           sendResponse({ ok: true, data: await config() });
+        } else if (message?.type === 'anki-decks') {
+          sendResponse({ ok: true, data: await fetchJson('/api/anki/decks') });
+        } else if (message?.type === 'anki-note-types') {
+          sendResponse({ ok: true, data: await fetchJson('/api/anki/note-types') });
+        } else if (message?.type === 'anki-fields') {
+          sendResponse({ ok: true, data: await fetchJson(`/api/anki/note-types/${encodeURIComponent(message.name)}/fields`) });
+        } else if (message?.type === 'open-options') {
+          chrome.runtime.openOptionsPage();
+          sendResponse({ ok: true });
         } else {
           sendResponse({ ok: false, error: 'Unknown message type.' });
         }
