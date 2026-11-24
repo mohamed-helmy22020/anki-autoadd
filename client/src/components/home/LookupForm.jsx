@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
+import { lookupHref } from '../../lib/lookupHref.js';
+import { storeRecentSource } from '../../settings/recentSource.js';
 import { storeRecentTarget } from '../../settings/recentTarget.js';
 import { LanguageSelects } from '../ui/LanguageSelects.jsx';
 import { SearchIcon, Spinner } from '../ui/icons/index.js';
@@ -25,13 +27,13 @@ export function LookupForm({ source, target, onPairChange }) {
     const word = value.trim();
     if (!word || isTranslating) return;
     setIsTranslating(true);
+    storeRecentSource(source);
     storeRecentTarget(target);
-    const params = new URLSearchParams({
+    router.push(lookupHref(word, {
       source,
       target,
-      alternatives: String(settings.alternativesCount),
-    });
-    router.push(`/sentence/${encodeURIComponent(word)}?${params}`);
+      alternatives: settings.alternativesCount,
+    }));
   };
 
   return (

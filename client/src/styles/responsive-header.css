@@ -2,6 +2,10 @@
   .header-right {
     gap: 12px;
   }
+
+  .header-search-pair {
+    display: none;
+  }
 }
 
 @media (max-width: 620px) {
@@ -15,6 +19,12 @@
 
   .app-header-inner {
     padding: 12px 18px;
+    gap: 10px;
+  }
+
+  .header-search {
+    flex-basis: 120px;
+    margin-inline: 0;
   }
 
   .brand-text {

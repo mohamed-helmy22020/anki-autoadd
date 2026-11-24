@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { BookIcon, GearIcon } from '../ui/icons/index.js';
 import { Brand } from './Brand.jsx';
+import { HeaderSearch } from './HeaderSearch.jsx';
 import { HealthIndicator } from './HealthIndicator.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 
@@ -11,6 +13,10 @@ export function Header({ health, theme, onToggleTheme, onOpenSettings, onOpenPen
     <header className="app-header">
       <div className="app-header-inner">
         <Brand />
+
+        <Suspense fallback={null}>
+          <HeaderSearch />
+        </Suspense>
 
         <div className="header-right">
           <HealthIndicator health={health} />

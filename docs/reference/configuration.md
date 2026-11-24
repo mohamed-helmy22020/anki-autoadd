@@ -55,6 +55,7 @@ are different origins).
 | `anki-autoadd.settings.v1` | Providers, Anki target, tags, alternatives, speech values. |
 | `anki-autoadd.theme.v1` | `light` or `dark`. |
 | `anki-autoadd.recent.v1` | Up to eight recent lookups with their language pair. |
+| `anki-autoadd.recentSource.v1` | The last source language you used. |
 | `anki-autoadd.recentTarget.v1` | The last target language you used. |
 | `anki-autoadd.pending.v1` | Notes waiting to be retried against Anki. |
 | `anki-autoadd.saved.v1` | Notes saved for later. |

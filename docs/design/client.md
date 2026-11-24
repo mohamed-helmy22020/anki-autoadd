@@ -26,16 +26,20 @@ client/src/
 `app/layout.jsx` is the server root: it loads the cached config, prefetches health data, mounts
 `ThemeScript` (which inserts the pre-paint theme bootstrap), and wraps everything in `AppShell`. `AppShell` owns cross-page state: bootstrap
 data, health polling, the toast, the settings dialog, and the pending and saved queues. It renders
-`Header`, the route children, and the dialogs.
+`Header`, the route children, and the dialogs. `HeaderSearch` gives every page the same lookup field
+as the home page.
 
 - `useBootstrap` merges server defaults with `FALLBACK_SETTINGS`, prefers stored settings, and
   exposes the current settings. Languages are static (`settings/languages.js`) and are not fetched
   from LibreTranslate.
 - `useLanguageParams` resolves the lookup pair from the URL, falling back to detect-language and the
   most recent target (`anki-autoadd.recentTarget.v1`), then writes the resolved pair back to the URL.
+- `HeaderSearch` shows the current sentence on sentence routes, uses the current URL pair when one
+  is present, and otherwise falls back to the last-used source and target from `localStorage`;
+  submitting pushes the same `/sentence/...` route as the home form.
 - `useTheme` resolves the stored/system theme, applies `data-theme` to `<html>`, and persists the
   choice under `anki-autoadd.theme.v1`.
-- `useHealth` polls `/api/health` every 30 seconds, after the server-side prefetch.
+- Health polls `/api/health` every 10 seconds, after the server-side prefetch.
 - `useToast` owns the transient message.
 
 Pages receive what they need as props; there is no global store.
@@ -110,7 +114,7 @@ overrides those tokens under `[data-theme='dark']`; components never hard-code t
 
 `styles/index.css` imports the stylesheets in cascade order:
 
-`tokens → theme-dark → base → layout → header → buttons → home-hero → home-preview → home-steps →
+`tokens → theme-dark → base → layout → header → header-search → buttons → home-hero → home-preview → home-steps →
 word-page → sentence → card-grid → translation-card → badges → translation-text → add-button →
 card-status → manual-translation → word-footer → loading → errors → modal-shell → settings-section →
 settings-language-row → settings-field → settings-provider → settings-hint → modal-footer → pending →
