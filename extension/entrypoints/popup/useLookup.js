@@ -3,8 +3,8 @@ import { FALLBACK_SETTINGS, normalizeDraft } from 'shared/settings';
 import { loadRecent, recordRecent, storeLastPair, loadCustomTranslations, addCustomTranslation } from '../../lib/persist.js';
 import { useBootstrap } from './useBootstrap.js';
 
-export function useLookup() {
-  const [text, setText] = useState('');
+export function useLookup(initialText = '') {
+  const [text, setText] = useState(initialText);
   const [source, setSource] = useState(FALLBACK_SETTINGS.sourceLang);
   const [target, setTarget] = useState(FALLBACK_SETTINGS.targetLang);
   const [alternatives, setAlternatives] = useState(FALLBACK_SETTINGS.alternativesCount);
@@ -16,6 +16,13 @@ export function useLookup() {
   const [manual, setManual] = useState('');
 
   useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth });
+
+  useEffect(() => {
+    if (initialText) {
+      runLookup(initialText);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!source || !target) return;

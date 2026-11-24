@@ -2,6 +2,29 @@ import { defineBackground } from 'wxt/utils/define-background';
 import { lookup, health, config } from '../lib/index.js';
 
 export default defineBackground(() => {
+  function createMenu() {
+    try {
+      chrome.contextMenus.create({
+        id: 'anki-autoadd-selection',
+        title: 'Anki Autoadd: translate selection',
+        contexts: ['selection'],
+      });
+    } catch {
+      // Menu may already exist.
+    }
+  }
+
+  chrome.runtime.onInstalled.addListener(createMenu);
+  createMenu();
+
+  chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if (info.menuItemId !== 'anki-autoadd-selection' || !tab?.id) return;
+    chrome.tabs.sendMessage(tab.id, {
+      type: 'open-panel',
+      text: info.selectionText || '',
+    });
+  });
+
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     (async () => {
       try {
