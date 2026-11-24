@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CloseIcon } from '../ui/icons/index.js';
+import { CloseIcon } from 'shared/components';
 
 export function PendingItem({ item, onSave, onDelete, onRetry }) {
   const [editing, setEditing] = useState(false);

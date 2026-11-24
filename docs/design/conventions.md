@@ -15,11 +15,11 @@ files. Target under ~80 lines, hard ceiling 150. Split before growing. See `AGEN
 | Environment/config | `server/config/**` |
 | React page composition | `client/src/components/<area>/` |
 | Stateful React logic | `client/src/hooks/` |
-| Pure client helpers | `client/src/utils/`, `client/src/settings/` |
-| API calls | `client/src/api/` |
+| Client-only adapters and client helpers | `client/src/settings/`, `client/src/storage/`, `client/src/theme/`, `client/src/lib/` |
 | Documentation manifest and Markdown plumbing | `client/src/docs/` |
 | Styles | `client/src/styles/<concern>.css` |
 | Pure shared logic (settings, languages, derivation, queues, theme, storage interface) | `shared/src/**` |
+| Shared API/helpers/components/hooks used by web and extension | `shared/src/api/**`, `shared/src/components/**`, `shared/src/hooks/**` |
 | Extension entrypoints, components and helpers | `extension/entrypoints/**`, `extension/components/**`, `extension/lib/**` |
 | User and design documentation | `docs/**/*.md` |
 

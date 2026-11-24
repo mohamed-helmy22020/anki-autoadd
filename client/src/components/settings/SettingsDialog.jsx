@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from 'shared/api';
-import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';
+import { useDialogLifecycle } from 'shared/hooks';
 import { useNoteTypeFields } from '../../hooks/useNoteTypeFields.js';
 import { normalizeDraft, validateSettings } from 'shared/settings';
 import { alignFields } from 'shared/settings';

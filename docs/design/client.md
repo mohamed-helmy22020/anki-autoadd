@@ -13,38 +13,26 @@ client/src/
 ├── docs/                   documentation manifest, Markdown loader, link mapping
 ├── hooks/                  one hook per file
 ├── lib/                    server-only helpers (cached data)
-├── api/                    fetch wrapper, split per upstream concern
-├── settings/               defaults, localStorage, validation, tags
+├── settings/               client-only localStorage settings adapter
 ├── storage/                recent, pending, and saved lists
 ├── styles/                 one CSS concern per file
-├── theme/                  light/dark resolution, storage, DOM application
-└── utils/                  tiny pure helpers
+└── theme/                  light/dark resolution, storage, DOM application
 ```
 
 ## Shared workspace
 
-AI translation and model discovery are no longer served by Next.js
-route handlers; `/api/ai-translate` and `/api/ai-models` are forwarded to the app server by the
-existing rewrite. The client stores only ciphertext for AI keys. If encrypting a typed AI key fails, the error is surfaced to the user and the settings are not saved.
+`shared` is the single source of truth for migrated pure helpers and presentational components.
+The web client imports settings/language/derivation helpers and the API layer from `shared/*`,
+and renders migrated translation/settings/language/theme UI from `shared/components`. The shared
+dialog lifecycle hook lives in `shared/hooks`.
 
-Pure settings, language, translation-derivation, theme and storage logic is duplicated into the
-`shared` workspace during the expand step of the refactor; client call sites are not migrated
-yet. The shared copies are the future source of truth, and the client copies remain unchanged
-until the contract step removes them.
-
-The web client now imports the pure helpers it migrated through ticket #8 — AI presets, recent
-source/target, language lists, validation, derivation, and the API layer (`shared/api`) — while
-the earlier client copies remain in place. The localStorage-backed settings, storage, and theme
-modules stay on the client for now because the shared storage layer is adapter-based and async,
-which would change behaviour; the contract step (#10) owns that migration.
-
-Through ticket #9 the same expand pattern moved the presentational layer: translation cards, the
-settings controls used by the dialog, the language selects, and the theme toggle now render from
-`shared/components` (`shared/components` export), while the earlier client copies remain in place
-until the contract step (#10) removes them. The extension's simplified components were never source
-of truth; the client's rich presentational copies were the ones adopted. Components that still own
-client state, hooks, contexts, or sync localStorage access (word bodies, dialogs that submit
-through client hooks, settings screens that load from client storage) stay on the client.
+Superseded client copies of those migrated modules were removed in the contract step (#10).
+Modules intentionally remain client-side when they own synchronous localStorage behaviour, Next.js
+app/framework concerns, or hook/context-driven state: `client/src/settings/storage.js`, the
+`client/src/storage/**` and `client/src/theme/**` adapters, `client/src/app/**`, `client/src/context/**`,
+`client/src/hooks/**`, and stateful client components/screens such as `AppShell`, `BootScreen`,
+docs/home/pending/saved/sentence layouts, `WordBody`/`WordFooter`/`TranslationError`, and the
+settings dialog screens that load from client storage.
 
 ## Composition
 
@@ -114,8 +102,9 @@ Each card has its own button and status, so one failed add does not affect the o
 `useNoteTypeFields` loads field names for the current note type (debounced 250 ms) and
 `alignFields` keeps the chosen front/back fields valid when the note type changes.
 
-Validation lives in `settings/form.js`; storage in `settings/storage.js`; tag parsing in
-`settings/tags.js`. All are pure and covered by `client/test/`.
+Validation, defaults, tag parsing, and AI presets live in `shared/settings`; the client keeps only
+`settings/storage.js` as the synchronous localStorage adapter. Pure shared behaviour is covered by
+`shared/test/`; client tests cover client-only storage/theme behaviour.
 
 ## Documentation route
 
@@ -128,9 +117,8 @@ one manifest entry; nothing is duplicated in JSX.
 
 ## API layer
 
-`api/request.js` is the single place that knows about `fetch`, JSON parsing, and error shaping.
-`api/meta.js`, `api/translation.js`, and `api/anki.js` expose one method per endpoint, and
-`api/index.js` merges them into `api`.
+The client uses the shared API layer from `shared/api`. It provides the fetch wrapper, request
+helpers, and endpoint methods used by the web client and extension.
 
 ## Styling
 

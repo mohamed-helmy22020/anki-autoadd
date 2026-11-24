@@ -28,11 +28,12 @@ language-code mapping, translation derivation and ordering, pending and saved qu
 transitions and deduplication, theme rules, and a storage interface with a
 `localStorage` adapter (web client) and a `chrome.storage.local` adapter (extension).
 Each app keeps its own storage adapter; the shared code stays free of browser globals.
-Pure settings, language and API helpers now come from the shared workspace; the web client keeps
-its localStorage-backed settings, storage and theme copies until the contract step migrates them.
-Through ticket #9 the presentational layer — translation cards, settings controls, language selects,
-and theme toggle — also comes from the shared workspace during the expand step, with the client
-copies left in place until the contract step removes them.
+
+`shared` is also the single source of truth for migrated API helpers and presentational
+components/hooks used by the web client and extension. Superseded client copies were removed in
+the contract step (#10). Client-only modules remain where synchronous localStorage behaviour or
+Next.js/hook/context-driven state is intentional: client settings/storage/theme adapters, app
+routes, contexts, hooks, and stateful client screens/components.
 
 ## Runtime modes
 

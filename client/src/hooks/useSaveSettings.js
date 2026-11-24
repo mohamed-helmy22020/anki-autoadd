@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { storeSettings } from '../settings/index.js';
+import { storeSettings } from '../settings/storage.js';
 import { encryptKeyForRequest, isEncryptedAiKey } from 'shared/api';
 
 export function useSaveSettings({ settings, setSettings, setSettingsOpen, notify }) {
