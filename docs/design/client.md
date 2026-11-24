@@ -32,6 +32,12 @@ Pure settings, language, translation-derivation, theme and storage logic is dupl
 yet. The shared copies are the future source of truth, and the client copies remain unchanged
 until the contract step removes them.
 
+The web client now imports the pure helpers it migrated through ticket #8 — AI presets, recent
+source/target, language lists, validation, derivation, and the API layer (`shared/api`) — while
+the earlier client copies remain in place. The localStorage-backed settings, storage, and theme
+modules stay on the client for now because the shared storage layer is adapter-based and async,
+which would change behaviour; the contract step (#10) owns that migration.
+
 ## Composition
 
 `app/layout.jsx` is the server root: it loads the cached config, prefetches health data, mounts

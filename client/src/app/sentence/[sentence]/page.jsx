@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { SentenceHeaderClient } from '../../../components/sentence/SentenceHeaderClient.jsx';
 import { SentenceBody } from '../../../components/sentence/SentenceBody.jsx';
-import { safeDecode } from '../../../utils/safeDecode.js';
+import { safeDecode } from 'shared/utils';
 import { LoadingCards } from '../../../components/word/LoadingCards.jsx';
 
 async function Resolved({ params, searchParams }) {

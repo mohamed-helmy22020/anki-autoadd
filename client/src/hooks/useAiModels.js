@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { api } from '../api/index.js';
-import { encryptKeyForRequest } from '../api/aiKey.js';
+import { api } from 'shared/api';
+import { encryptKeyForRequest } from 'shared/api';
 
 export function useAiModels(draft) {
   const [models, setModels] = useState([]);

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { SOURCE_LANGUAGES, TARGET_LANGUAGES } from '../../settings/languages.js';
+import { SOURCE_LANGUAGES, TARGET_LANGUAGES } from 'shared/settings';
 
 function matches(language, query) {
   const text = query.trim().toLowerCase();

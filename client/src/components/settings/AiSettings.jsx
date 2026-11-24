@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AiModelField } from './AiModelField.jsx';
 import { useAiModels } from '../../hooks/useAiModels.js';
-import { AI_PRESETS, findAiPreset } from '../../settings/aiPresets.js';
+import { AI_PRESETS, findAiPreset } from 'shared/settings';
 
 export function AiSettings({ draft, onChange }) {
   const [selectedKey, setSelectedKey] = useState(() => findAiPreset(draft).key);

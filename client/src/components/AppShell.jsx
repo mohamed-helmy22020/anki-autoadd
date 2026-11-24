@@ -15,7 +15,7 @@ import { SavedContext } from '../context/SavedContext.jsx';
 import { useSaveSettings } from '../hooks/useSaveSettings.js';
 import { BootScreen } from './BootScreen.jsx';
 import { AppContext } from '../context/AppContext.jsx';
-import { api } from '../api/index.js';
+import { api } from 'shared/api';
 
 const INITIAL_HEALTH = { libretranslate: null, anki: null };
 

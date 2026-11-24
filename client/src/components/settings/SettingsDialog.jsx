@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../../api/index.js';
+import { api } from 'shared/api';
 import { useDialogLifecycle } from '../../hooks/useDialogLifecycle.js';
 import { useNoteTypeFields } from '../../hooks/useNoteTypeFields.js';
-import { normalizeDraft, validateSettings } from '../../settings/form.js';
-import { alignFields } from '../../utils/alignFields.js';
+import { normalizeDraft, validateSettings } from 'shared/settings';
+import { alignFields } from 'shared/settings';
 import { CloseIcon } from '../ui/icons/index.js';
 import { AnkiSettings } from './AnkiSettings.jsx';
 import { AiSettings } from './AiSettings.jsx';

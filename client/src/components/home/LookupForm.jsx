@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 import { lookupHref } from '../../lib/lookupHref.js';
-import { storeRecentSource } from '../../settings/recentSource.js';
-import { storeRecentTarget } from '../../settings/recentTarget.js';
+import { storeRecentSource } from 'shared/settings';
+import { storeRecentTarget } from 'shared/settings';
 import { LanguageSelects } from '../ui/LanguageSelects.jsx';
 import { SearchIcon, Spinner } from '../ui/icons/index.js';
 

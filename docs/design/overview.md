@@ -28,7 +28,8 @@ language-code mapping, translation derivation and ordering, pending and saved qu
 transitions and deduplication, theme rules, and a storage interface with a
 `localStorage` adapter (web client) and a `chrome.storage.local` adapter (extension).
 Each app keeps its own storage adapter; the shared code stays free of browser globals.
-The web client still ships its own copies during the expand step; migration happens later.
+Pure settings, language and API helpers now come from the shared workspace; the web client keeps
+its localStorage-backed settings, storage and theme copies until the contract step migrates them.
 
 ## Runtime modes
 

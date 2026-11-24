@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../api/index.js';
+import { api } from 'shared/api';
 
 const INITIAL_HEALTH = { libretranslate: null, anki: null };
 

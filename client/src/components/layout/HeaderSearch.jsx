@@ -4,14 +4,14 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useApp } from '../../context/AppContext.jsx';
 import { lookupHref } from '../../lib/lookupHref.js';
-import { resolvePair } from '../../lib/resolvePair.js';
-import { sentenceFromPath } from '../../lib/sentenceFromPath.js';
-import { loadRecentSource, RECENT_SOURCE_EVENT } from '../../settings/recentSource.js';
+import { resolvePair } from 'shared/utils';
+import { sentenceFromPath } from 'shared/utils';
+import { loadRecentSource, RECENT_SOURCE_EVENT } from 'shared/settings';
 import {
   loadRecentTarget,
   RECENT_TARGET_EVENT,
   storeRecentTarget,
-} from '../../settings/recentTarget.js';
+} from 'shared/settings';
 import { SearchIcon } from '../ui/icons/index.js';
 
 const shortCode = (code) => (code === 'auto' ? 'Auto' : code.toUpperCase());

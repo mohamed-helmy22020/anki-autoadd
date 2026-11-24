@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { storeSettings } from '../settings/index.js';
-import { encryptKeyForRequest, isEncryptedAiKey } from '../api/aiKey.js';
+import { encryptKeyForRequest, isEncryptedAiKey } from 'shared/api';
 
 export function useSaveSettings({ settings, setSettings, setSettingsOpen, notify }) {
   const save = useCallback(

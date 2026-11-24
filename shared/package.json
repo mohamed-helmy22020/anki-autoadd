@@ -6,6 +6,7 @@
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
+    "./api": "./src/api/index.js",
     "./settings": "./src/settings/index.js",
     "./storage": "./src/storage/index.js",
     "./queue": "./src/queue/index.js",

@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { api } from '../api/index.js';
+import { api } from 'shared/api';
 import { addRecentWord } from '../storage/recent.js';
-import { storeRecentTarget } from '../settings/recentTarget.js';
+import { storeRecentTarget } from 'shared/settings';
 
 const KEYS = ['libre', 'google', 'bing', 'ai'];
 
