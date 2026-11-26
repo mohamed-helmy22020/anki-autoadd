@@ -4,6 +4,7 @@ import { isEligiblePage, isEditableTarget } from '../lib/pageEligible.js';
 
 test('allows ordinary http and https pages', () => {
   assert.equal(isEligiblePage('https:', 'example.com'), true);
+  assert.equal(isEligiblePage('file:', ''), true);
   assert.equal(isEligiblePage('chrome:', 'example.com'), false);
 });
 

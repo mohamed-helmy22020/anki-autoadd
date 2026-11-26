@@ -11,12 +11,14 @@ extension/
 ├── public/               icons generated from docs/logo.svg
 ├── entrypoints/
 │   ├── background.js     sole network caller, context menu and message router
-│   ├── content.jsx       selection action and floating panel on ordinary pages
-│   ├── popup/            popup HTML, React root, hooks and application
+│   ├── content.jsx       selection action, sentence link interception and panel, including
+│   │                     local file pages
+│   ├── popup/            popup HTML, React root, sentence-link toggle, hooks and application
 │   └── options/          settings tab HTML, React root and application
 ├── components/           barrel re-exporting extension views
 ├── views/                popup/panel view composed from shared client components
-├── lib/                  app-server client, provider runners, persistence and barrels
+├── lib/                  app-server client, provider runners, sentence link
+│                         interception, barrels
 └── styles/               extension CSS entry and panel styles
 ```
 
@@ -51,21 +53,43 @@ panel CSS enforces vertical-only scrolling and wraps long content to prevent hor
 
 ## Selection action and panel
 
-The content script runs on `<all_urls>` but exits on non-http(s) pages. It shows a small
+The content script runs on `<all_urls>`, including local `file://` pages once the user grants
+file access. It shows a small
 selection action using the bundled app icon for non-empty, non-editable selections, anchored to
 the selection. Clicking the icon or
 using the context-menu action opens a shadow-root floating panel anchored near the
 selection. Multi-word selections render clickable word chips. The panel dismisses on
-outside click or Escape. The floating panel is capped at 80vh, scrolls vertically, is positioned
+outside click or Escape. Better Video Player hides every sibling of its stage with
+`display:none !important` and re-applies it on DOM mutations, so both overlays mount inside
+`.vpe-stage` when present and force `display:block !important` instead of being appended to
+`<body>`.
+The floating panel is capped at 80vh, scrolls vertically, is positioned
 to stay inside the viewport, and wraps long content instead of scrolling horizontally. The panel
 injects `extension/styles/index.css` with Vite
 `?inline` into the shadow root, replacing `:root` with `:host` for design tokens.
+
+## Sentence link interception
+
+Any anchor whose `href` points to the app's loopback
+`http://localhost:3000/sentence/...` (or `https://`, `127.0.0.1`) link opens the same floating
+panel in place. The content script cancels that anchor click in the capture phase: Better Video
+Player `.vpe-word` cues contribute the visible word, while ordinary links use the decoded path
+text. Other templates, such as `http://example.com/${word}`, navigate normally. Right clicks,
+modifier clicks and `download` links are left alone.
+
+A checkbox in the popup turns this feature on or off; it is on by default and saved as
+`interceptSentenceLinks` in extension settings. Content scripts read the saved value on startup
+and follow `chrome.storage.onChanged`, so disabling it lets the next sentence link navigate
+normally without reloading the tab.
+
+For local `file://` videos, both extensions need "Allow access to file URLs" enabled on their
+`chrome://extensions` detail pages; reload the video tab after granting it.
 
 ## Permissions
 
 - `storage`: persist settings, recent words and cached translations.
 - `contextMenus`: add the Anki Autoadd selection action.
 - `host_permissions`: `http://localhost:3001/*` and `http://127.0.0.1:3001/*` only, for the
-  app server. `<all_urls>` is used only for the content script that provides the selection
-  action on any ordinary web page. No permission is granted for translation services,
-  Anki-Connect or AI providers; those are reached through the app server.
+  app server. `<all_urls>` is used only for the content script that provides the selection action
+  and player cue panel. No permission is granted for translation services, Anki-Connect or AI
+  providers; those are reached through the app server.

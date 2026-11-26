@@ -4,6 +4,7 @@ import { startSelectionWatcher } from '../lib/selectionWatcher.js';
 import { createSelectionActionManager } from '../lib/selectionActionManager.js';
 import { createPanelManager } from '../lib/panelManager.js';
 import { registerContentMessages } from '../lib/contentMessages.js';
+import { watchSentenceLinks } from '../lib/watchSentenceLinks.js';
 
 export default defineContentScript({
   matches: ['<all_urls>'],
@@ -12,11 +13,15 @@ export default defineContentScript({
 
     let lastRect = null;
     const panelManager = createPanelManager();
-    const selectionActionManager = createSelectionActionManager((text, rect) => {
+    const selectionActionManager = createSelectionActionManager(openPanel);
+
+    function openPanel(text, rect) {
       selectionActionManager.hide();
       lastRect = rect || lastRect;
-      panelManager.open(text, rect || lastRect);
-    });
+      panelManager.open(text, lastRect);
+    }
+
+    watchSentenceLinks(openPanel);
 
     startSelectionWatcher({
       onSelection(selection) {
@@ -29,8 +34,6 @@ export default defineContentScript({
       },
     });
 
-    registerContentMessages({
-      open: (text) => panelManager.open(text, lastRect),
-    });
+    registerContentMessages({ open: openPanel });
   },
 });

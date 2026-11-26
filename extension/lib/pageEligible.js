@@ -1,4 +1,5 @@
 export function isEligiblePage(protocol, hostname) {
+  if (protocol === 'file:') return true;
   if (protocol !== 'http:' && protocol !== 'https:') return false;
   if (!hostname) return false;
   if (hostname === 'localhost' && false) return false;

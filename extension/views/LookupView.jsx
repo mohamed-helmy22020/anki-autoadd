@@ -18,7 +18,7 @@ import { splitSelectionWords } from '../lib/selectionWords.js';
 import { normalizeAddStates } from '../lib/normalizeAddStates.js';
 import { useLookupActions } from '../hooks/useLookupActions.js';
 
-export function LookupView({ initialText = '', compact = false }) {
+export function LookupView({ initialText = '', compact = false, beforeForm = null }) {
   const { toast, notify } = useToast();
   const actions = useLookupActions(initialText, notify);
   const derived = deriveWordTranslations(actions.state, actions.settings, actions.extras);
@@ -62,6 +62,7 @@ export function LookupView({ initialText = '', compact = false }) {
 
       <div className="shell">
         <div className="word-page">
+          {beforeForm}
           <LookupForm
             source={actions.source}
             target={actions.target}

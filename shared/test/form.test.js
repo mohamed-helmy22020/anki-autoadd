@@ -22,6 +22,7 @@ const valid = {
   aiModel: 'llama3.2',
   aiBaseUrl: 'http://localhost:11434',
   aiApiKey: '',
+  interceptSentenceLinks: true,
 };
 
 test('trims every text field', () => {
@@ -38,6 +39,11 @@ test('trims every text field', () => {
     }),
     { ...valid, tags: 'a, b' },
   );
+});
+
+test('keeps the sentence-link preference', () => {
+  assert.equal(normalizeDraft({ ...valid, interceptSentenceLinks: false }).interceptSentenceLinks, false);
+  assert.equal(normalizeDraft({ ...valid, interceptSentenceLinks: undefined }).interceptSentenceLinks, true);
 });
 
 test('accepts valid settings', () => {
