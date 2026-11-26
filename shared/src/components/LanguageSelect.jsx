@@ -24,7 +24,8 @@ export function LanguageSelect({ value, options, onChange, ariaLabel }) {
     if (!open) return undefined;
 
     const handlePointerDown = (event) => {
-      if (!containerRef.current?.contains(event.target)) {
+      const path = event.composedPath?.() ?? [];
+      if (!path.includes(containerRef.current)) {
         setOpen(false);
         setQuery('');
       }
