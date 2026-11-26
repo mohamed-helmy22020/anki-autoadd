@@ -10,6 +10,10 @@ import { clearRecentWords, clearTranslationCache, clearExtras } from 'shared/sto
 
 const storage = createChromeStorageAdapter();
 
+export async function loadSavedSettings() {
+  return loadStoredSettings(storage);
+}
+
 export async function loadSettings() {
   const stored = await loadStoredSettings(storage);
   return stored ? { ...FALLBACK_SETTINGS, ...stored } : { ...FALLBACK_SETTINGS };

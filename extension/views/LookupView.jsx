@@ -10,14 +10,17 @@ import {
   SavedDialog,
   SentenceWords,
   SpeakButton,
+  Toast,
   TranslationGrid,
 } from 'shared/components';
+import { useToast } from 'shared/hooks';
 import { splitSelectionWords } from '../lib/selectionWords.js';
 import { normalizeAddStates } from '../lib/normalizeAddStates.js';
 import { useLookupActions } from '../hooks/useLookupActions.js';
 
 export function LookupView({ initialText = '', compact = false }) {
-  const actions = useLookupActions(initialText);
+  const { toast, notify } = useToast();
+  const actions = useLookupActions(initialText, notify);
   const derived = deriveWordTranslations(actions.state, actions.settings, actions.extras);
   const [baseText, setBaseText] = useState(initialText);
   const [selectedWord, setSelectedWord] = useState(null);
@@ -108,6 +111,7 @@ export function LookupView({ initialText = '', compact = false }) {
           <SavedDialog open={actions.savedOpen} onClose={() => actions.setSavedOpen(false)} saved={actions.saved.saved} onRemove={actions.saved.remove} onUpdate={actions.saved.update} onAddOne={actions.saved.addOne} onAddAndDelete={actions.saved.addOneAndDelete} onAddAll={actions.saved.addAll} onClearAll={actions.saved.clearAll} />
         </div>
       </div>
+      <Toast toast={toast} />
     </main>
   );
 }

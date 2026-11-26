@@ -39,7 +39,13 @@ renders the project logo as an inline SVG so it always loads on ordinary pages; 
 PNGs remain in `public/`. The options page also
 reuses shared client settings components; extension hooks still supply data through chrome
 messages/storage. Theme is stored in extension storage and applied to popup and floating panel;
-the panel uses themed CSS variables and the popup Settings control uses a gear icon. Extension-only layout overrides in
+the panel uses themed CSS variables and the popup Settings control uses a gear icon. Notifications
+use the shared toast instead of blocking alerts. Saved extension settings override App server config
+defaults, with shared fallback defaults filling any gaps; server defaults are used only when no
+settings are saved. Deck and note-type suggestions come from the App server through the background
+worker. Saved front/back field values in options are preserved and aligned only when fetched
+note-type fields change. The options page opens in a dedicated tab so deck/note-type datalist
+autocomplete behaves like the web client. Extension-only layout overrides in
 `extension/styles/layout.css` adapt shared row-based lookup styles for the narrow popup and panel;
 panel CSS enforces vertical-only scrolling and wraps long content to prevent horizontal overflow.
 

@@ -5,10 +5,10 @@ import { Header } from './layout/Header.jsx';
 import { SettingsDialog } from './settings/SettingsDialog.jsx';
 import { useBootstrap } from '../hooks/useBootstrap.js';
 import { useTheme } from '../hooks/useTheme.js';
-import { useToast } from '../hooks/useToast.js';
+import { useToast } from 'shared/hooks';
 import { usePendingQueue } from '../hooks/usePendingQueue.js';
 import { useSavedQueue } from '../hooks/useSavedQueue.js';
-import { PendingDialog, SavedDialog } from 'shared/components';
+import { PendingDialog, SavedDialog, Toast } from 'shared/components';
 import { PendingContext } from '../context/PendingContext.jsx';
 import { SavedContext } from '../context/SavedContext.jsx';
 import { useSaveSettings } from '../hooks/useSaveSettings.js';
@@ -124,11 +124,7 @@ export function AppShell({ children, initialConfig = null }) {
           onClearAll={clearSaved}
         />
 
-        {toast && (
-          <div className={`toast toast-${toast.tone}`} role="status">
-            {toast.message}
-          </div>
-        )}
+        <Toast toast={toast} />
         </div>
         </SavedContext.Provider>
       </PendingContext.Provider>

@@ -1,35 +1,36 @@
 import { useEffect } from 'react';
 import { FALLBACK_SETTINGS } from 'shared/settings';
 import { loadLastPair } from '../../lib/persist.js';
+import { loadSavedSettings } from '../../lib/settingsStore.js';
 
 export function useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth }) {
   useEffect(() => {
     (async () => {
+      const saved = await loadSavedSettings().catch(() => null);
+      let defaults = { ...FALLBACK_SETTINGS };
       try {
         const response = await chrome.runtime.sendMessage({ type: 'config' });
         if (response?.ok && response.data?.defaults) {
-          const merged = { ...FALLBACK_SETTINGS, ...response.data.defaults };
-          setSettings(merged);
-          setSource(merged.sourceLang);
-          setTarget(merged.targetLang);
-          setAlternatives(merged.alternativesCount);
+          defaults = { ...defaults, ...response.data.defaults };
         }
       } catch {
-        // Keep fallback settings.
+        // Keep fallback defaults.
       }
 
+      const base = saved ? { ...defaults, ...saved } : defaults;
+      setSettings(base);
+      setAlternatives(base.alternativesCount);
+
       const pair = await loadLastPair();
-      if (pair) {
-        setSource(pair.source);
-        setTarget(pair.target);
-      }
+      setSource(pair?.source ?? base.sourceLang);
+      setTarget(pair?.target ?? base.targetLang);
 
       try {
         const response = await chrome.runtime.sendMessage({ type: 'health' });
         if (response?.ok) setHealth(response.data);
       } catch {
-        // Ignore health failures.
+        // Health checks are optional in the extension.
       }
     })();
-  }, [setSettings, setSource, setTarget, setAlternatives, setHealth]);
+  }, [setAlternatives, setHealth, setSettings, setSource, setTarget]);
 }

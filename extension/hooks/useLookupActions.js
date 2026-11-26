@@ -5,13 +5,9 @@ import { usePendingQueue } from './usePendingQueue.js';
 import { useSavedQueue } from './useSavedQueue.js';
 import { parseTags } from 'shared/settings';
 
-export function useLookupActions(initialText = '') {
+export function useLookupActions(initialText = '', notify) {
   const lookup = useLookup(initialText);
   const { text, settings, health, state, extras, manual, setManual, runLookup, translating } = lookup;
-
-  const notify = (message) => {
-    if (message) window.alert(message);
-  };
 
   const pending = usePendingQueue(health, notify);
   const anki = useAnkiActions(text, settings, notify);
