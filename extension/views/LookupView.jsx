@@ -68,7 +68,7 @@ export function LookupView({ initialText = '', compact = false, beforeForm = nul
             target={actions.target}
             value={actions.text}
             onChange={changeText}
-            onPairChange={({ source, target }) => { actions.setSource(source); actions.setTarget(target); }}
+            onPairChange={actions.setPair}
             onSubmit={(event) => { event.preventDefault(); actions.runLookup(); }}
             isTranslating={actions.translating}
           />

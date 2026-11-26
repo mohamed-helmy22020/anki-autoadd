@@ -16,8 +16,9 @@ export function useLookup(initialText = '') {
   const [manual, setManual] = useState('');
   const [translating, setTranslating] = useState(false);
   const requestRef = useRef(0);
+  const pairTouchedRef = useRef(false);
 
-  useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth });
+  useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth, pairTouchedRef });
 
   useEffect(() => {
     if (initialText) {
@@ -37,6 +38,13 @@ export function useLookup(initialText = '') {
     requestRef.current += 1;
     setText(value);
     setTranslating(false);
+  }
+
+  function changePair(pair) {
+    pairTouchedRef.current = true;
+    setSource(pair.source);
+    setTarget(pair.target);
+    void storeLastPair({ source: pair.source, target: pair.target });
   }
 
   async function runLookup(nextText = text) {
@@ -69,7 +77,6 @@ export function useLookup(initialText = '') {
       }
 
       setState(response.data);
-      await storeLastPair({ source, target });
       await recordRecent(word, source, target);
       setRecent(await loadRecent(source, target));
       setExtras(await loadCustomTranslations(word, source, target));
@@ -88,7 +95,7 @@ export function useLookup(initialText = '') {
   }
 
   return {
-    text, setText: updateText, source, setSource, target, setTarget, alternatives, setAlternatives,
+    text, setText: updateText, source, setPair: changePair, target, alternatives, setAlternatives,
     settings, health, state, recent, extras, manual, setManual, translating, runLookup, saveManual,
   };
 }

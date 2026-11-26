@@ -3,7 +3,7 @@ import { FALLBACK_SETTINGS } from 'shared/settings';
 import { loadLastPair } from '../../lib/persist.js';
 import { loadSavedSettings } from '../../lib/settingsStore.js';
 
-export function useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth }) {
+export function useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth, pairTouchedRef }) {
   useEffect(() => {
     (async () => {
       const saved = await loadSavedSettings().catch(() => null);
@@ -22,8 +22,10 @@ export function useBootstrap({ setSettings, setSource, setTarget, setAlternative
       setAlternatives(base.alternativesCount);
 
       const pair = await loadLastPair();
-      setSource(pair?.source ?? base.sourceLang);
-      setTarget(pair?.target ?? base.targetLang);
+      if (!pairTouchedRef?.current) {
+        setSource(pair?.source ?? base.sourceLang);
+        setTarget(pair?.target ?? base.targetLang);
+      }
 
       try {
         const response = await chrome.runtime.sendMessage({ type: 'health' });
@@ -32,5 +34,5 @@ export function useBootstrap({ setSettings, setSource, setTarget, setAlternative
         // Health checks are optional in the extension.
       }
     })();
-  }, [setAlternatives, setHealth, setSettings, setSource, setTarget]);
+  }, [setAlternatives, setHealth, setSettings, setSource, setTarget, pairTouchedRef]);
 }

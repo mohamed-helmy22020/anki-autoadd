@@ -50,6 +50,9 @@ note-type fields change. The options page opens in a dedicated tab so deck/note-
 autocomplete behaves like the web client. Extension-only layout overrides in
 `extension/styles/layout.css` adapt shared row-based lookup styles for the narrow popup and panel;
 panel CSS enforces vertical-only scrolling and wraps long content to prevent horizontal overflow.
+The language pair is stored as soon as it changes in either surface, so the popup and floating
+panel share it without needing a lookup. Bootstrap applies a stored pair only if the user has not
+changed one in the meantime.
 
 ## Selection action and panel
 
