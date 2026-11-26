@@ -37,7 +37,7 @@ settings dialog screens that load from client storage.
 
 `app/layout.jsx` is the server root: it loads the cached config, prefetches health data, mounts
 `ThemeScript` (which inserts the pre-paint theme bootstrap), and wraps everything in `AppShell`. `AppShell` owns cross-page state: bootstrap
-data, health polling, the toast, the settings dialog, and the pending and saved queues. It renders
+data, health polling, the shared toast, the settings dialog, and the pending and saved queues. It renders
 `Header`, the route children, and the dialogs. `HeaderSearch` gives every page the same lookup field
 as the home page.
 
@@ -52,7 +52,7 @@ as the home page.
 - `useTheme` resolves the stored/system theme, applies `data-theme` to `<html>`, and persists the
   choice under `anki-autoadd.theme.v1`.
 - Health polls `/api/health` every 10 seconds, after the server-side prefetch.
-- `useToast` owns the transient message.
+- Shared `useToast` owns the transient message and is reused by the extension.
 
 Pages receive what they need as props; there is no global store.
 

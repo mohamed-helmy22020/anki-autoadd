@@ -21,6 +21,7 @@ export function AnkiSettings({
           <span>Deck</span>
           <input
             list="deck-options"
+            autoComplete="on"
             value={draft.deck}
             onChange={(event) => onChange('deck', event.target.value)}
             placeholder="Default"
@@ -36,6 +37,7 @@ export function AnkiSettings({
           <span>Note type</span>
           <input
             list="note-type-options"
+            autoComplete="on"
             value={draft.noteType}
             onChange={(event) => onChange('noteType', event.target.value)}
             placeholder="Basic"

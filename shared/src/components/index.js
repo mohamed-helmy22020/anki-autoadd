@@ -27,4 +27,5 @@ export { StorageSettings } from './settings/StorageSettings.jsx';
 export { AiModelField } from './settings/AiModelField.jsx';
 export { FieldSelect } from './settings/FieldSelect.jsx';
 export { HealthIndicator } from './HealthIndicator.jsx';
+export { Toast } from './Toast.jsx';
 export * from './icons/index.js';
