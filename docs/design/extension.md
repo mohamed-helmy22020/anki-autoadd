@@ -52,7 +52,8 @@ autocomplete behaves like the web client. Extension-only layout overrides in
 panel CSS enforces vertical-only scrolling and wraps long content to prevent horizontal overflow.
 The language pair is stored as soon as it changes in either surface, so the popup and floating
 panel share it without needing a lookup. Bootstrap applies a stored pair only if the user has not
-changed one in the meantime.
+changed one in the meantime. A lookup runs whenever the resolved pair changes, so results always
+match the source → target row without a manual refresh.
 
 ## Selection action and panel
 

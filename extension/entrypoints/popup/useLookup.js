@@ -17,15 +17,16 @@ export function useLookup(initialText = '') {
   const [translating, setTranslating] = useState(false);
   const requestRef = useRef(0);
   const pairTouchedRef = useRef(false);
+  const textRef = useRef(initialText);
 
   useBootstrap({ setSettings, setSource, setTarget, setAlternatives, setHealth, pairTouchedRef });
 
   useEffect(() => {
-    if (initialText) {
-      runLookup(initialText);
+    if (textRef.current) {
+      runLookup(textRef.current, { source, target });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [source, target]);
 
   useEffect(() => {
     if (!source || !target) return;
@@ -36,6 +37,7 @@ export function useLookup(initialText = '') {
 
   function updateText(value) {
     requestRef.current += 1;
+    textRef.current = value;
     setText(value);
     setTranslating(false);
   }
@@ -47,7 +49,7 @@ export function useLookup(initialText = '') {
     void storeLastPair({ source: pair.source, target: pair.target });
   }
 
-  async function runLookup(nextText = text) {
+  async function runLookup(nextText = text, nextPair = { source, target }) {
     const word = String(nextText ?? '').trim();
     if (!word) return;
     const requestId = ++requestRef.current;
@@ -55,13 +57,13 @@ export function useLookup(initialText = '') {
     setState({ providers: {}, error: null });
 
     try {
-      const draft = normalizeDraft({ ...settings, sourceLang: source, targetLang: target, alternativesCount: alternatives });
+      const draft = normalizeDraft({ ...settings, sourceLang: nextPair.source, targetLang: nextPair.target, alternativesCount: alternatives });
       setSettings(draft);
 
       const response = await chrome.runtime.sendMessage({
         type: 'lookup',
         payload: {
-          q: word, source, target, alternatives,
+          q: word, source: nextPair.source, target: nextPair.target, alternatives,
           providers: draft.providers,
           aiProvider: draft.aiProvider,
           aiModel: draft.aiModel,
@@ -77,9 +79,9 @@ export function useLookup(initialText = '') {
       }
 
       setState(response.data);
-      await recordRecent(word, source, target);
-      setRecent(await loadRecent(source, target));
-      setExtras(await loadCustomTranslations(word, source, target));
+      await recordRecent(word, nextPair.source, nextPair.target);
+      setRecent(await loadRecent(nextPair.source, nextPair.target));
+      setExtras(await loadCustomTranslations(word, nextPair.source, nextPair.target));
     } finally {
       if (requestId === requestRef.current) setTranslating(false);
     }
