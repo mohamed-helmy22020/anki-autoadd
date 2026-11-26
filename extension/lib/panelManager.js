@@ -1,3 +1,4 @@
+import { appendOverlay } from './appendOverlay.js';
 import { createFloatingPanel } from './floatingPanel.jsx';
 
 export function createPanelManager() {
@@ -32,7 +33,7 @@ export function createPanelManager() {
     const top = Math.max(8, Math.min(window.innerHeight * 0.2 - 8, sourceRect.top ?? 8));
     nextPanel.host.style.top = `${top}px`;
     nextPanel.host.style.left = `${Math.min(window.innerWidth - 360, Math.max(8, sourceRect.left))}px`;
-    document.body.appendChild(nextPanel.host);
+    appendOverlay(nextPanel.host);
     panel = nextPanel;
 
     document.addEventListener('mousedown', handleOutside, true);

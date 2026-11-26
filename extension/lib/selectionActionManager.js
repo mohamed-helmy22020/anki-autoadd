@@ -1,3 +1,4 @@
+import { appendOverlay } from './appendOverlay.js';
 import { createSelectionAction } from './selectionAction.js';
 
 export function createSelectionActionManager(onOpen) {
@@ -13,7 +14,7 @@ export function createSelectionActionManager(onOpen) {
   function show(text, rect) {
     hide();
     const button = createSelectionAction(rect, () => onOpen(text, rect));
-    document.body.appendChild(button);
+    appendOverlay(button);
     action = button;
   }
 

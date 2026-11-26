@@ -43,5 +43,6 @@ export function normalizeDraft(draft) {
     aiModel,
     aiBaseUrl,
     aiApiKey: String(draft.aiApiKey ?? '').trim(),
+    interceptSentenceLinks: draft.interceptSentenceLinks !== false,
   };
 }

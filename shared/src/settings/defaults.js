@@ -18,4 +18,5 @@ export const FALLBACK_SETTINGS = {
   aiModel: 'llama3.2',
   aiBaseUrl: 'http://localhost:11434',
   aiApiKey: '',
+  interceptSentenceLinks: true,
 };

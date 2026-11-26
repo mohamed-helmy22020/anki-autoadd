@@ -4,3 +4,5 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .shell { padding: 16px; max-width: 100%; overflow-wrap: anywhere; }
 .word-header { margin: 0 0 16px; padding-bottom: 12px; }
 .settings-form { max-width: 100%; }
+.sentence-link-toggle { margin-bottom: 12px; }
+.sentence-link-toggle:has(input:checked) .provider-dot { background: var(--accent-solid); border-color: var(--accent-solid); }
