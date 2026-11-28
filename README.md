@@ -35,6 +35,25 @@ flowchart LR
   AC --> Anki[("Anki")]
 ```
 
+## Preview
+
+**Home page** — start a lookup and see whether LibreTranslate and Anki-Connect are reachable.
+
+![Home page with the lookup form, service health indicators, and feature overview](docs/screenshots/home.png)
+
+**Translation results** — compare three providers, pick an alternative, or add your own wording.
+Available in light and dark themes.
+
+![Translation cards from LibreTranslate, Google Translate, and Bing Translate with alternatives in light theme](docs/screenshots/lookup.png)
+
+![The same translation cards and alternatives in dark theme](docs/screenshots/lookup-dark.png)
+
+**Settings** — choose providers, languages, Anki fields, speech voices, and history options.
+
+![Settings dialog with translation, AI, Anki, speech, history, and storage sections](docs/screenshots/settings.png)
+
+_Sample translations are shown for illustration._
+
 ## Features
 
 - **URL-driven lookup** — `/sentence/:text` translates the word or sentence in the URL, so lookups
@@ -272,6 +291,7 @@ anki-autoadd/
 │   ├── test/                     node:test files
 │   └── wxt.config.js             manifest/permissions
 ├── docs/                         documentation, rendered in the app at /docs
+│   └── screenshots/              preview images used in this README
 ├── AGENTS.md
 ├── .env.example
 └── package.json                  npm workspaces + dev/build/start/test scripts
