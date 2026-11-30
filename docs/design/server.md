@@ -72,7 +72,8 @@ settings and language mapping where applicable.
 5. `errorHandler` emits `{ error, details? }` with the error's status, or `500` for unknown
    errors, logging only server-side failures.
 
-The client is not served here. Next.js owns port `3000` and rewrites `/api` to this server on `3001`.
+The client is not served here. Next.js owns port `3000` and rewrites `/api` to this server at
+`APP_SERVER_URL`.
 
 ## Upstream clients
 

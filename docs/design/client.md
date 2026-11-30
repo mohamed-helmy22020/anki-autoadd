@@ -117,7 +117,8 @@ one manifest entry; nothing is duplicated in JSX.
 ## API layer
 
 The client uses the shared API layer from `shared/api`. It provides the fetch wrapper, request
-helpers, and endpoint methods used by the web client and extension.
+helpers, and endpoint methods used by the web client and extension. `next.config.js` loads the root
+`.env`, exposes `APP_SERVER_URL` to server-side helpers, and rewrites `/api` to that URL.
 
 ## Styling
 

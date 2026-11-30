@@ -6,9 +6,9 @@ client and extension talk only to the app server, which owns every upstream call
 
 ```mermaid
 flowchart LR
-  Browser["Web client<br/>:3000"] -->|"/api/* rewrite"| Server["Express app server<br/>:3001"]
+  Browser["Web client<br/>:3000"] -->|"/api/* rewrite"| Server["Express app server<br/>:5011"]
   Ext["Extension<br/>popup/content/options"] -->|"runtime message"| BG["Background worker"]
-  BG -->|"HTTP :3001"| Server
+  BG -->|"HTTP APP_SERVER_URL"| Server
   Shared["shared workspace"] -.-> Browser
   Shared -.-> Ext
   Server -->|"POST /translate"| LT["LibreTranslate"]
@@ -20,9 +20,10 @@ flowchart LR
 
 ## Request flow
 
-1. The web client reads URL/state and calls `/api/*`; Next.js rewrites those calls to `:3001`.
+1. The web client reads URL/state and calls `/api/*`; Next.js rewrites those calls to
+   `APP_SERVER_URL`.
 2. The extension UI sends runtime messages to the background service worker, the sole extension
-   network caller, which calls the Express app server on `:3001` directly.
+   network caller, which calls the Express app server at the build-time `APP_SERVER_URL`.
 3. `useTranslation`/shared request logic calls one endpoint per enabled provider in parallel.
 4. Each response becomes a card; failures stay inside their own card.
 5. An add posts to `/api/anki/notes`; the server validates, rejects duplicates, escapes fields,

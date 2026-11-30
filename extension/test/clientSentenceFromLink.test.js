@@ -14,7 +14,7 @@ test('reads loopback sentence links over http and https', () => {
 test('ignores other links', () => {
   assert.equal(clientSentenceFromLink('http://example.com/Or', base), '');
   assert.equal(clientSentenceFromLink('http://example.com:3000/sentence/Or', base), '');
-  assert.equal(clientSentenceFromLink('http://localhost:3001/sentence/Or', base), '');
+  assert.equal(clientSentenceFromLink('http://localhost:5011/sentence/Or', base), '');
   assert.equal(clientSentenceFromLink('http://localhost:3000/other/Or', base), '');
   assert.equal(clientSentenceFromLink('http://localhost:3000/sentence/', base), '');
   assert.equal(clientSentenceFromLink('http://[', base), '');

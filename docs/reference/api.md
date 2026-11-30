@@ -1,7 +1,8 @@
 # API reference
 
 The Express server exposes JSON endpoints under `/api`. In development and production the Next.js
-client proxies `/api` to port `3001`, so `http://localhost:3000/api/...` works from your machine.
+client proxies `/api` to `APP_SERVER_URL`, so `http://localhost:3000/api/...` works from your
+machine.
 
 All responses are JSON. Errors use `{ "error": "message" }` with an optional `details` object.
 

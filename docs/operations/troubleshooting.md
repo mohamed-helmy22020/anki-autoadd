@@ -14,8 +14,8 @@ health result is cached for ten seconds, so a fix can take a moment to show.
 
 ## "Could not reach the app server. Is it running?"
 
-The browser could not reach `/api`. Start `npm run dev` or `npm start`, confirm the API is on
-`3001`, and confirm `client/next.config.js` still rewrites `/api` to that port.
+The browser could not reach `/api`. Start `npm run dev` or `npm start`, confirm the API is listening
+on `PORT`, and confirm `APP_SERVER_URL` in `.env` points to it.
 
 ## Every translation card shows an error
 

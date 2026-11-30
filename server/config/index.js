@@ -4,7 +4,7 @@ import { buildDefaults } from './defaults.js';
 const trimUrl = (value, fallback) => (value || fallback).replace(/\/+$/, '');
 
 export const config = {
-  port: Number(process.env.PORT) || 3000,
+  port: Number(process.env.PORT) || 5011,
   libreTranslate: {
     url: trimUrl(process.env.LIBRETRANSLATE_URL, 'http://localhost:5000'),
     apiKey: process.env.LIBRETRANSLATE_API_KEY || '',

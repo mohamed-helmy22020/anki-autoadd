@@ -15,8 +15,8 @@ cp .env.example .env
 npm run dev
 ```
 
-The web client is on <http://localhost:3000>; the Express API is on `3001` and is reached through
-the Next.js rewrite at `/api`.
+The web client is on <http://localhost:3000>; the Express API listens on `PORT` and is reached
+through the Next.js rewrite at `/api` using `APP_SERVER_URL`.
 
 ## Scripts
 
@@ -25,7 +25,7 @@ Run these from the repository root.
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Runs the API and web client together. |
-| `npm run dev:server` | API only, port `3001`. |
+| `npm run dev:server` | API only, port from `.env` (`5011` by default). |
 | `npm run dev:client` | Web client only, port `3000`; needs the API for `/api` calls. |
 | `npm run build` | Builds `shared`, `client`, and `extension`. |
 | `npm start` | Runs the built client and the API together. |
@@ -34,8 +34,8 @@ Run these from the repository root.
 
 ## Chrome extension
 
-The extension is a standalone MV3 client that talks only to the Express app server on `:3001`; the
-web client is not required.
+The extension is a standalone MV3 client that talks only to the Express app server. Its build
+reads `APP_SERVER_URL` from the root `.env`; the web client is not required.
 
 ```bash
 npm run build -w extension   # production build
@@ -43,8 +43,8 @@ npm run dev -w extension     # WXT dev mode
 ```
 
 Load the unpacked extension in Chrome: open `chrome://extensions`, enable **Developer mode**,
-click **Load unpacked**, and select `extension/.output/chrome-mv3`. Keep the app server running on
-<http://localhost:3001>.
+click **Load unpacked**, and select `extension/.output/chrome-mv3`. Keep the app server running at
+`APP_SERVER_URL`.
 
 ## Tests
 

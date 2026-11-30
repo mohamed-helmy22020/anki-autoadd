@@ -96,8 +96,8 @@ script warning.
 
 ## Next.js serves the production build
 
-**Decision:** `npm start` runs `next start` on port `3000` and the Express API on `3001`; Next
-rewrites `/api` to the API, exactly as in development.
+**Decision:** `npm start` runs `next start` on port `3000` and the Express API at `APP_SERVER_URL`
+(`PORT` `5011` by default); Next rewrites `/api` to the API, exactly as in development.
 
 **Why:** one origin for the browser, so no CORS configuration and no duplicated proxy rules. Next
 keeps ownership of routing, assets, and the prerendered pages, while Express stays a small JSON API.

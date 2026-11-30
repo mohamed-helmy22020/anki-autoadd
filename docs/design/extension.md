@@ -26,8 +26,8 @@ extension/
 
 The popup and content script never call `fetch`. They send `lookup`, `health` and `config`
 messages to the background service worker with `chrome.runtime.sendMessage`; the worker
-performs every network request against `http://localhost:3001` and returns serializable
-results. AI uses `encrypt-ai-key` and `ai-models`. Settings use `open-options`, `anki-decks`, `anki-note-types` and `anki-fields`.
+performs every network request against the app server URL from the root `.env`
+(`APP_SERVER_URL`), baked into the build, and returns serializable results. AI uses `encrypt-ai-key` and `ai-models`. Settings use `open-options`, `anki-decks`, `anki-note-types` and `anki-fields`.
 Add-to-Anki uses `add-note`; pending and saved queues persist through shared transition logic
 with the chrome adapter. Shared storage helpers are called with a `chrome.storage.local` adapter created in
 the extension. The popup and floating panel reuse the same shared client components (`TranslationGrid`,
@@ -93,7 +93,8 @@ For local `file://` videos, both extensions need "Allow access to file URLs" ena
 
 - `storage`: persist settings, recent words and cached translations.
 - `contextMenus`: add the Anki Autoadd selection action.
-- `host_permissions`: `http://localhost:3001/*` and `http://127.0.0.1:3001/*` only, for the
-  app server. `<all_urls>` is used only for the content script that provides the selection action
-  and player cue panel. No permission is granted for translation services, Anki-Connect or AI
-  providers; those are reached through the app server.
+- `host_permissions`: the origin of `APP_SERVER_URL` plus `/*` only, for the app server. WXT
+  generates both this permission and the baked-in URL from the same `.env` value. `<all_urls>` is
+  used only for the content script that provides the selection action and player cue panel. No
+  permission is granted for translation services, Anki-Connect or AI providers; those are reached
+  through the app server.

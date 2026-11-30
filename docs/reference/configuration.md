@@ -10,7 +10,8 @@ Copy `.env.example` to `.env` and edit what you need.
 
 | Variable | Default | Used for |
 | --- | --- | --- |
-| `PORT` | `3000` | Port the Express server falls back to when it is started directly. The npm scripts pin `3001`. |
+| `PORT` | `5011` | Port the Express server listens on when started directly or through npm scripts. |
+| `APP_SERVER_URL` | `http://localhost:5011` | App server URL baked into the web client and extension at build time; Next.js rewrites and extension `host_permissions` use it. |
 | `LIBRETRANSLATE_URL` | `http://localhost:5000` | LibreTranslate base URL; the server appends `/languages` and `/translate`. |
 | `LIBRETRANSLATE_API_KEY` | *(empty)* | Sent as `api_key` when your LibreTranslate instance requires one. |
 | `ANKI_CONNECT_URL` | `http://localhost:8765` | Anki-Connect base URL; the server posts JSON-RPC to `/api/v1`. |
@@ -24,8 +25,9 @@ Copy `.env.example` to `.env` and edit what you need.
 | `DEFAULT_TAGS` | `anki-autoadd` | Comma-separated tags; blanks are dropped. |
 | `AI_ENCRYPTION_SECRET` | *(empty)* | Encrypts user-entered AI keys server-side. If unset, AI endpoints return HTTP `503` with `setupError: true`. |
 
-Trailing slashes are removed from the two URLs. The `.env` file is read from the repository root
-even when the server is started from `server/`; a `server/.env` is also accepted as a fallback.
+Trailing slashes are removed from the URLs. The `.env` file is read from the repository root even
+when the server, web client, or extension is started from its workspace folder; a `server/.env` is
+also accepted as a server-side fallback.
 
 > [!NOTE]
 > The client's language list is fixed to English and Arabic, plus *Detect language* for the source.
@@ -36,10 +38,10 @@ even when the server is started from `server/`; a `server/.env` is also accepted
 | Process | Development | Production (`npm start`) |
 | --- | --- | --- |
 | Next.js client | `3000` (`next dev --port 3000`) | `3000` (`next start --port 3000`) |
-| Express API | `3001` (`PORT=3001 node --watch index.js`) | `3001` (`PORT=3001 node index.js`) |
+| Express API | `5011` (`node --watch index.js`) | `5011` (`node index.js`) |
 
-Next.js rewrites `/api/:path*` to `http://localhost:3001/api/:path*` in both modes, so the browser
-only ever calls port `3000`. If you move the API, update `client/next.config.js` as well as `.env`.
+Next.js rewrites `/api/:path*` to `APP_SERVER_URL` in both modes, so the browser only ever calls
+port `3000`. Keep `PORT` and the port in `APP_SERVER_URL` in sync in `.env`.
 
 ## First-run defaults versus saved settings
 

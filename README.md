@@ -18,7 +18,7 @@
 Anki Autoadd is a small self-hosted tool for language learners. Use the Next.js web app or the
 standalone MV3 Chrome extension to look up a word or sentence, compare translations, and add the
 one you like to Anki with one click. The extension works with only the Express app server running
-on `:3001`; the web client is not required.
+at `APP_SERVER_URL`; the web client is not required.
 
 Both clients talk only to the Express app server. The server proxies translation services and
 Anki-Connect, keeps API keys server-side, and avoids browser CORS/origin restrictions with
@@ -26,8 +26,8 @@ Anki-Connect.
 
 ```mermaid
 flowchart LR
-  Browser["Web client<br/>localhost:3000"] -->|"/api/*"| Server["Express app server<br/>localhost:3001"]
-  Ext["Chrome extension"] -->|"HTTP :3001"| Server
+  Browser["Web client<br/>localhost:3000"] -->|"/api/*"| Server["Express app server<br/>localhost:5011"]
+  Ext["Chrome extension"] -->|"HTTP :5011"| Server
   Server -->|"POST /translate"| LT["LibreTranslate<br/>localhost:5000"]
   Server -->|"HTTPS"| GT["Google Translate"]
   Server -->|"npm package"| BT["Bing Translate"]
@@ -59,8 +59,8 @@ _Sample translations are shown for illustration._
 - **URL-driven lookup** — `/sentence/:text` translates the word or sentence in the URL, so lookups
   can be bookmarked or opened from a browser search shortcut.
 - **Chrome extension** — Standalone MV3 extension with popup, selection action via icon or
-  context menu, and a floating panel. It talks only to the app server on `:3001`; the web client
-  is not required.
+  context menu, and a floating panel. It talks only to the app server configured by
+  `APP_SERVER_URL` at build time; the web client is not required.
 - **Three translation providers** — LibreTranslate, Google Translate, and Bing Translate side by
   side; enable or disable each one in Settings.
 - **Configurable alternatives** — LibreTranslate's `alternatives` option, from zero to five cards.
@@ -105,7 +105,7 @@ npm run dev
 ```
 
 Open <http://localhost:3000> and type a word. In development, Next.js serves the client on port
-`3000` and proxies `/api` to the Express server on port `3001`.
+`3000` and proxies `/api` to the Express server at `APP_SERVER_URL`.
 
 Make sure the services are running before you start:
 
@@ -120,7 +120,8 @@ The header shows a green dot next to each service once it is reachable.
 
 ### Use the browser extension
 
-The extension needs only the app server on `:3001`; the web client is not required.
+The extension needs only the app server URL configured by `APP_SERVER_URL` in `.env`; the web
+client is not required.
 
 ```bash
 npm run build -w extension
@@ -136,7 +137,7 @@ npm run build
 npm start
 ```
 
-`npm start` runs the Next.js client on port `3000` and the Express API on port `3001`. Open
+`npm start` runs the Next.js client on port `3000` and the Express API at `APP_SERVER_URL`. Open
 <http://localhost:3000/sentence/hello>.
 
 ## Usage

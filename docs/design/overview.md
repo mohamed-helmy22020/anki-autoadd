@@ -40,13 +40,13 @@ and stateful client screens/components.
 
 | Mode | Command | Client | API |
 | --- | --- | --- | --- |
-| Development | `npm run dev` | `next dev` on `:3000`, rewrites `/api` to `:3001` | Express on `:3001` |
-| Production | `npm run build && npm start` | `next start` on `:3000`, same rewrite | Express on `:3001` |
+| Development | `npm run dev` | `next dev` on `:3000`, rewrites `/api` to `APP_SERVER_URL` | Express on `PORT` |
+| Production | `npm run build && npm start` | `next start` on `:3000`, same rewrite | Express on `PORT` |
 
 Next.js serves the client and handles `/`, `/sentence/[sentence]`, and `/docs` in both modes. Express
 serves only `/api`, so the browser always uses one origin and no CORS setup is needed. The Chrome
-extension is a second client that calls the Express app server on `:3001` directly and does not
-need the web client; see [`extension.md`](extension.md).
+extension is a second client that calls the Express app server at `APP_SERVER_URL` directly and does
+not need the web client; see [`extension.md`](extension.md).
 
 ## Request flows
 
@@ -81,6 +81,7 @@ the browser; the browser never holds an encryption key.
 Environment variables live in `.env` at the repository root; see `.env.example` for the full list.
 They cover the server port, upstream URLs/API keys, first-run translation/Anki defaults, and
 `AI_ENCRYPTION_SECRET` (required to encrypt user-entered AI keys; unset disables AI endpoints).
+`APP_SERVER_URL` supplies the extension's build-time app-server URL and matching host permission.
 Google and Bing need no configuration.
 
 ## API surface

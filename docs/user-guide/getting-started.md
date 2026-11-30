@@ -40,7 +40,7 @@ This starts two processes:
 | Process | Port | Role |
 | --- | --- | --- |
 | Next.js client | `3000` | Serves the pages and proxies `/api` to the Express server |
-| Express API | `3001` | Talks to LibreTranslate, Google, Bing, and Anki-Connect |
+| Express API | `5011` (`PORT` in `.env`) | Talks to LibreTranslate, Google, Bing, and Anki-Connect |
 
 Open <http://localhost:3000>. Editing files reloads both sides; the server restarts on change.
 
@@ -72,9 +72,9 @@ npm run build
 npm start
 ```
 
-`npm start` runs the built Next.js client on `3000` and the Express API on `3001`, just like
-development. Both must be reachable for the app to work, because the client's `/api` requests are
-rewritten to the API port.
+`npm start` runs the built Next.js client on `3000` and the Express API at `APP_SERVER_URL`, just
+like development. Both must be reachable for the app to work, because the client's `/api` requests
+are rewritten to that URL.
 
 ## Next steps
 
